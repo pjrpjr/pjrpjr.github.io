@@ -5,13 +5,11 @@
 ## Flagship Entry Points
 
 - [Flagship Verification Hub & Browser Ed25519 Verifier](https://pjrpjr.github.io/): Interactive zero-CDN portfolio hub covering all 13 statutory adapters, Supramolecular Proof Chain, and pure-JS WebCrypto Ed25519 verification.
-- [Iron Atoms Zero-Backend WASM Playground (`v1.0.0`)](https://pjrpjr.github.io/iron-atoms/): 46 KB zero-import Rust/WebAssembly micro-kernels + Python/MCP SDK (`https://github.com/pjrpjr/iron-atoms`).
-- [Fast IPAddress C-Extension (`v1.2.1`)](https://github.com/pjrpjr/fast-ipaddress-cext): Zero-copy C99 CPython C-API IPv4/IPv6 drop-in & DIR-16/Waldvogel LPM tables (Causal Bazaar card `fast_ipaddress_cext_dropin_v1_1_2`).
 - [Full Machine-Readable Reference (`llms-full.txt`)](https://pjrpjr.github.io/llms-full.txt): Complete CLI commands, MCP tool input schemas, and live x402 Base USDC API specifications.
 - [MCP Discovery Manifest (`.well-known/mcp.json`)](https://pjrpjr.github.io/.well-known/mcp.json): Auto-discovery metadata for Claude Desktop, Cursor, Windsurf, Cline, and autonomous coding agents.
-- [Official MCP Registry Schema (`server.json`)](https://pjrpjr.github.io/server.json): Canonical `io.github.pjrpjr/sovereign-verify-mcp` `v0.2.0` manifest.
-- [10-Tool Zero-Dep Stdio MCP Server](https://github.com/pjrpjr/sovereign-verify-mcp): Run instantly via `uvx --from git+https://github.com/pjrpjr/sovereign-verify-mcp sovereign-verify-mcp`.
-- [Homebrew Tap (14 Formulae)](https://github.com/pjrpjr/homebrew-sovereign): Install via `brew tap pjrpjr/sovereign`.
+- [Official MCP Registry Schema (`server.json`)](https://pjrpjr.github.io/server.json): Canonical `io.github.pjrpjr/sovereign-verify-mcp` `v0.3.0` manifest.
+- [12-Tool Zero-Dep Stdio MCP Server](https://github.com/pjrpjr/sovereign-verify-mcp): Run instantly via `uvx --from git+https://github.com/pjrpjr/sovereign-verify-mcp sovereign-verify-mcp`.
+- [Homebrew Tap (16 Formulae)](https://github.com/pjrpjr/homebrew-sovereign): Install via `brew tap pjrpjr/sovereign`.
 - [HuggingFace Static Mirror](https://huggingface.co/spaces/1111dw/sovereign-verification-hub): Mirror of the interactive browser verifier.
 
 ## Live Paid Autonomous Agent APIs (Causal Bazaar · Base Mainnet x402 USDC Ready)
@@ -22,14 +20,9 @@ Store Endpoint: `https://store-v2.206.189.67.53.sslip.io` (`x402` Base Mainnet `
 - `sovereign_nsa_idr_live_packer` ($0.050/call): Offline HIPAA Safe Harbor (`45 CFR 164.514(b)(2)`) 0-PHI X12 835/837P stripper + post-June-2026 $15 fee / 50-item NSA IDR greedy batch packer & CMS CSV.
 - `sovereign_48e_macr_live_auditor` ($0.075/call): OBBBA §48E / IRS Notice 2026-15 PFE MACR Jan-1-2027 5% cliff auditor & bilateral dual-key Ed25519 + RFC 3161 sealer.
 - `sovereign_ppwr_pfas_live_sealer` ($0.050/call): EU PPWR `(EU) 2025/40` Feb-12-2027 PFAS (<25ppb/<250ppb/<50ppm F) + Art. 24 void-space + Annex VIII Art. 39 EU DoC dual-key sealer.
-- `sovereign_supramolecular_chain_sealer` ($0.100/call): Gen-7 Supramolecular Cross-Regulation Merkle Proof Graph composing US §48E + EU CBAM 2027 / EU CRA 2027 + EU PPWR with cross-cliff consistency invariants & recursive verification.
-- `part202_us_forensic_oracle_live` ($0.05/call): US-direct 28 CFR Part 202 HTTP/302 cookie-sync, `/ads.txt`, SSP `sellers.json` & FreeTSA RFC 3161 seal.
-- `smeltgate_232_usitc_oracle_live` ($0.03/call): Section 232 live USITC HTS (`9903.85.68`) & 19 U.S.C. 1484/1592 audit packet (`https://github.com/pjrpjr/smeltgate-232-lite`).
-- `evm_proxy_sourcify_oracle_live` ($0.03/call): Ethereum/Arbitrum/Base/Optimism EIP-1967 & ZeppelinOS slot decoder, bytecode SHA-256, Sourcify & FreeTSA seal.
-- `us_tls_dnssec_dmarc_witness_live` ($0.02/call): US-direct TCP/443 leaf cert SHA-256, Cloudflare DoH DNSSEC (`AD`), CAA/SPF/DMARC & FreeTSA seal.
-- `us_zero_ram_web_markdown_fetch_live` ($0.02/call): SSRF-hardened US-direct zero-RAM web-to-Markdown fetcher & FreeTSA seal (`https://github.com/pjrpjr/ainaive-cloud-offload-lite`).
-- `us_airgapped_cloud_sandbox_exec_live` ($0.05/call): Air-gapped US Daytona `networkBlockAll=true` ephemeral sandbox executor + FreeTSA seal (`https://github.com/pjrpjr/ainaive-cloud-offload-lite`).
-- `evm_patch_drift_oracle_live` ($0.05/call): 8-chain 4-standard proxy/beacon decoder, Sourcify v2 metadata, Keccak-256 read-only `view_probes` & FreeTSA seal.
+- `sovereign_supramolecular_chain_sealer` ($0.100/call): Gen-7/Gen-8 Supramolecular Cross-Regulation Merkle Proof Graph composing US §48E + EU CBAM 2027, EU CRA + EU PPWR, or Financial-AI EU AI Act + EU DORA + EU CRA triple-cliff with cross-cliff consistency invariants & recursive verification.
+- `sovereign_eu_ai_act_annex4_sealer` ($0.075/call): EU AI Act `(EU) 2024/1689` High-Risk Annex IV (9/9 sections Merkle root), Art. 12 SHA-256 event log chain, Art. 5 prohibited practice blocker (€35M/7%), Annex V EU DoC & dual-key Ed25519 sealer.
+- `sovereign_eu_dora_roi_sealer` ($0.075/call): EU DORA `(EU) 2022/2554` & ITS `(EU) 2024/2956` Register of Information (ISO 17442 Mod-97 LEI validation, B_01-B_07 relational integrity, Art. 30(2)/(3) CIF clauses) dual-key Ed25519 sealer.
 
 ## 2026 Live Cash & Compliance Toolkits
 
@@ -49,3 +42,5 @@ Store Endpoint: `https://store-v2.206.189.67.53.sslip.io` (`x402` Base Mainnet `
 - [ppwr-seal-2027-lite](https://pjrpjr.github.io/ppwr-seal-2027-lite/): EU PPWR `(EU) 2025/40` Feb-12-2027 PFAS & Annex VIII Art. 39 EU DoC sealer.
 - [cbam-seal-2027-lite](https://pjrpjr.github.io/cbam-seal-2027-lite/): EU CBAM `(EU) 2023/956` + Omnibus `(EU) 2025/2083` Sept-30-2027 definitive declaration, 50t de minimis, & EUR 100/tCO2e Art. 26 surrender sealer.
 - [cra-seal-2027-lite](https://pjrpjr.github.io/cra-seal-2027-lite/): EU Cyber Resilience Act `(EU) 2024/2847` CycloneDX/SPDX SBOM Merkle root, Art. 14 24h/72h/14d SLA clock, & Annex V EU DoC sealer (up to EUR 15M / 2.5% turnover).
+- [aia-annex4-lite](https://pjrpjr.github.io/aia-annex4-lite/): EU AI Act `(EU) 2024/1689` High-Risk Annex IV technical docs Merkle root, Art. 12 hash-chained event logs, Art. 5 prohibited practice gate & Annex V EU DoC sealer (up to EUR 15M/3% & 35M/7%).
+- [dora-roi-seal-lite](https://pjrpjr.github.io/dora-roi-seal-lite/): EU DORA `(EU) 2022/2554` & ITS `(EU) 2024/2956` Register of Information validator with exact ISO 17442 Mod-97-10 LEI math & Art. 30(2)/(3) CIF contract gate.
