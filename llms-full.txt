@@ -1,0 +1,69 @@
+# Sovereign Verification Hub — Complete Machine-Readable Specification (`llms-full.txt`)
+
+## 1. Zero-Dependency MCP Server (`sovereign-verify-mcp` v0.2.0)
+
+Repository: `https://github.com/pjrpjr/sovereign-verify-mcp`
+Protocol: MCP JSON-RPC 2.0 over stdio (`2024-11-05`), zero external pip dependencies, zero outbound network calls.
+
+### Quickstart Configuration (Claude Desktop / Cursor / Cline / Windsurf)
+
+```json
+{
+  "mcpServers": {
+    "sovereign-verify": {
+      "command": "uvx",
+      "args": [
+        "--from",
+        "git+https://github.com/pjrpjr/sovereign-verify-mcp",
+        "sovereign-verify-mcp"
+      ]
+    }
+  }
+}
+```
+
+### Exposed MCP Tools (10 Deterministic Read-Only Verifiers)
+
+1. `compile_datadog_to_metricsql(query, monitors?, sanitize_metric_names?, default_window?)` — Compiles Datadog monitors/queries to MetricsQL with `[RED FLAG]` quarantine for unmapped ML/log functions (`anomalies()`, `forecast()`, `logs()`).
+2. `audit_part202_ads_txt(ads_txt_text, domain?, sellers_json_map?)` — Passive DOJ 28 CFR Part 202 `/ads.txt` & `sellers.json` audit.
+3. `grade_gpu_escrow(snapshot, node_price_usd?)` — Fail-closed H100/A100/H200 telemetry escrow grader (HBM retired pages, ECC, thermal resistance, NVLink/PCIe degradation).
+4. `scrub_hipaa_safe_harbor_835(raw_edi, date_mode?, salt?, state_override?, reference_year?)` — Offline HIPAA 45 CFR §164.514(b)(2) X12 835 de-identifier & post-June-2026 $15 NSA-IDR estimator.
+5. `verify_45z_mass_balance(package, greet_summary?, greet_xlsx_base64?, expected_greet_sha256?)` — IRC §45Z North America (US/CA/MX) feedstock tank mass conservation & 45ZCF-GREET verifier.
+6. `verify_machlog_1230_sbom(package, exports?, baseline_snapshot?, sbom?, open_vex?, enforce_cra?)` — EU Machinery Regulation `(EU) 2023/1230` Art. 18 safety diff & CycloneDX/OpenVEX triage.
+7. `verify_bess_dpp(package, meter_csv, bms_csv, include_jsonld?)` — EU Battery Regulation `(EU) 2023/1542` external meter vs BMS SOH anti-tamper & JSON-LD DPP gate.
+8. `audit_admt_hitl(audit_package)` — California CPPA ADMT (2027-01-01) & EU AI Act Annex III zero-PII synthetic canary HITL verifier.
+9. `verify_eu_cbam_2027(package?)` — EU CBAM `(EU) 2023/956` + Omnibus `(EU) 2025/2083` Sept-30-2027 definitive declaration, 50t de minimis exemption (excluding H2/electricity), verified third-country carbon price credit, EUR 100/tCO2e Art. 26 shortfall exposure, and emissions BOM Merkle root.
+10. `verify_eu_cra_sbom_2027(package?)` — EU Cyber Resilience Act `(EU) 2024/2847` CycloneDX 1.5 / SPDX 2.3 SBOM Merkle root, Art. 14 24h/72h/14d ENISA SLA clock, unpatched KEV/CVSS>=9.0 blocker, >=60-month support check, and EUR 15M / 2.5% turnover Tier-1 risk gate.
+
+## 2. Live Paid x402 Base Mainnet USDC Endpoints (Causal Bazaar)
+
+Store Base URL: `https://store-v2.206.189.67.53.sslip.io`
+x402 Discovery: `GET https://store-v2.206.189.67.53.sslip.io/x402/info` (`eip155:8453` Base USDC)
+Isolated Non-Founder Seller Seat: `p2p_2a6bc8aa2f37` (24x7 US worker)
+
+| Card ID | Price (USD) | Endpoint | Cryptographic Proof Output |
+| :--- | :--- | :--- | :--- |
+| `sovereign_dd2vm_live_compiler` | `$0.025` | `POST /use/sovereign_dd2vm_live_compiler` | OpenSSL Ed25519 attestation + `vmalert` YAML + CFO ROI |
+| `sovereign_nsa_idr_live_packer` | `$0.050` | `POST /use/sovereign_nsa_idr_live_packer` | 0-PHI HIPAA Safe Harbor + 50-item NSA IDR CMS CSV + Ed25519 |
+| `sovereign_48e_macr_live_auditor` | `$0.075` | `POST /use/sovereign_48e_macr_live_auditor` | Bilateral distinct-key Ed25519 + RFC 3161 TSQ + Notice 2025-08 hash |
+| `sovereign_ppwr_pfas_live_sealer` | `$0.050` | `POST /use/sovereign_ppwr_pfas_live_sealer` | Bilateral distinct-key Ed25519 + RFC 3161 TSQ + Annex VIII Art. 39 DoC |
+| `sovereign_supramolecular_chain_sealer` | `$0.100` | `POST /use/sovereign_supramolecular_chain_sealer` | Recursive Merkle Proof Graph over >=2 signed statutory certs + cross-cliff invariant edges + master bilateral Ed25519 |
+
+## 3. Homebrew Installation (`pjrpjr/homebrew-sovereign`)
+
+```bash
+brew tap pjrpjr/sovereign
+brew install dd2vm part202-audit-lite gpu-carfax-lite nsa-safe-harbor \
+  feedlock-45z-lite machlog-1230-lite bess-passport-lite humangate-admt-lite \
+  macr-gate-48e-lite gridbond-proof-lite ppwr-seal-2027-lite \
+  cbam-seal-2027-lite cra-seal-2027-lite sovereign-verify-mcp
+```
+
+## 4. Enterprise Pilot & Fixed-Fee Readiness
+
+All repositories include GitHub Issue templates for fixed-fee enterprise readiness engagements (`$5k-$25k` flat fee, 0% contingency/fee-splitting, air-gapped VPC execution):
+- https://github.com/pjrpjr/dd2vm/issues/new/choose
+- https://github.com/pjrpjr/part202-audit-lite/issues/new/choose
+- https://github.com/pjrpjr/macr-gate-48e-lite/issues/new/choose
+- https://github.com/pjrpjr/cbam-seal-2027-lite/issues/new/choose
+- https://github.com/pjrpjr/cra-seal-2027-lite/issues/new/choose

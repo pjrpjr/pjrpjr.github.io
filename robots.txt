@@ -1,0 +1,8 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://pjrpjr.github.io/sitemap.xml
+# Machine-readable LLM & MCP discovery:
+# https://pjrpjr.github.io/llms.txt
+# https://pjrpjr.github.io/llms-full.txt
+# https://pjrpjr.github.io/.well-known/mcp.json

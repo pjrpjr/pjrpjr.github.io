@@ -1,0 +1,47 @@
+{
+  "schema_version": "2024-11-05",
+  "name": "io.github.pjrpjr/sovereign-verify-mcp",
+  "display_name": "Sovereign Verify MCP (10 Zero-Dep Compliance & FinOps Tools)",
+  "version": "0.2.0",
+  "homepage": "https://pjrpjr.github.io/sovereign-verify-mcp/",
+  "repository": "https://github.com/pjrpjr/sovereign-verify-mcp",
+  "license": "MIT",
+  "transport": {
+    "type": "stdio",
+    "command": "uvx",
+    "args": [
+      "--from",
+      "git+https://github.com/pjrpjr/sovereign-verify-mcp",
+      "sovereign-verify-mcp"
+    ]
+  },
+  "capabilities": {
+    "tools": 10,
+    "network_egress": false,
+    "external_pip_dependencies": 0
+  },
+  "tools": [
+    "compile_datadog_to_metricsql",
+    "audit_part202_ads_txt",
+    "grade_gpu_escrow",
+    "scrub_hipaa_safe_harbor_835",
+    "verify_45z_mass_balance",
+    "verify_machlog_1230_sbom",
+    "verify_bess_dpp",
+    "audit_admt_hitl",
+    "verify_eu_cbam_2027",
+    "verify_eu_cra_sbom_2027"
+  ],
+  "paid_x402_hands": {
+    "store_url": "https://store-v2.206.189.67.53.sslip.io",
+    "x402_info": "https://store-v2.206.189.67.53.sslip.io/x402/info",
+    "network": "eip155:8453",
+    "cards": [
+      "sovereign_dd2vm_live_compiler",
+      "sovereign_nsa_idr_live_packer",
+      "sovereign_48e_macr_live_auditor",
+      "sovereign_ppwr_pfas_live_sealer",
+      "sovereign_supramolecular_chain_sealer"
+    ]
+  }
+}
