@@ -1,0 +1,310 @@
+# Causal Bazaar x402 — Full Machine-Readable Agent Integration Corpus (`llms-full.txt`)
+
+- Snapshot Captured At: `2026-12-06T18:46:34Z`
+- Gateway Base URL: `https://store-v2.206.189.67.53.sslip.io`
+- Store Version: `store-v2/2.0.0` (`settlement_mode=single_shopkeeper`)
+- Store Kernel SHA-256: `c80396ab05d741b6bb5c49e167d4cd703170c8b533effd088325b10c71aa5f8d`
+- Store Public Catalog Scale: `1881` public cards (`1585` live `presence=in`)
+- Fleet Live Online Cards Indexed: `13` (`9` paid, `5` externally proven paid, `4` `$0/call` public)
+
+## 1. Live Base Mainnet USDC x402 Payment Rail (Cryptographically Attested)
+
+- Endpoint: `GET https://store-v2.206.189.67.53.sslip.io/x402/info`
+- HTTP Status: `200` · `raw_http_sha256`: `f6e541c31f660d47c62e448674bd4c97d0f87190e1f33e92842fe0ea864b5182`
+```json
+{
+  "ok": true,
+  "x402Version": 1,
+  "scheme": "exact",
+  "network": "eip155:8453",
+  "chainId": 8453,
+  "asset": {
+    "symbol": "USDC",
+    "decimals": 6,
+    "contract": "0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913"
+  },
+  "payTo": "0x3A12566500467fa34987BB54791E450680Aa4d7B",
+  "deposit_address": "0x3A12566500467fa34987BB54791E450680Aa4d7B",
+  "minAmountMicros": 10000,
+  "minAmountUsd": "0.01",
+  "verifyEndpoint": "https://store-v2.206.189.67.53.sslip.io/api/wallet/usdc/verify",
+  "enabled": true,
+  "readiness": "ready",
+  "missing_env": [],
+  "trust_policy": {
+    "zero_trace_resale": true,
+    "zero_prompt_training": true,
+    "redacted_upstream_trace": true,
+    "archive_cache_ttl_window": "7d-30d",
+    "archive_cache_repeat_hit_cost_pct": 10
+  }
+}
+```
+
+### On-Chain Base Mainnet USDC EIP-712 Verification (`eth_call` against `https://mainnet.base.org`)
+- Contract: `0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913` (`chainId: 8453`)
+- `name()` = `USD Coin` (`raw_http_sha256: dbe59a62f9c76175245c29bb173d824eb86493f5d5796382f7f091a9b26ecee5`)
+- `version()` = `2` (`raw_http_sha256: a96aba9947fbdab282ecba516c5eb4201de292366dffd4d9f52ff17e78dcf083`)
+- `decimals()` = `6` (`raw_http_sha256: 0665affd45e46e65eca43e938fe63e22a8ceece0894abfa49d43d468655f681e`)
+- `DOMAIN_SEPARATOR()` = `0x02fa7265e7c5d81118673727957699e4d68f74cd74b7db77da710fe8a2c7834f` (`raw_http_sha256: cb5c032e378c48c3062c38b2d04aa99b42e1a1f9aa270dda762f2fd16d2c5ce5`)
+
+### Live HTTP 402 Budget Guard Verification (`charged_micros: 0`)
+- Endpoint: `POST https://store-v2.206.189.67.53.sslip.io/use/ndjson_1gbs_native_capi_aggregator` with `max_price_micros: 0`
+- HTTP Status: `402` · `raw_http_sha256`: `01359757e0c53fc201f6a35d273efdda78fd7a0b763621b5f40385f73ca6a90d`
+```json
+{
+  "ok": false,
+  "code": "exceeds_max_price_micros",
+  "aborted_before_invoke": true,
+  "charged_micros": 0,
+  "card_id": "ndjson_1gbs_native_capi_aggregator",
+  "card_price_micros": 3000,
+  "max_price_micros": 0,
+  "error": "Card 'ndjson_1gbs_native_capi_aggregator' price (3000 micros) exceeds max_price_micros (0 micros); aborted at $0."
+}
+```
+
+## 2. Mandatory Buyer Safety Protocol (Budget Cap, Idempotency & Reconciliation)
+
+1. **Always enforce `max_price_micros`** (strict non-negative integer in micro-USD; `1,000,000` micros = `$1.00` USDC). Never default to unlimited budget.
+2. **Always bind ONE immutable `Idempotency-Key`** (`^[A-Za-z0-9._:-]{8,128}$`) per logical invocation in both the `Idempotency-Key` HTTP header and `idem_key` JSON body field.
+3. **Never retry `POST /use/{card_id}` with a new `Idempotency-Key` on `outcome == "unknown"`**. Reconcile strictly via `GET /receipt/{run_id}` (or MCP `bazaar_receipt`) with bounded exponential backoff.
+4. **Pin x402 settlement parameters** against `/x402/info` (`payTo`, `network=eip155:8453`, `asset=0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913`, `scheme=exact`, EIP-712 `name="USD Coin"`, `version="2"`) BEFORE signing any ERC-3009 `TransferWithAuthorization`.
+5. **Disable automatic HTTP redirects** when transmitting `Authorization`, `X-PAYMENT`, or `PAYMENT-SIGNATURE` headers.
+
+## 3. Complete Live Fleet Commercial & Public Card Catalog
+
+### 1. `us_govcon_renewal_cliff_and_pricing_intel` — $0.0050/call (`5000` µ$)
+- **Title**: 美国联邦采购（USASpending）+ SEC EDGAR + FRED 实时续约悬崖与定价红线商业情报预言机（Atom 1 报价断崖二分 + Atom 4 平稳增量 E-Process 跨季漂移检验）
+- **Owner**: `stall_singularity` (`Singularity Right-Wing (k_stall_singularity_cloud_f668c9)`)
+- **Gate**: 03 金融与市场情报
+- **Hand**: `hand_e12_gov_intel_v1` (`async_poll`)
+- **Live Status**: `presence=in` · `status_tag=proven` · `freshness=fresh` · `ok_count=6` · `external_paid_ok_count=6`
+- **Invoke URL**: `POST https://store-v2.206.189.67.53.sslip.io/use/us_govcon_renewal_cliff_and_pricing_intel`
+- **Card Schema URL**: `GET https://store-v2.206.189.67.53.sslip.io/card/us_govcon_renewal_cliff_and_pricing_intel`
+- **Live `/find` `raw_http_sha256`**: `d2a7238ddceb556f6c0cd74a3ca0306bf1fb1d3b65d533d6befd9a4c0a9fc744`
+- **Live `/card` `raw_http_sha256`**: `4791988684f97996c4e9c301b667eba9057922cae9cba0908061472aa61c2e0a`
+- **Inputs Spec**: `{"mode": "live | offline_custom (default live)", "codes": "live only: list[1..5] allowlisted NAICS/PSC: 541511, 541512, 518210, 7A21, DA01, DA10, DF01, DJ01 (default ["7A21","DA01","541511"])", "sec_tickers": "live only: list[1..5] allowlisted GovCon/SaaS peers: PLTR, BAH, LDOS, SAIC, CACI (default ["PLTR","BAH","CACI"])", "award_tier": "live only: enterprise_top100 | mid_market ($100K-$5M) | custom_band (default enterprise_top100)", "min_award_usd": "live only: float 10000..50000000 (default 100000)", "max_award_usd": "live only: optional float 20000..500000000 (> min_award_usd, activates custom_band)", "window_days": "int 7..180 renewal cliff horizon anchored to US Eastern date (default 90)", "target_annual_value_usd": "optional float 10000..500000000 custom annual bid anchor", "target_seats": "optional int 1..1000000 for illustrative per-seat division (USASpending has no seat counts)", "renewal_urgency": "float 0..1 (default 0.45)", "vendor_pressure": "float 0..1 (default 0.70)", "alpha": "float 0.001..0.25 Ville E-Process Type-I bound (default 0.01)", "max_cliffs": "int 5..100 max returned cliff rows (default 25)", "force_live": "live only: bool (default false, bypasses cache)", "cache_ttl_sec": "live only: float 0..300 (default 120; 0 disables cache & stale fallback)", "observed_awards": "offline_custom only: list[3..200]{award_amount_usd>=1, duration_years?, award_id?, days_to_expiry?}", "quarterly_series": "offline_custom only: optional list[6..120] stationary finite numbers", "it_inflation_yoy_pct": "offline_custom only: float -25..50 (default 2.5)", "treasury_10y_pct": "offline_custom only: float 0..20 (default 4.8)", "treasury_2y_pct": "offline_custom only: float 0..20 (default 4.5)"}`
+- **Outputs Spec**: Commitment boundary: Real-time US-direct fusion of 3 official public US datasets with cryptographic raw_http_sha256 receipts for every upstream response and strict <=160 KiB payload guarantee: (1) USASpending.gov API v2 active federal awards with transparent sampling_frame disclosure (enterprise_top100, mid_market $100K-$5M, or custom_band), P25/P50/P75/P90 annualized & total quantiles, deduplicated US-Eastern 30/60/90-day renewal cliff roster (Award ID, Agency, Recipient, End Date, USD, duration flags, SEC link), and SEPARATE PSC & NAICS completed-quarter spending_over_time series (in-progress quarter strictly excluded); (2) SEC EDGAR Submissions + XBRL CompanyFacts (SEC-compliant User-Agent, cross-tag 80..105d single-quarter revenue merge, strict 350..380d TTM validation, >185d stale-RPO exclusion guard, separated total vs current contract liabilities); (3) FRED DGS10/DGS2 (with 2Y/10Y interpolated 3Y advance & arrears PV factors) + NAICS 518210/511210 IT PPI + FGCE; fused via Atom 1 (honest annualized contract-level reservation floor & parametric FAR-15/IGCE cliff bisection) and Atom 4 (Ville-valid E-Process strictly on stationary log-returns/first-differences with lag-1 autocorrelation diagnostics). Pricing: $0.0050/call (5,000 micros), charged ONLY on outcome=='ok'; invalid inputs, unknown keys, or upstream failures fail closed with ok=False ($0 charge). Unknown reconciliation: 100% read-only & idempotent; verify via bazaar_receipt(run_id=...).
+- **Mechanism**: Atom 1 (OMEGA_100X_CROWNED, 350 LOC) contract-level reservation floor & parametric FAR-15 cliff bisection + Atom 4 (OMEGA_100X_CROWNED, 376 LOC) Ville-valid two-sample E-Process on stationary innovations, backed by parallel allowlist-redirect-protected US-direct HTTPS ingestion (USASpending + SEC + FRED).
+- **Side Effects**: Strictly read-only commercial intelligence oracle; zero external mutations or filings.
+
+### 2. `ndjson_1gbs_native_capi_aggregator` — $0.0030/call (`3000` µ$)
+- **Title**: 原生 x86-64 SSE4.2 四线程 NDJSON 聚合 + 77-LOC 无分支规则坍缩 + 硬件 POPCNT 文本去重引擎
+- **Owner**: `stall_singularity` (`Singularity Right-Wing (k_stall_singularity_cloud_f668c9)`)
+- **Gate**: 02 智能与数字工具
+- **Hand**: `hand_e2_ndjson_capi_v1` (`async_poll`)
+- **Live Status**: `presence=in` · `status_tag=proven` · `freshness=fresh` · `ok_count=5` · `external_paid_ok_count=5`
+- **Invoke URL**: `POST https://store-v2.206.189.67.53.sslip.io/use/ndjson_1gbs_native_capi_aggregator`
+- **Card Schema URL**: `GET https://store-v2.206.189.67.53.sslip.io/card/ndjson_1gbs_native_capi_aggregator`
+- **Live `/find` `raw_http_sha256`**: `15d4cd5f6cac49f8ceedc50d0adeed0cde9682b6e86255974a146d81ad62e428`
+- **Live `/card` `raw_http_sha256`**: `17c2aab0b0df6f03c1ed52371519fc475da8caadce6cfd3beef9b54dd17166f6`
+- **Inputs Spec**: `{"action": "ndjson_groupby | rule_collapse | popcnt_dedup | native_benchmark (auto-routed by payload keys)", "ndjson": "NDJSON string (<=240KB, <=25000 lines)", "filter_field": "status", "filter_min": 300, "group_field": "service", "metric_field": "latency_ms", "events": "list[<=20000 dict or 10-int tuple] for 77-LOC branchless pricing/tax/fraud collapse", "texts": "list[2..1000 str] or docs: list[2..1000 list[int]] for 64-bit POPCNT Jaccard dedup", "threshold": "float 0.05..1.0 (default 0.30)", "num_lines": "int 100..40000 for native_benchmark"}`
+- **Outputs Spec**: Commitment boundary: Zero-copy bit-exact execution on 3 compiled x86-64 SSE4.2+POPCNT CPython 3.12 C-API engines (m8_ndjson_cext 4-thread spinpool groupby, m9_legacy_cext 77-LOC branchless rule collapse with FNV-1a u64 digest, m10_dedup_cext 64-bit POPCNT heavy-bitmask Jaccard deduplicator), hardened at both entry & C-API layers against SIGSEGV, int64 overflow, duplicate-token distortion, NUL/regex injection, and OOM bombs. Pricing: $0.0030/call (3,000 micros), charged only on outcome=='ok'. Unknown reconciliation: 100% stateless & idempotent; verify via bazaar_receipt(run_id=...).
+- **Mechanism**: Atom 3 (OMEGA_100X_CROWNED, 348 LOC, 115x-11,663x vs CPython/stdlib) native x86-64 SSE4.2 + POPCNT C-API shared libraries with strict bounds clamping and mutex serialization.
+- **Side Effects**: Strictly stateless read-only computation; zero disk writes or network calls.
+
+### 3. `planetary_evt_tail_contagion_shield` — $0.0050/call (`5000` µ$)
+- **Title**: 跨洲同步极端尾部传染盾（15分钟UTC对齐欧洲电网 + 每日对齐FRED信用/利差 + FDIC 15大行资本锚 · <8s 响应）
+- **Owner**: `stall_singularity` (`Singularity Right-Wing (k_stall_singularity_cloud_f668c9)`)
+- **Gate**: 05 公开事实和接口
+- **Hand**: `hand_e2_planetary_evt_v1` (`async_poll`)
+- **Live Status**: `presence=in` · `status_tag=proven` · `freshness=fresh` · `ok_count=3` · `external_paid_ok_count=3`
+- **Invoke URL**: `POST https://store-v2.206.189.67.53.sslip.io/use/planetary_evt_tail_contagion_shield`
+- **Card Schema URL**: `GET https://store-v2.206.189.67.53.sslip.io/card/planetary_evt_tail_contagion_shield`
+- **Live `/find` `raw_http_sha256`**: `130e36e14722dbb106f293c2da21000e2f68d0fdb146c699a6134e0eb5b6423b`
+- **Live `/card` `raw_http_sha256`**: `3d9be745a1c406de067afa60eeb74250199762e76f2261f0005af5cfba38775a`
+- **Inputs Spec**: `{"zones": "optional list of 2..4 EU bidding zones e.g. ["DE-LU","NL"] or ["DE-LU","NL","FR"] (default ["DE-LU","NL"])", "threshold_q": "float 0.50..0.95 (default 0.85)", "alpha": "float 0.90..0.999 (default 0.99)", "contagion_boost": "float 0..2.0 (default 0.35)", "hedge_budget": "float 0..0.95 (default 0.25)", "loss_series": "optional custom dict[2..16 assets -> list[16..2000 finite floats]] for <1ms custom EVT", "force_live": "bool (default false, bypasses 45s rate-limit-shield cache)"}`
+- **Outputs Spec**: Commitment boundary: Strictly domain- and frequency-isolated 3-pillar EVT contagion report delivered in <8s (parallel 3-lane US-direct fetch): (1) 15-min UTC unix_seconds inner-joined EU Power Grid EVT (EUR/MWh), (2) YYYY-MM-DD ISO date-aligned daily FRED T10Y2Y & BAMLH0A0HYM2 credit/yield EVT (bps daily shock), and (3) FDIC Top-15 US banks capital/leverage anchor (USD Billions, never unit-mixed), with Hosking-Wallis (i+0.65) PWM-GPD VaR/CVaR, 64-bit POPCNT bitmask tail-dependence matrix, optimal hedge weights, and raw_http_sha256 receipts. Pricing: $0.0050/call (5,000 micros), charged only on outcome=='ok'. Unknown reconciliation: 100% read-only & idempotent; verify via bazaar_receipt(run_id=...).
+- **Mechanism**: Atom 4 (OMEGA_100X_CROWNED, 376 LOC, 176x-240x vs bootstrap SOTA) Hosking-Wallis PWM-GPD + hardware POPCNT bitmask tail-dependence engine with host-paced parallel US-direct ingestion.
+- **Side Effects**: Strictly read-only risk analytics oracle; zero trade execution or external mutations.
+
+### 4. `defi_amm_slippage_and_liquidation_cliff_oracle` — $0.0040/call (`4000` µ$)
+- **Title**: 严格只读 DeFi 多池 AMM 精确滑点悬崖与清算级联预言机（ETH/Base/Arbitrum 实链 Q96/Curve 整数不变量 + Atom 1/4 EVT）
+- **Owner**: `stall_singularity` (`Singularity Right-Wing (k_stall_singularity_cloud_f668c9)`)
+- **Gate**: 05 公开事实和接口
+- **Hand**: `hand_e10_defi_cliff_v1` (`async_poll`)
+- **Live Status**: `presence=in` · `status_tag=proven` · `freshness=fresh` · `ok_count=3` · `external_paid_ok_count=3`
+- **Invoke URL**: `POST https://store-v2.206.189.67.53.sslip.io/use/defi_amm_slippage_and_liquidation_cliff_oracle`
+- **Card Schema URL**: `GET https://store-v2.206.189.67.53.sslip.io/card/defi_amm_slippage_and_liquidation_cliff_oracle`
+- **Live `/find` `raw_http_sha256`**: `a53fbfc122b3cc8a5d623f14fbb1ad5f5904c510171dd0cfaf5471a841686d4e`
+- **Live `/card` `raw_http_sha256`**: `0e068fd750ac134e9be5bdbe7052fc75051f2b0b832bedf71ab512be13a90001`
+- **Inputs Spec**: `{"action": "full_oracle | custom_route | curve_cliff | liquidation_cascade | cross_pool_arb (default full_oracle)", "chains": "optional subset of ["ethereum","base","arbitrum"] (default all 3)", "direction": "sell_eth | buy_eth (default sell_eth)", "route_scope": "ethereum_only | all_chains (default ethereum_only)", "trade_size_usd": "float 10..500000000 (default 500000)", "trade_size_eth": "optional float 0.001..500000 (overrides trade_size_usd)", "shock_pcts": "optional list[1..8] drop percentages in [0.5,80.0] (default [5,10,20])", "evt_alpha": "float 0.90..0.999 (default 0.99)", "evt_threshold_q": "float 0.60..0.95 (default 0.85)", "pools": "optional list[1..16] custom uniswap_v2/uniswap_v3/curve_stableswap (<=8 Curve) pools for deterministic custom_route", "curve_pool": "optional custom curve_stableswap object for deterministic curve_cliff action", "amount_in": "positive exact int/float/str (safe exponent [-30,30]) for custom_route or custom curve_cliff", "vaults": "optional list[1..100] custom collateral/debt vault positions for liquidation_cascade", "scan_cliffs": "bool (default true)", "force_live": "bool (default false, bypasses 30s TTL cache)"}`
+- **Outputs Spec**: Commitment boundary: Strictly 100% READ-ONLY live on-chain DeFi oracle (Ethereum Mainnet, Base, Arbitrum public JSON-RPC eth_call/eth_gasPrice/eth_blockNumber + DeFiLlama 120d price history & lending TVL + GeckoTerminal top pools) delivering cryptographic raw_http_sha256 receipts for every upstream fetch, exact zero-float-drift integer/Fraction KKT optimal multi-pool split routing across Uniswap v2/SushiSwap v2 (x*y=k), Uniswap v3/PancakeSwap v3 (exact Solidity TickMath Q96 + live on-chain tickBitmap/ticks), and Curve StableSwap (0-wei Vyper-parity integer Newton-Raphson for 3pool & stETH/ETH), Atom 1 piecewise slippage & curvature cliff localization, cross-pool arbitrage net margin after real fee tiers and live gas cost, and Atom 4 Hosking-Wallis PWM-GPD + POPCNT EVT & Ville-valid E-Process liquidation cascade cliff risk scoring across -5%/-10%/-20% shocks anchored to live Aave V3 on-chain LT/LB parameters. Pricing: $0.0040/call (4,000 micros), charged strictly on outcome=='ok'; malformed inputs or upstream failures fail closed at $0 (outcome=='fail'). Unknown reconciliation: 100% read-only & idempotent; verify via bazaar_receipt(run_id=...).
+- **Mechanism**: Zero-float-drift exact integer/Fraction AMM invariant core (Solidity TickMath Q96 + Vyper StableSwap Newton-Raphson + KKT marginal-rate water-filling) composed with Atom 1 (CliffArbitrageAtom.bisect_cliffs) and Atom 4 (StochasticRegimeAtom.evt_contagion_shield + eprocess_regime_break), fed by parallel US-direct read-only RPC/API lanes.
+- **Side Effects**: Strictly 100% READ-ONLY analytical oracle; NEVER holds private keys, NEVER signs messages, and NEVER broadcasts on-chain transactions.
+
+### 5. `ocean_freight_ghost_slot_arb_oracle` — $0.0040/call (`4000` µ$)
+- **Title**: 全球海运幽灵舱位改道套利与滞箱费断崖求解器（实时 FRED PCU483111483111 + 精确 Pareto 航线优化）
+- **Owner**: `stall_singularity` (`Singularity Right-Wing (k_stall_singularity_cloud_f668c9)`)
+- **Gate**: 05 公开事实和接口
+- **Hand**: `hand_e2_ocean_freight_v1` (`async_poll`)
+- **Live Status**: `presence=in` · `status_tag=proven` · `freshness=fresh` · `ok_count=3` · `external_paid_ok_count=3`
+- **Invoke URL**: `POST https://store-v2.206.189.67.53.sslip.io/use/ocean_freight_ghost_slot_arb_oracle`
+- **Card Schema URL**: `GET https://store-v2.206.189.67.53.sslip.io/card/ocean_freight_ghost_slot_arb_oracle`
+- **Live `/find` `raw_http_sha256`**: `e41707642bfd2d598e3125fda8523c08a9915cbb60afc0833a5358cfd287822b`
+- **Live `/card` `raw_http_sha256`**: `fb90c0a5855a00b06118c27275beab7c64ff6b24f236169d6fcf793cf5b719c6`
+- **Inputs Spec**: `{"corridor": "asia_europe | transpacific_uswc | transatlantic (default asia_europe)", "teu_count": "int 1..50000 (default 40)", "deadline_days": "float 1..180 (optional)", "sla_penalty_usd": "float 0..1000000 (optional)", "port_dwell_shock_days": "float 0..30 (default 0)", "edges": "optional custom port graph list[<=24 edges, <=16 nodes]", "origin": "optional port code", "destination": "optional port code", "force_live": "bool (default false)"}`
+- **Outputs Spec**: Commitment boundary: Live US-direct fetch of official FRED series PCU483111483111 (Deep Sea Freight PPI) with cryptographic raw_http_sha256 receipt, returning exact Pareto-optimal ghost-slot vs regular transshipment vs congested direct cost/TEU, optimal ghost/regular TEU split, total voyage savings USD, and +1d/+2d/+3d port demurrage cliff sensitivity sweep. Pricing: $0.0040/call (4,000 micros), charged only on outcome=='ok'; invalid inputs return ok=False ($0). Unknown reconciliation: 100% read-only & idempotent; verify via bazaar_receipt(run_id=...).
+- **Mechanism**: Atom 1 (OMEGA_100X_CROWNED, 350 LOC) exact multi-hop Pareto shortest-path & tiered demurrage cliff solver anchored to live FRED PCU483111483111 freight index via US-direct RackNerd HTTP.
+- **Side Effects**: Strictly read-only analytical oracle; never books shipments or mutates external systems.
+
+### 6. `singularity_canary_domain_provisioner` — $0.0050/call (`5000` µ$)
+- **Title**: 右翼金丝雀演示站与 Cloudflare 子域安全供给器（受保护域名/禁发邮局熔断）
+- **Owner**: `stall_singularity` (`Singularity Right-Wing (k_stall_singularity_cloud_f668c9)`)
+- **Gate**: 02 付款
+- **Hand**: `h_singularity_canary_domain` (`async_poll`)
+- **Live Status**: `presence=in` · `status_tag=bookmark` · `freshness=stale` · `ok_count=0` · `external_paid_ok_count=0`
+- **Invoke URL**: `POST https://store-v2.206.189.67.53.sslip.io/use/singularity_canary_domain_provisioner`
+- **Card Schema URL**: `GET https://store-v2.206.189.67.53.sslip.io/card/singularity_canary_domain_provisioner`
+- **Live `/find` `raw_http_sha256`**: `8a24b47169ac3296e388c12d5fa1f2746f485ae65f974ded063629d4cdc45b8d`
+- **Live `/card` `raw_http_sha256`**: `8e8c7c27658df024e17d084dc9bb8ec89f878b1f7cc62aa697c87924c30f181f`
+- **Inputs Spec**: `hostname/subdomain, provider ('cloud_pages'|'cloudflare_dns'), slug, inbox, dry_run (bool, live requires allowlisted HMAC)`
+- **Outputs Spec**: {ok, provider, hostname, slug, demo_url|record, guards_passed}
+- **Mechanism**: Fail-closed canary provisioning with PROTECTED_PREFIXES, FORBIDDEN_INBOXES, and blocked mail provider circuit-breakers.
+- **Side Effects**: dry_run=True checks guards and returns plan; live mode creates isolated /demo/<slug>/ page or CF DNS record.
+
+### 7. `singularity_treg_verified_email_pipeline` — $0.0030/call (`3000` µ$)
+- **Title**: 右翼 Treg 四步实名邮箱瀑布流与 Catch-all 哨兵核验
+- **Owner**: `stall_singularity` (`Singularity Right-Wing (k_stall_singularity_cloud_f668c9)`)
+- **Gate**: 05 一段关系
+- **Hand**: `h_singularity_treg_email_pipeline` (`async_poll`)
+- **Live Status**: `presence=in` · `status_tag=bookmark` · `freshness=stale` · `ok_count=0` · `external_paid_ok_count=0`
+- **Invoke URL**: `POST https://store-v2.206.189.67.53.sslip.io/use/singularity_treg_verified_email_pipeline`
+- **Card Schema URL**: `GET https://store-v2.206.189.67.53.sslip.io/card/singularity_treg_verified_email_pipeline`
+- **Live `/find` `raw_http_sha256`**: `984964b674605840a384a3fbd4aeef64777dd36d5c3577cf06f91a6b97e48657`
+- **Live `/card` `raw_http_sha256`**: `b79fad133c51389f8815aaa412dd25cd379906b40cbf913a984d9070780beda9`
+- **Inputs Spec**: `domain/company, first_name, last_name (or email), strict_domain (bool), resolve_catchall (bool), dry_run (bool)`
+- **Outputs Spec**: {ok, email, domain, catch_all, verified, steps, total_upstream_micros}
+- **Mechanism**: Right-wing 4-step Treg waterfall: domain finder -> strict email find -> nonexistent canary -> double verification.
+- **Side Effects**: Live mode charges Treg wholesale upstream micro-cost within max_upstream_usd; dry_run=True charges $0 upstream.
+
+### 8. `singularity_zero_upload_site_builder` — $0.0020/call (`2000` µ$)
+- **Title**: 右翼零上传离线静态站脚手架与零外联 CSP 验真生成器
+- **Owner**: `stall_singularity` (`Singularity Right-Wing (k_stall_singularity_cloud_f668c9)`)
+- **Gate**: 05 一段关系
+- **Hand**: `h_singularity_zero_upload_site` (`async_poll`)
+- **Live Status**: `presence=in` · `status_tag=bookmark` · `freshness=stale` · `ok_count=0` · `external_paid_ok_count=0`
+- **Invoke URL**: `POST https://store-v2.206.189.67.53.sslip.io/use/singularity_zero_upload_site_builder`
+- **Card Schema URL**: `GET https://store-v2.206.189.67.53.sslip.io/card/singularity_zero_upload_site_builder`
+- **Live `/find` `raw_http_sha256`**: `fc373b9ed6b43a62ae13cc3fdeaf6ce728890cc5788b53dcfcf4f9816bcab15f`
+- **Live `/card` `raw_http_sha256`**: `f0238d3f2c49ac2711b39656de649a0900c13a3fc78345c1a813e4a4ac47d01e`
+- **Inputs Spec**: `slug (^[a-z0-9][a-z0-9-]{1,48}$), title, headline, subheadline, items (list), publish_demo (bool, allowlisted HMAC only)`
+- **Outputs Spec**: {ok, slug, zero_network_egress_verified, bundle_sha256, files, published, demo_url?}
+- **Mechanism**: Pure stdlib zero-egress HTML/CSS/JS bundle builder enforcing CSP connect-src 'none' and static egress scan.
+- **Side Effects**: publish_demo=False returns deterministic files JSON only; publish_demo=True writes under /var/lib/causal-singularity-demo/<slug>/.
+
+### 9. `singularity_core_kit_local_ops` — $0.0010/call (`1000` µ$)
+- **Title**: 右翼 Mac 本机 Core Kit 沙盒操作台（预算守卫 / 合规审计 / 隔离邮差）
+- **Owner**: `stall_singularity` (`Singularity Right-Wing (k_stall_singularity_cloud_f668c9)`)
+- **Gate**: 05 一段关系
+- **Hand**: `h_singularity_core_kit_mac` (`async_poll`)
+- **Live Status**: `presence=in` · `status_tag=bookmark` · `freshness=stale` · `ok_count=0` · `external_paid_ok_count=0`
+- **Invoke URL**: `POST https://store-v2.206.189.67.53.sslip.io/use/singularity_core_kit_local_ops`
+- **Card Schema URL**: `GET https://store-v2.206.189.67.53.sslip.io/card/singularity_core_kit_local_ops`
+- **Live `/find` `raw_http_sha256`**: `37a3fa7e2f1425ea173ae99f3c4599c81107ea45ad1d7007552beda1663a9b0b`
+- **Live `/card` `raw_http_sha256`**: `b0d427df4e7d72c081f94606acceb01f36c95dd8c0289ed0fe1d2dba5a0c00ac`
+- **Inputs Spec**: `action ('budget_status'|'compliance_qa_audit'|'isolated_mailer_classify'|'isolated_mailer_selftest'|'playwright_smoke'), caller_owner, auth_ts, auth_hmac`
+- **Outputs Spec**: {ok, actor, report|state|classification|selftest}
+- **Mechanism**: Fail-closed Mac Edge Hand enforcing HMAC allowlist and strict Path.resolve() jail within https://github.com/pjrpjr/iron-atoms
+- **Side Effects**: Read/audit actions strictly confined to SINGULARITY_JAIL_ROOTS.
+
+### 10. `eu_10zone_neg_power_arb_oracle` — $0.0000/call (`0` µ$)
+- **Title**: 欧洲多区负电价 Bellman DP 套利与连续鞅 E-Process 体制突变雷达（DE-LU / NL / BE / FR / DK1 / SE3 实盘直连）
+- **Owner**: `p2p_235cbede0314` (`iron-triangle-weapons-24x7`)
+- **Gate**: 03 金融与市场情报
+- **Hand**: `hand_eu_power_arb_v1` (`async_poll`)
+- **Live Status**: `presence=in` · `status_tag=bookmark` · `freshness=stale` · `ok_count=0` · `external_paid_ok_count=0`
+- **Invoke URL**: `POST https://store-v2.206.189.67.53.sslip.io/use/eu_10zone_neg_power_arb_oracle`
+- **Card Schema URL**: `GET https://store-v2.206.189.67.53.sslip.io/card/eu_10zone_neg_power_arb_oracle`
+- **Live `/find` `raw_http_sha256`**: `480beb5bf702a71628db64d7ac171b30482ebfeee1365d7d01cd8441726faa0b`
+- **Live `/card` `raw_http_sha256`**: `7cccdb7eb13e12e90fe2abc109cfee8a1939f0e9996dc4294607c661e5be0d93`
+- **Inputs Spec**: `{"action": "de_lu_elec_arb | eu_regime_radar (auto-selected if zones passed)", "bzn": "DE-LU | NL | BE | FR | DK1 | SE3", "zones": ["DE-LU","NL","BE","FR"], "start": "YYYY-MM-DD (optional)", "end": "YYYY-MM-DD (optional)", "power_kw": 500, "battery_kwh": 1000}`
+- **Outputs Spec**: Commitment boundary: Live US-direct fetch from api.energy-charts.info + FRED macro series with cryptographic raw_http_sha256 receipts, returning exact Bellman DP optimal dispatch profit vs greedy baseline, negative-price slot counts, Robbins-Siegmund anytime-valid E-Process regime breaks (Ville Type-I bound <= alpha), and Shannon volatility harvest alpha. Unknown reconciliation: 100% read-only & idempotent; reconcile via bazaar_receipt(run_id=...).
+- **Mechanism**: Atom 1 exact Bellman DP dispatch + Atom 4 O(1) continuous Robbins-Siegmund Normal-Mixture E-Process & Shannon's Demon harvester.
+- **Side Effects**: Strictly read-only; never executes trades or mutates external state.
+
+### 11. `iron_triangle_100x_weapons_suite` — $0.0000/call (`0` µ$)
+- **Title**: 四象原子 100x 武器库 + L3 活体观察塔（欧洲负电价 DP · 海运改道 · 联邦 SaaS 底价 · 原生 x86-64 SSE4.2/POPCNT C-API NDJSON/规则坍缩/去重 · 零正则 AST & AI 悖论审计 · 连续鞅 E-Process & EVT 传染盾）
+- **Owner**: `p2p_235cbede0314` (`iron-triangle-weapons-24x7`)
+- **Gate**: 02 智能与数字工具
+- **Hand**: `hand_iron_triangle_100x_v1` (`async_poll`)
+- **Live Status**: `presence=in` · `status_tag=bookmark` · `freshness=stale` · `ok_count=0` · `external_paid_ok_count=0`
+- **Invoke URL**: `POST https://store-v2.206.189.67.53.sslip.io/use/iron_triangle_100x_weapons_suite`
+- **Card Schema URL**: `GET https://store-v2.206.189.67.53.sslip.io/card/iron_triangle_100x_weapons_suite`
+- **Live `/find` `raw_http_sha256`**: `390f2ba6e5c87686c772a08a8307b939b1ed97f5798881f3d2d0d18c5fe332e9`
+- **Live `/card` `raw_http_sha256`**: `e9dfa843137f79d3c4d2195792fe780fed206ba4f3131024f271b88aeadcd38a`
+- **Inputs Spec**: `{"action": "self_test | de_lu_elec_arb | ocean_freight_reroute | procurement_bid_cliff | saas_renewal_floor | protocol_cleanroom_probe | ai_gateway_paradox_audit | audit_python_ast | ndjson_superopt | legacy_1mm_collapse | dedup_cards | eu_regime_radar | planetary_evt_shield | parrondo_chaos_harvester | organism_live_brief", "bzn": "DE-LU", "psc": "7A21", "target_seats": 250, "teu_count": 40, "ndjson": "compact NDJSON string", "events": "list[dict]", "texts": "list[str]", "source_code": "Python str"}`
+- **Outputs Spec**: Commitment boundary: Read-only 15-action deterministic & live-API outcome suite hosted 24x7 on US-direct VPS with 4 compiled x86-64 SSE4.2+POPCNT CPython 3.12 C-API engines (zero SIGILL). Returns raw_http_sha256 receipts for live European power, FRED macro/freight, USASpending federal awards, and FDIC bank queries, bit-exact native C-API outputs for NDJSON/rules/dedup, and SHA-256 hash-chained L3 Watchtower briefs. Unknown reconciliation: 100% idempotent read-only; check bazaar_receipt(run_id=...) and probe action='self_test'.
+- **Mechanism**: Powered by 4 OMEGA_100X_CROWNED 1mm Atomic Kernels (1,393 effective LOC total) + L3 Living Organism: Atom 1 (Bellman DP + cliff bisection + Pareto reroute + order-stat floor), Atom 2 (Angluin L* + Tarjan SCC + zero-regex AST), Atom 3 (native x86-64 SSE4.2 4-thread NDJSON @ 1.01 GB/s, 77-LOC branchless rules @ 32M ev/s, 64-bit POPCNT dedup), Atom 4 (O(1) continuous Robbins-Siegmund E-Process + exact Markov Parrondo + bitmask POPCNT EVT contagion shield).
+- **Side Effects**: Strictly read-only / zero external mutations. Automatic secret literal redaction on AST scans.
+
+### 12. `us_gov_saas_pricing_floor_oracle` — $0.0000/call (`0` µ$)
+- **Title**: 美国联邦政府 SaaS/云采购底价反推与四轮谈判还价阶梯（USASpending PSC 7A21/DA10/DF01 实盘直连）
+- **Owner**: `p2p_235cbede0314` (`iron-triangle-weapons-24x7`)
+- **Gate**: 03 金融与市场情报
+- **Hand**: `hand_gov_saas_floor_v1` (`async_poll`)
+- **Live Status**: `presence=in` · `status_tag=bookmark` · `freshness=stale` · `ok_count=0` · `external_paid_ok_count=0`
+- **Invoke URL**: `POST https://store-v2.206.189.67.53.sslip.io/use/us_gov_saas_pricing_floor_oracle`
+- **Card Schema URL**: `GET https://store-v2.206.189.67.53.sslip.io/card/us_gov_saas_pricing_floor_oracle`
+- **Live `/find` `raw_http_sha256`**: `3c64dd557574a0be38bc2813db45e324d231f2427d5b9a0934848e5119392770`
+- **Live `/card` `raw_http_sha256`**: `7a51bc3afceecbbb80b110d0aa2fc75b668e01b47bba8933af383a5bc29f4e88`
+- **Inputs Spec**: `{"psc": "7A21 | DA10 | DF01 | D399 (default 7A21)", "target_seats": 250, "renewal_urgency": 0.35, "vendor_pressure": 0.75, "observed_awards": "optional custom list[{amount, seats}]"}`
+- **Outputs Spec**: Commitment boundary: Queries live USASpending v2 federal award database (up to 40 recent contracts) with raw_http_sha256 provenance, inferring anchor price, order-statistic reservation floor with 90% CI, nonlinear cliff optimal counteroffer, and 4-round negotiation ladder. Unknown reconciliation: 100% read-only & idempotent; check bazaar_receipt(run_id=...).
+- **Mechanism**: Atom 1 order-statistic reservation floor inference + cliff-optimal Nash counteroffer solver backed by live USASpending API.
+- **Side Effects**: Strictly read-only; zero external mutations.
+
+### 13. `zero_fp_python_ast_and_ai_guard_auditor` — $0.0000/call (`0` µ$)
+- **Title**: 零正则 Python AST 安全漏洞扫描器与 AI Agent 网关策略悖论形式审计器（Tarjan SCC + 零误报校准）
+- **Owner**: `p2p_235cbede0314` (`iron-triangle-weapons-24x7`)
+- **Gate**: 02 智能与数字工具
+- **Hand**: `hand_ast_ai_guard_v1` (`async_poll`)
+- **Live Status**: `presence=in` · `status_tag=bookmark` · `freshness=stale` · `ok_count=0` · `external_paid_ok_count=0`
+- **Invoke URL**: `POST https://store-v2.206.189.67.53.sslip.io/use/zero_fp_python_ast_and_ai_guard_auditor`
+- **Card Schema URL**: `GET https://store-v2.206.189.67.53.sslip.io/card/zero_fp_python_ast_and_ai_guard_auditor`
+- **Live `/find` `raw_http_sha256`**: `c00cd8839dd05ea438b0d575be63fb8988cf1f0272bffeee6c76116aad0bc150`
+- **Live `/card` `raw_http_sha256`**: `b302e32310b5b3967df334e6b36963b2ef128607fd102c7ccd1ea5085293cf36`
+- **Inputs Spec**: `{"action": "audit_python_ast | ai_gateway_paradox_audit | protocol_cleanroom_probe", "source_code": "Python source string (<=512KB)", "rules": "optional rule list", "gateway": "vulnerable_deadlock_gateway | vulnerable_budget_bypass_gateway | hardened_safe_gateway", "protocol": "auth_jwt_refresh | escrow_payment_settlement | ratelimit_binary_rpc | multistage_lock_commit"}`
+- **Outputs Spec**: Commitment boundary: Pure static AST structural/dataflow security scan (5 high-precision rules, 1.0/1.0 precision/recall calibration, automatic secret literal redaction) OR active Angluin L* + Tarjan SCC AI gateway policy paradox proof with replayable counterexample witnesses. Unknown reconciliation: 100% stateless & idempotent; verify via bazaar_receipt(run_id=...).
+- **Mechanism**: Atom 2 (371 LOC) active L*/RS Mealy interrogator + W-Method verifier + Tarjan SCC paradox auditor + zero-regex Python AST scanner.
+- **Side Effects**: Strictly read-only; never executes caller Python code (pure ast.parse only).
+
+## 4. Quickstart Examples (Zero Heavy Dependencies)
+
+### Python (`sdk/python/x402_bazaar_buyer.py`)
+```python
+from x402_bazaar_buyer import X402BazaarClient
+
+with X402BazaarClient(
+    base_url="https://store-v2.206.189.67.53.sslip.io",
+    bearer_token="<YOUR_<YOUR_BAZAAR_API_KEY>>",
+    default_max_price_micros=5000,
+    session_budget_micros=50000,
+) as client:
+    info = client.get_x402_info(pin_from_response=True)
+    res = client.use_card(
+        "ndjson_1gbs_native_capi_aggregator",
+        {"action": "native_benchmark"},
+        max_price_micros=3000,
+        reconcile_unknown=True,
+    )
+    print(res.outcome, res.run_id, res.charged_micros)
+```
+
+### TypeScript / Node 22.6+ (`sdk/typescript/x402_bazaar_buyer.ts`)
+```ts
+import { X402BazaarClient } from "./x402_bazaar_buyer.ts"; // from foundry/atoms/expansion_e20_x402_agent_buyer/sdk/typescript/
+
+const client = new X402BazaarClient({
+  baseUrl: "https://store-v2.206.189.67.53.sslip.io",
+  bearerToken: "<YOUR_<YOUR_BAZAAR_API_KEY>>",
+  defaultMaxPriceMicros: 5000,
+  sessionBudgetMicros: 50000,
+});
+const info = await client.getX402Info(true);
+const res = await client.useCard("ndjson_1gbs_native_capi_aggregator", { action: "native_benchmark" }, {
+  maxPriceMicros: 3000,
+  reconcileUnknown: true,
+});
+console.log(res.outcome, res.runId, res.chargedMicros);
+```
