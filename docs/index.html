@@ -1,0 +1,1586 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Sovereign Proof Hub — Zero-Dep Ed25519 Verification &amp; Enterprise Intake</title>
+  <meta name="description" content="Flagship portfolio hub uniting dd2vm, part202-audit-lite, gpu-carfax-lite, and nsa-safe-harbor with verified 2026 metrics, pure-JS zero-CDN Ed25519/SHA-256 certificate verification, and 30-second enterprise intake." />
+  <style>
+    :root {
+      --bg: #060911;
+      --bg-elev: #0b111d;
+      --bg-panel: #101827;
+      --bg-code: #070b14;
+      --border: #1d2b42;
+      --border-hi: #2d4468;
+      --text: #e8eef7;
+      --text-dim: #97a8c2;
+      --text-muted: #667b99;
+      --cyan: #38bdf8;
+      --cyan-bg: rgba(56, 189, 248, 0.12);
+      --cyan-bd: rgba(56, 189, 248, 0.42);
+      --green: #10b981;
+      --green-bg: rgba(16, 185, 129, 0.13);
+      --green-bd: rgba(16, 185, 129, 0.44);
+      --amber: #f59e0b;
+      --amber-bg: rgba(245, 158, 11, 0.13);
+      --amber-bd: rgba(245, 158, 11, 0.44);
+      --red: #ef4444;
+      --red-bg: rgba(239, 68, 68, 0.14);
+      --red-bd: rgba(239, 68, 68, 0.50);
+      --mono: ui-monospace, SFMono-Regular, "SF Mono", Menlo, Monaco, Consolas, "Liberation Mono", monospace;
+      --sans: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Oxygen, Ubuntu, Cantarell, "Helvetica Neue", sans-serif;
+      --radius: 12px;
+      --shadow: 0 16px 42px rgba(0, 0, 0, 0.48);
+    }
+
+    *, *::before, *::after { box-sizing: border-box; }
+
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      background:
+        radial-gradient(1200px 640px at 10% -8%, rgba(56, 189, 248, 0.09), transparent 60%),
+        radial-gradient(960px 540px at 92% -10%, rgba(16, 185, 129, 0.08), transparent 58%),
+        var(--bg);
+      color: var(--text);
+      font-family: var(--sans);
+      font-size: 15px;
+      line-height: 1.55;
+      -webkit-font-smoothing: antialiased;
+      min-height: 100vh;
+    }
+
+    a { color: var(--cyan); text-decoration: none; }
+    a:hover { text-decoration: underline; }
+    code { font-family: var(--mono); font-size: 0.88em; }
+
+    .container {
+      max-width: 1240px;
+      margin: 0 auto;
+      padding: 0 20px 72px;
+    }
+
+    /* Sticky Topbar */
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      background: rgba(6, 9, 17, 0.90);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--border);
+    }
+    .topbar-inner {
+      max-width: 1240px;
+      margin: 0 auto;
+      padding: 13px 20px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+      flex-wrap: wrap;
+    }
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+    .brand-mark {
+      width: 38px;
+      height: 38px;
+      border-radius: 9px;
+      display: grid;
+      place-items: center;
+      font-family: var(--mono);
+      font-weight: 800;
+      font-size: 12.5px;
+      letter-spacing: -0.04em;
+      color: var(--cyan);
+      background: linear-gradient(135deg, rgba(56, 189, 248, 0.22), rgba(16, 185, 129, 0.20));
+      border: 1px solid var(--cyan-bd);
+    }
+    .brand-title {
+      font-weight: 700;
+      font-size: 16px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+    .brand-sub {
+      font-size: 12px;
+      color: var(--text-dim);
+    }
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+    .nav-pill {
+      padding: 6px 11px;
+      border-radius: 7px;
+      font-size: 12.5px;
+      font-weight: 600;
+      color: var(--text-dim);
+      border: 1px solid transparent;
+      transition: all 0.14s ease;
+    }
+    .nav-pill:hover {
+      color: var(--text);
+      background: var(--bg-panel);
+      border-color: var(--border-hi);
+      text-decoration: none;
+    }
+
+    /* Badges & Buttons */
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      padding: 3px 9px;
+      border-radius: 999px;
+      font-family: var(--mono);
+      font-size: 11px;
+      font-weight: 600;
+      border: 1px solid var(--border-hi);
+      background: var(--bg-panel);
+      color: var(--text-dim);
+      white-space: nowrap;
+    }
+    .badge-cyan  { background: var(--cyan-bg);  border-color: var(--cyan-bd);  color: #7dd3fc; }
+    .badge-green { background: var(--green-bg); border-color: var(--green-bd); color: #34d399; }
+    .badge-amber { background: var(--amber-bg); border-color: var(--amber-bd); color: #fbbf24; }
+    .badge-red   { background: var(--red-bg);   border-color: var(--red-bd);   color: #f87171; }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 7px;
+      padding: 9px 14px;
+      border-radius: 8px;
+      font-size: 13px;
+      font-weight: 600;
+      font-family: var(--sans);
+      cursor: pointer;
+      border: 1px solid var(--border-hi);
+      background: var(--bg-panel);
+      color: var(--text);
+      transition: background 0.15s ease, border-color 0.15s ease, transform 0.08s ease;
+      white-space: nowrap;
+    }
+    .btn:hover { background: #18263d; border-color: #446496; text-decoration: none; }
+    .btn:active { transform: translateY(1px); }
+    .btn-primary {
+      background: linear-gradient(135deg, #0284c7, #059669);
+      border-color: rgba(56, 189, 248, 0.48);
+      color: #ffffff;
+    }
+    .btn-primary:hover { background: linear-gradient(135deg, #0ea5e9, #10b981); border-color: #7dd3fc; }
+    .btn-amber {
+      background: var(--amber-bg);
+      border-color: var(--amber-bd);
+      color: #fcd34d;
+    }
+    .btn-amber:hover { background: rgba(245, 158, 11, 0.22); border-color: #fbbf24; }
+    .btn-red {
+      background: var(--red-bg);
+      border-color: var(--red-bd);
+      color: #fca5a5;
+    }
+    .btn-red:hover { background: rgba(239, 68, 68, 0.22); border-color: #f87171; }
+    .btn-green {
+      background: var(--green-bg);
+      border-color: var(--green-bd);
+      color: #6ee7b7;
+    }
+    .btn-green:hover { background: rgba(16, 185, 129, 0.22); border-color: #34d399; }
+    .btn-sm { padding: 6px 10px; font-size: 12px; border-radius: 7px; }
+
+    /* Hero */
+    .hero {
+      padding: 36px 0 24px;
+      border-bottom: 1px solid var(--border);
+      margin-bottom: 28px;
+    }
+    .hero-eyebrow {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+      margin-bottom: 14px;
+    }
+    .hero h1 {
+      margin: 0 0 12px;
+      font-size: clamp(1.75rem, 3.2vw, 2.5rem);
+      line-height: 1.16;
+      letter-spacing: -0.025em;
+      max-width: 920px;
+    }
+    .hero p {
+      margin: 0 0 22px;
+      font-size: 15.8px;
+      color: var(--text-dim);
+      max-width: 840px;
+    }
+    .hero-cta-row {
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+      margin-bottom: 24px;
+    }
+
+    /* Metrics Strip */
+    .kpi-grid {
+      display: grid;
+      grid-template-columns: repeat(6, minmax(0, 1fr));
+      gap: 12px;
+    }
+    @media (max-width: 1080px) { .kpi-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+    @media (max-width: 620px)  { .kpi-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+    .kpi {
+      background: var(--bg-elev);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 13px 14px;
+      font-variant-numeric: tabular-nums;
+    }
+    .kpi .k {
+      font-family: var(--mono);
+      font-size: 10.5px;
+      letter-spacing: 0.05em;
+      text-transform: uppercase;
+      color: var(--text-muted);
+    }
+    .kpi .v {
+      font-family: var(--mono);
+      font-size: 1.45rem;
+      font-weight: 800;
+      margin: 4px 0 2px;
+      color: #ffffff;
+    }
+    .kpi .sub {
+      font-size: 11.8px;
+      color: var(--text-dim);
+    }
+
+    /* Sections */
+    .section-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-end;
+      gap: 12px;
+      flex-wrap: wrap;
+      margin: 34px 0 16px;
+    }
+    .section-head h2 {
+      margin: 0;
+      font-size: 1.28rem;
+      letter-spacing: -0.015em;
+    }
+    .section-head p {
+      margin: 4px 0 0;
+      color: var(--text-dim);
+      font-size: 13.5px;
+    }
+
+    /* 4 Flagship Vertical Cards */
+    .tools-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 18px;
+    }
+    @media (max-width: 900px) { .tools-grid { grid-template-columns: 1fr; } }
+
+    .tool-card {
+      background: var(--bg-elev);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 20px;
+      box-shadow: var(--shadow);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 14px;
+      transition: border-color 0.16s ease;
+    }
+    .tool-card:hover { border-color: var(--border-hi); }
+    .tool-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+    .tool-name {
+      font-family: var(--mono);
+      font-size: 1.14rem;
+      font-weight: 800;
+      color: #ffffff;
+      margin: 0;
+    }
+    .tool-tagline {
+      margin: 4px 0 0;
+      font-size: 13.8px;
+      font-weight: 600;
+      color: #cbd5e1;
+    }
+    .tool-desc {
+      margin: 0;
+      font-size: 13.5px;
+      color: var(--text-dim);
+    }
+    .tool-proof {
+      background: var(--bg-code);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 10px 12px;
+      font-family: var(--mono);
+      font-size: 12px;
+      color: #cbd5e1;
+      line-height: 1.5;
+    }
+    .tool-proof strong { color: var(--cyan); }
+    .tool-actions {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+      padding-top: 4px;
+      border-top: 1px solid rgba(29, 43, 66, 0.7);
+    }
+
+    /* Ed25519 Inspector */
+    .panel {
+      background: var(--bg-elev);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 20px;
+      box-shadow: var(--shadow);
+    }
+    .toolbar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      align-items: center;
+      margin-bottom: 14px;
+    }
+    .inspector-grid {
+      display: grid;
+      grid-template-columns: 1.12fr 0.88fr;
+      gap: 18px;
+    }
+    @media (max-width: 960px) { .inspector-grid { grid-template-columns: 1fr; } }
+
+    textarea.cert-input {
+      width: 100%;
+      min-height: 410px;
+      background: var(--bg-code);
+      color: #dbe7f5;
+      border: 1px solid var(--border);
+      border-radius: 9px;
+      padding: 12px;
+      font-family: var(--mono);
+      font-size: 11.8px;
+      line-height: 1.46;
+      resize: vertical;
+    }
+    textarea.cert-input:focus {
+      outline: none;
+      border-color: var(--cyan);
+    }
+
+    .verify-banner {
+      border-radius: 10px;
+      padding: 14px 16px;
+      border: 1px solid var(--border);
+      margin-bottom: 12px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+    .verify-pass { background: var(--green-bg); border-color: var(--green-bd); }
+    .verify-fail { background: var(--red-bg);   border-color: var(--red-bd); }
+    .verify-status-txt {
+      font-family: var(--mono);
+      font-size: 1rem;
+      font-weight: 800;
+    }
+
+    .meta-strip {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 8px;
+      margin-bottom: 12px;
+    }
+    .meta-cell {
+      background: var(--bg-panel);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 8px 10px;
+      overflow: hidden;
+    }
+    .meta-cell .mk {
+      font-family: var(--mono);
+      font-size: 10px;
+      text-transform: uppercase;
+      color: var(--text-muted);
+    }
+    .meta-cell .mv {
+      font-family: var(--mono);
+      font-size: 11.8px;
+      font-weight: 700;
+      color: #f1f5f9;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      margin-top: 2px;
+    }
+
+    .stage-list {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+    .stage-row {
+      background: var(--bg-code);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 10px 12px;
+    }
+    .stage-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      font-size: 12.8px;
+      font-weight: 700;
+    }
+    .stage-detail {
+      margin-top: 5px;
+      font-family: var(--mono);
+      font-size: 11px;
+      color: var(--text-dim);
+      word-break: break-all;
+    }
+
+    /* Tables */
+    .table-wrap {
+      overflow-x: auto;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      background: var(--bg-elev);
+    }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 13px;
+    }
+    th, td {
+      padding: 11px 13px;
+      text-align: left;
+      border-bottom: 1px solid var(--border);
+      vertical-align: top;
+    }
+    th {
+      background: var(--bg-panel);
+      font-family: var(--mono);
+      font-size: 11px;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      color: var(--text-dim);
+      white-space: nowrap;
+    }
+    tr:last-child td { border-bottom: none; }
+
+    .disclaimer-box {
+      margin-top: 16px;
+      background: rgba(56, 189, 248, 0.06);
+      border: 1px solid rgba(56, 189, 248, 0.25);
+      border-radius: 9px;
+      padding: 12px 14px;
+      font-size: 12.5px;
+      color: var(--text-dim);
+    }
+
+    .toast {
+      position: fixed;
+      right: 20px;
+      bottom: 20px;
+      background: #0f172a;
+      color: #f8fafc;
+      border: 1px solid var(--cyan-bd);
+      border-radius: 8px;
+      padding: 10px 14px;
+      font-size: 13px;
+      font-weight: 600;
+      box-shadow: var(--shadow);
+      opacity: 0;
+      pointer-events: none;
+      transform: translateY(8px);
+      transition: opacity 0.18s ease, transform 0.18s ease;
+      z-index: 90;
+    }
+    .toast.show { opacity: 1; transform: translateY(0); }
+
+    footer {
+      margin-top: 38px;
+      padding-top: 20px;
+      border-top: 1px solid var(--border);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 12px;
+      font-size: 12.5px;
+      color: var(--text-muted);
+    }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <div class="brand">
+        <div class="brand-mark">SOV</div>
+        <div>
+          <div class="brand-title">
+            Sovereign Proof Hub
+            <span class="badge badge-green">4/4 Live MIT Tools</span>
+            <span class="badge badge-cyan">0 External Deps · Zero CDN</span>
+          </div>
+          <div class="brand-sub">Deterministic Ed25519 Verification &amp; Enterprise B2B Intake · <code>pjrpjr.github.io</code></div>
+        </div>
+      </div>
+      <nav class="nav-links" aria-label="Primary sections">
+        <a class="nav-pill" href="#tools">4 Live Tools</a>
+        <a class="nav-pill" href="#inspector">Ed25519 Verifier</a>
+        <a class="nav-pill" href="#telemetry">2026 Telemetry</a>
+        <a class="nav-pill" href="#crm">Enterprise CRM</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container">
+    <!-- HERO + VERIFIED 2026 SCOREBOARD -->
+    <section class="hero">
+      <div class="hero-eyebrow">
+        <span class="badge badge-cyan">1mm Ed25519 Atomic Core</span>
+        <span class="badge badge-green">Pure-JS RFC 8032 + WebCrypto</span>
+        <span class="badge badge-amber">Verified Snapshot: 2026-12-06</span>
+      </div>
+      <h1>Cryptographically Verifiable Engineering Proofs Across 4 High-Consequence Enterprise Cliffs</h1>
+      <p>
+        Four standalone, zero-dependency MIT CLI tools &amp; client-side HTTPS web instruments backed by a single OpenSSL Ed25519 attestation standard (<code>sovereign.attest.v1</code>). Inspect any signed certificate below in pure zero-CDN JavaScript or jump directly to any 30-second enterprise intake form.
+      </p>
+      <div class="hero-cta-row">
+        <a class="btn btn-primary" href="#inspector">Inspect Signed Certificates (Ed25519) &darr;</a>
+        <a class="btn" href="#tools">Launch Any of 4 Live Tools &darr;</a>
+        <a class="btn" href="#crm">30-Second Enterprise Inquiry Forms &darr;</a>
+      </div>
+
+      <div class="kpi-grid" aria-label="Verified 2026 metrics">
+        <div class="kpi">
+          <div class="k">Live Public Tools</div>
+          <div class="v" style="color:#34d399;">4 / 4</div>
+          <div class="sub">MIT repos + HTTPS Pages</div>
+        </div>
+        <div class="kpi">
+          <div class="k">US Domains Scanned</div>
+          <div class="v" style="color:#7dd3fc;">124</div>
+          <div class="sub">Real US HTTP + /ads.txt + SSP</div>
+        </div>
+        <div class="kpi">
+          <div class="k">Ed25519 Certs Verified</div>
+          <div class="v" style="color:#34d399;">128 / 128</div>
+          <div class="sub">100% OpenSSL + Pure-JS pass</div>
+        </div>
+        <div class="kpi">
+          <div class="k">Passing Test Suite</div>
+          <div class="v">88 / 88</div>
+          <div class="sub">55 core + 33 standalone OSS</div>
+        </div>
+        <div class="kpi">
+          <div class="k">External Pip / CDN</div>
+          <div class="v" style="color:#34d399;">0</div>
+          <div class="sub">100% Python stdlib + static JS</div>
+        </div>
+        <div class="kpi">
+          <div class="k">Demo Wall-Clock SLA</div>
+          <div class="v" style="color:#fbbf24;">2.56s</div>
+          <div class="sub">47 evidence briefing targets</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 1: 4 LIVE TOOLS -->
+    <section id="tools">
+      <div class="section-head">
+        <div>
+          <h2>1. Four Standalone Live HTTPS Instruments &amp; Enterprise Editions</h2>
+          <p>Every tool runs 100% client-side in your browser with zero network telemetry, backed by a single-file zero-dependency Python 3 CLI.</p>
+        </div>
+      </div>
+
+      <div class="tools-grid">
+        <!-- 1. dd2vm -->
+        <article class="tool-card">
+          <div>
+            <div class="tool-top">
+              <div>
+                <h3 class="tool-name">dd2vm</h3>
+                <div class="tool-tagline">Datadog &rarr; MetricsQL AST Compiler &amp; Non-Blocking Shadow Deterrent</div>
+              </div>
+              <span class="badge badge-green">7-Day Renewal Walkaway</span>
+            </div>
+            <p class="tool-desc" style="margin-top:10px;">
+              Brace-aware recursive-descent AST compiler with zero silent drops (explicit <code>[RED FLAG]</code> quarantine for <code>anomalies()</code>, <code>forecast()</code>, <code>logs()</code>) plus a 1-line <code>"is_reliable": false</code> + <code>drop_newest</code> BYOC VPC shadow stack.
+            </p>
+          </div>
+          <div class="tool-proof">
+            <strong>Verified Demo (DATADOG_DETERRENT-D44A23C0CD30):</strong><br/>
+            $840k/yr baseline &rarr; <strong>99.4%</strong> live intake parity &middot; <strong>76.92%</strong> AST auto-map &middot; Option A <strong>45–50%</strong> discount ($378k–$420k/yr) or Option B <strong>$585,480/yr</strong> BYOC cutover.<br/>
+            <span style="color:#34d399;">Enterprise Tier:</span> Flat fixed fee <strong>$5,000–$15,000</strong> &middot; <strong>0% savings share</strong> &middot; MSA-safe.
+          </div>
+          <div class="tool-actions">
+            <a class="btn btn-primary btn-sm" href="https://pjrpjr.github.io/dd2vm/" target="_blank" rel="noopener noreferrer">Launch Live Tool &nearr;</a>
+            <a class="btn btn-amber btn-sm" href="https://github.com/pjrpjr/dd2vm/issues/new?template=7-day-readiness-pack.yml" target="_blank" rel="noopener noreferrer">7-Day Readiness Inquiry &nearr;</a>
+            <a class="btn btn-sm" href="https://github.com/pjrpjr/dd2vm" target="_blank" rel="noopener noreferrer">GitHub &amp; CLI</a>
+            <button class="btn btn-green btn-sm" data-load-cert="dd2vm">Inspect Cert</button>
+          </div>
+        </article>
+
+        <!-- 2. part202-audit-lite -->
+        <article class="tool-card">
+          <div>
+            <div class="tool-top">
+              <div>
+                <h3 class="tool-name">part202-audit-lite</h3>
+                <div class="tool-tagline">Passive 28 CFR Part 202 /ads.txt &amp; SSP sellers.json Auditor</div>
+              </div>
+              <span class="badge badge-amber">DOJ 28 CFR Part 202</span>
+            </div>
+            <p class="tool-desc" style="margin-top:10px;">
+              Passive, non-accusatory auditor mapping public IAB <code>/ads.txt</code> &amp; upstream SSP <code>sellers.json</code> filings against <code>§202.206</code> rolling 12-month bulk thresholds (100k IDs / 10k Health / 10k Financial / 1k Precise Geo) — highlighting non-exemption of hashing &amp; CMP banners.
+            </p>
+          </div>
+          <div class="tool-proof">
+            <strong>Verified Live Telemetry (PART202_RADAR-ADC9BB5DAB8B):</strong><br/>
+            <strong>124</strong> U.S. domains scanned via US direct pipe &middot; <code>webmd.com</code> 623 records (L289 <code>mintegral.com</code> 10026 RESELLER, 27 SSP seats) &middot; <code>cnn.com</code> 33 SSP seats.<br/>
+            <span style="color:#7dd3fc;">Enterprise Tier:</span> <strong>Privileged Kovel Full Edition</strong> (live 302 cookie-sync, Ed25519 §202.1101 ledger, lossless sGTM, §202.1001 affidavits).
+          </div>
+          <div class="tool-actions">
+            <a class="btn btn-primary btn-sm" href="https://pjrpjr.github.io/part202-audit-lite/" target="_blank" rel="noopener noreferrer">Launch Live Auditor &nearr;</a>
+            <a class="btn btn-amber btn-sm" href="https://github.com/pjrpjr/part202-audit-lite/issues/new?template=kovel-privileged-briefing.yml" target="_blank" rel="noopener noreferrer">Kovel Briefing Request &nearr;</a>
+            <a class="btn btn-sm" href="https://github.com/pjrpjr/part202-audit-lite" target="_blank" rel="noopener noreferrer">GitHub &amp; CLI</a>
+            <button class="btn btn-green btn-sm" data-load-cert="part202">Inspect Cert</button>
+          </div>
+        </article>
+
+        <!-- 3. gpu-carfax-lite -->
+        <article class="tool-card">
+          <div>
+            <div class="tool-top">
+              <div>
+                <h3 class="tool-name">gpu-carfax-lite</h3>
+                <div class="tool-tagline">Secondary-Market H100 / A100 / H200 Telemetry Grader &amp; Escrow Gate</div>
+              </div>
+              <span class="badge badge-cyan">3-Yr OEM Warranty Cliff</span>
+            </div>
+            <p class="tool-desc" style="margin-top:10px;">
+              Fail-closed grading (<code>A+</code> / <code>A</code> / <code>B</code> / <code>C</code> / <code>FAIL</code>, exit code <code>2</code>) catching HBM3 remapped-row bank exhaustion, uncorrectable SRAM/DRAM ECC, peer-relative thermal resistance <code>ΔR_th</code> dry-out, NVLink lane loss, and PCIe downgrades before releasing $250k+/node wire escrow.
+            </p>
+          </div>
+          <div class="tool-proof">
+            <strong>Verified Escrow Pair (GPU_CARFAX-758771719569 vs C1526F1C518D):</strong><br/>
+            Mint 8&times; H100: Grade <strong>A+</strong> (<strong>0.89%</strong> max |ΔR_th|, <code>1.00x</code> RELEASE) vs Lemon Lot: Grade <strong>FAIL</strong> (<strong>+40.07%</strong> ΔR_th, HBM fail, 44.4% NVLink, <code>0.00x</code> REJECT).<br/>
+            <span style="color:#7dd3fc;">Enterprise Tier:</span> <strong>$600–$1,200/node</strong> air-gapped iPXE/USB <code>nvattest</code> SPDM + 700W burn-in + Ed25519 cert.
+          </div>
+          <div class="tool-actions">
+            <a class="btn btn-primary btn-sm" href="https://pjrpjr.github.io/gpu-carfax-lite/" target="_blank" rel="noopener noreferrer">Launch Live Grader &nearr;</a>
+            <a class="btn btn-amber btn-sm" href="https://github.com/pjrpjr/gpu-carfax-lite/issues/new?template=pre-escrow-gpu-lot.yml" target="_blank" rel="noopener noreferrer">Pre-Escrow Lot Intake &nearr;</a>
+            <a class="btn btn-sm" href="https://github.com/pjrpjr/gpu-carfax-lite" target="_blank" rel="noopener noreferrer">GitHub &amp; CLI</a>
+            <button class="btn btn-green btn-sm" data-load-cert="gpu">Inspect Cert</button>
+          </div>
+        </article>
+
+        <!-- 4. nsa-safe-harbor -->
+        <article class="tool-card">
+          <div>
+            <div class="tool-top">
+              <div>
+                <h3 class="tool-name">nsa-safe-harbor</h3>
+                <div class="tool-tagline">HIPAA §164.514(b)(2) X12 835/837P Scrubber &amp; $15 NSA-IDR Estimator</div>
+              </div>
+              <span class="badge badge-green">Post-June-2026 $15 / 50-Item</span>
+            </div>
+            <p class="tool-desc" style="margin-top:10px;">
+              Eliminates 60-day BAA delays with an offline Safe Harbor de-identifier (18 statutory identifiers + 17 Census &lt;20k ZIP3s mapped to <code>000</code> + fail-closed <code>exit 2</code> zero-PHI verifier), post-June-2026 <code>$15 / 50-item</code> batch ROI calculator, and <code>NY/CA/FL/IL/NJ/MI</code> fee-splitting guardrail.
+            </p>
+          </div>
+          <div class="tool-proof">
+            <strong>Verified Actuarial Cert (NSA_IDR_PACKER-1C0093EC6BD0):</strong><br/>
+            Empire Emergency Physicians (NY): <strong>1,802</strong> identifiers stripped (<strong>0 PHI leaks</strong>, <code>BAA=NO</code>) &middot; <strong>$11,037.25</strong> ready net EV (<strong>+$9,763.25</strong> unlock vs $115 legacy) &middot; <code>FIXED_TIERED_BATCH_FEE</code>.<br/>
+            <span style="color:#34d399;">Enterprise Tier:</span> <strong>Free 0-BAA Safe Harbor 835 Sizing Audit</strong> + 90-day cooling-off &amp; CMS Bulk CSV pack.
+          </div>
+          <div class="tool-actions">
+            <a class="btn btn-primary btn-sm" href="https://pjrpjr.github.io/nsa-safe-harbor/" target="_blank" rel="noopener noreferrer">Launch Live Scrubber &nearr;</a>
+            <a class="btn btn-amber btn-sm" href="https://github.com/pjrpjr/nsa-safe-harbor/issues/new?template=free-0-baa-835-audit.yml" target="_blank" rel="noopener noreferrer">Free 0-BAA 835 Audit &nearr;</a>
+            <a class="btn btn-sm" href="https://github.com/pjrpjr/nsa-safe-harbor" target="_blank" rel="noopener noreferrer">GitHub &amp; CLI</a>
+            <button class="btn btn-green btn-sm" data-load-cert="nsa">Inspect Cert</button>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- SECTION 2: ZERO-CDN PURE-JS ED25519 / SHA-256 CERTIFICATE INSPECTOR -->
+    <section id="inspector">
+      <div class="section-head">
+        <div>
+          <h2>2. Zero-CDN Pure-JS Ed25519 &amp; SHA-256 Certificate JSON Inspector</h2>
+          <p>
+            Independently verifies <code>sovereign.attest.v1</code> certificates directly in your browser using number-preserving Python-canonical JSON, SHA-256, and RFC 8032 Ed25519 (plus native WebCrypto cross-check when available) — zero servers, zero uploads, zero CDNs.
+          </p>
+        </div>
+        <span class="badge badge-cyan" id="crypto-engine-badge">Pure-JS RFC 8032 + SHA-256/512</span>
+      </div>
+
+      <div class="panel">
+        <div class="toolbar">
+          <button class="btn btn-sm btn-green" id="btn-preset-part202">Part202: webmd.com</button>
+          <button class="btn btn-sm btn-green" id="btn-preset-gpu">GPU-Carfax: 8&times; H100 A+</button>
+          <button class="btn btn-sm btn-green" id="btn-preset-dd2vm">Datadog: $840k Deterrent</button>
+          <button class="btn btn-sm btn-green" id="btn-preset-nsa">NSA-IDR: NY ER 0-BAA</button>
+          <button class="btn btn-sm btn-primary" id="btn-verify-now">Verify Signature Now</button>
+          <button class="btn btn-sm btn-red" id="btn-tamper">Simulate 1-Byte Tamper</button>
+          <button class="btn btn-sm" id="btn-restore">Restore Original</button>
+          <label style="margin:0;cursor:pointer;">
+            <span class="btn btn-sm">Upload .cert.json</span>
+            <input type="file" id="cert-file-input" accept=".json,application/json" style="display:none;" />
+          </label>
+          <button class="btn btn-sm" id="btn-copy-openssl">Copy OpenSSL CLI Verify</button>
+        </div>
+
+        <div class="inspector-grid">
+          <div>
+            <label for="cert-json-input" style="display:block;font-family:var(--mono);font-size:11.5px;color:var(--text-dim);margin-bottom:6px;">
+              SIGNED CERTIFICATE JSON (<code>sovereign.attest.v1</code> — EDIT ANY BYTE TO TEST TAMPER DETECTION)
+            </label>
+            <textarea id="cert-json-input" class="cert-input" spellcheck="false"></textarea>
+          </div>
+
+          <div>
+            <div id="verify-banner" class="verify-banner verify-pass">
+              <div>
+                <div style="font-family:var(--mono);font-size:11px;color:var(--text-dim);">CRYPTOGRAPHIC VERDICT</div>
+                <div id="verify-verdict" class="verify-status-txt" style="color:#34d399;">VERIFIED_ED25519</div>
+              </div>
+              <span id="verify-badge" class="badge badge-green">4/4 CHECKS PASS</span>
+            </div>
+
+            <div class="meta-strip">
+              <div class="meta-cell"><div class="mk">Certificate ID</div><div class="mv" id="meta-cert-id">-</div></div>
+              <div class="meta-cell"><div class="mk">Adapter</div><div class="mv" id="meta-adapter">-</div></div>
+              <div class="meta-cell"><div class="mk">Subject</div><div class="mv" id="meta-subject">-</div></div>
+              <div class="meta-cell"><div class="mk">Issued At (UTC)</div><div class="mv" id="meta-issued">-</div></div>
+              <div class="meta-cell"><div class="mk">Key Fingerprint</div><div class="mv" id="meta-fp">-</div></div>
+              <div class="meta-cell"><div class="mk">Nonce</div><div class="mv" id="meta-nonce">-</div></div>
+            </div>
+
+            <div class="stage-list" id="verify-stages"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 3: VERIFIED 2026 TELEMETRY HIGHLIGHTS -->
+    <section id="telemetry">
+      <div class="section-head">
+        <div>
+          <h2>3. Verified 2026 Cross-Vertical Telemetry Highlights</h2>
+          <p>Sample verified Ed25519 certificates captured on <code>2026-12-06</code> across live U.S. web properties (US direct pipe) and hardware/finops/RCM benchmarks.</p>
+        </div>
+        <span class="badge badge-green">128/128 Verified · 0 Failed Signatures</span>
+      </div>
+
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Vertical / Adapter</th>
+              <th>Subject / Target</th>
+              <th>Certificate ID</th>
+              <th>Key Fingerprint</th>
+              <th>Verified Quantitative Observation</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><span class="badge badge-amber">Part202-Radar</span></td>
+              <td><code>webmd.com</code></td>
+              <td><code>PART202_RADAR-ADC9BB5DAB8B</code></td>
+              <td><code>23981885d5b12655</code></td>
+              <td>623 <code>/ads.txt</code> records; Line 289 <code>mintegral.com</code> (<code>10026 RESELLER</code>); 27 upstream SSP reference-entity seats.</td>
+            </tr>
+            <tr>
+              <td><span class="badge badge-amber">Part202-Radar</span></td>
+              <td><code>cnn.com</code></td>
+              <td><code>PART202_RADAR-696FF21FDB68</code></td>
+              <td><code>23981885d5b12655</code></td>
+              <td>860 <code>/ads.txt</code> records; Line 383 <code>mintegral.com</code> (<code>10043 RESELLER</code>); 33 upstream SSP reference-entity seats.</td>
+            </tr>
+            <tr>
+              <td><span class="badge badge-amber">Part202-Radar</span></td>
+              <td><code>everydayhealth.com</code></td>
+              <td><code>PART202_RADAR-1E89016DA13F</code></td>
+              <td><code>23981885d5b12655</code></td>
+              <td>100 <code>/ads.txt</code> records; 38 upstream SSP ecosystem seats across <code>pubmatic.com</code>, <code>indexexchange.com</code>, <code>inmobi.com</code>, <code>triplelift.com</code>, <code>sharethrough.com</code>.</td>
+            </tr>
+            <tr>
+              <td><span class="badge badge-amber">Part202-Radar</span></td>
+              <td><code>emedicinehealth.com</code> · <code>greatist.com</code> · <code>psychcentral.com</code></td>
+              <td><code>PART202_RADAR-005EC8005DC4</code> (et al.)</td>
+              <td><code>23981885d5b12655</code></td>
+              <td>Zero-token parallel sweeper (<code>0</code> LLM tokens): direct <code>/ads.txt</code> <code>mintegral.com</code> RESELLER hits + 27 SSP seats each; <code>washingtonpost.com</code> 15 SSP seats.</td>
+            </tr>
+            <tr>
+              <td><span class="badge badge-cyan">GPU-Carfax</span></td>
+              <td><code>hgx-h100-us-west-042</code> (8&times; H100)</td>
+              <td><code>GPU_CARFAX-758771719569</code></td>
+              <td><code>23981885d5b12655</code></td>
+              <td>Grade <strong>A+</strong> (<code>RELEASE</code>): 8/8 SPDM verified, 0 unc HBM rows, 0.89% max |&Delta;R<sub>th</sub>|, 1.00x valuation vs Grade <strong>B</strong> <code>dal-019</code> (<code>GPU_CARFAX-C1526F1C518D</code>).</td>
+            </tr>
+            <tr>
+              <td><span class="badge badge-green">Datadog Deterrent</span></td>
+              <td><code>Meridian FinTech Corp</code> ($840k/yr)</td>
+              <td><code>DATADOG_DETERRENT-D44A23C0CD30</code></td>
+              <td><code>23981885d5b12655</code></td>
+              <td><strong>99.4%</strong> live intake parity, 76.92% AST map, <code>"is_reliable":false</code> gate PASS; Option A <strong>$378k–$420k/yr</strong> savings / Option B <strong>$585,480/yr</strong> BYOC cutover.</td>
+            </tr>
+            <tr>
+              <td><span class="badge badge-green">NSA-IDR Packer</span></td>
+              <td><code>EMPIRE EMERGENCY PHYSICIANS PC</code> (NY)</td>
+              <td><code>NSA_IDR_PACKER-1C0093EC6BD0</code></td>
+              <td><code>23981885d5b12655</code></td>
+              <td><strong>1,802</strong> PHI tokens stripped (<code>0</code> leaks / <code>BAA=NO</code>); 50-item ready batch <strong>$11,037.25</strong> net EV (<strong>+$9,763.25</strong> post-June-2026 unlock); NY fixed-tier compliance.</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="disclaimer-box">
+        <strong>Strict Scope &amp; Non-Accusatory Methodology:</strong>
+        Part202 observations document publicly accessible IAB Tech Lab <code>/ads.txt</code>, public SSP <code>sellers.json</code> tables, and HTTP redirects cross-referenced against public SEC/HKEX corporate filings under <code>28 CFR §202.209</code>. An entry does <strong>not</strong> assert covered-person status, 50%+ ownership, threshold exceedance, or legal non-compliance. Non-programmatic / social-link-only domains without <code>/ads.txt</code> are filtered out to prevent false-positive attribution.
+      </div>
+    </section>
+
+    <!-- SECTION 4: ZERO-SERVER ENTERPRISE B2B INBOUND CRM -->
+    <section id="crm">
+      <div class="section-head">
+        <div>
+          <h2>4. Zero-Server Enterprise B2B Inbound CRM (30-Second YAML Forms)</h2>
+          <p>Select your vertical below to open a structured 30-second GitHub Issue Form pre-configured with strict confidentiality, non-accusatory, or HIPAA zero-PHI guardrails.</p>
+        </div>
+      </div>
+
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Vertical / Repo</th>
+              <th>Enterprise Engagement</th>
+              <th>30-Second Intake Fields</th>
+              <th>Guardrails &amp; Commercial Terms</th>
+              <th>1-Click Intake</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><code>pjrpjr/dd2vm</code></td>
+              <td><strong>7-Day BYOC Readiness Pack</strong></td>
+              <td>Annual DD spend tier, renewal window, VPC cloud (AWS/GCP/Azure)</td>
+              <td>Flat fixed fee <strong>$5k–$15k</strong>, <strong>0% savings share</strong>, zero MSA pricing disclosure</td>
+              <td><a class="btn btn-amber btn-sm" href="https://github.com/pjrpjr/dd2vm/issues/new?template=7-day-readiness-pack.yml" target="_blank" rel="noopener noreferrer">Open Form &nearr;</a></td>
+            </tr>
+            <tr>
+              <td><code>pjrpjr/part202-audit-lite</code></td>
+              <td><strong>Privileged Kovel Briefing</strong></td>
+              <td>Counsel / in-house role, domain count, industry vertical</td>
+              <td><strong>Strictly non-accusatory</strong>; public issue boundary notice; private counsel channel routing</td>
+              <td><a class="btn btn-amber btn-sm" href="https://github.com/pjrpjr/part202-audit-lite/issues/new?template=kovel-privileged-briefing.yml" target="_blank" rel="noopener noreferrer">Open Form &nearr;</a></td>
+            </tr>
+            <tr>
+              <td><code>pjrpjr/gpu-carfax-lite</code></td>
+              <td><strong>Pre-Escrow GPU Lot Cert</strong></td>
+              <td>GPU SKU (H100/A100/H200), node count, warehouse region (NA/EU/SG), target escrow date</td>
+              <td><strong>$600–$1,200/node</strong> air-gapped iPXE/USB SPDM + 700W R<sub>th</sub> + Ed25519; no serials/IPs</td>
+              <td><a class="btn btn-amber btn-sm" href="https://github.com/pjrpjr/gpu-carfax-lite/issues/new?template=pre-escrow-gpu-lot.yml" target="_blank" rel="noopener noreferrer">Open Form &nearr;</a></td>
+            </tr>
+            <tr>
+              <td><code>pjrpjr/nsa-safe-harbor</code></td>
+              <td><strong>Free 0-BAA Safe Harbor 835 Audit</strong></td>
+              <td>Specialty (ER/Anesthesia/Pathology/etc.), state fee-splitting check, monthly OON volume</td>
+              <td><strong>STRICT ZERO-PHI</strong> confirmation (<code>45 CFR §164.514(b)(2)</code>); NY/CA/FL/IL/NJ/MI fixed-tier guard</td>
+              <td><a class="btn btn-amber btn-sm" href="https://github.com/pjrpjr/nsa-safe-harbor/issues/new?template=free-0-baa-835-audit.yml" target="_blank" rel="noopener noreferrer">Open Form &nearr;</a></td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <footer>
+      <div>
+        <strong>Sovereign Proof Hub</strong> &middot; MIT Licensed &middot; Zero External Dependencies &middot; Zero-CDN Static Verification.
+      </div>
+      <div style="display:flex;gap:14px;flex-wrap:wrap;">
+        <a href="https://github.com/pjrpjr/dd2vm" target="_blank" rel="noopener noreferrer">dd2vm</a>
+        <a href="https://github.com/pjrpjr/part202-audit-lite" target="_blank" rel="noopener noreferrer">part202-audit-lite</a>
+        <a href="https://github.com/pjrpjr/gpu-carfax-lite" target="_blank" rel="noopener noreferrer">gpu-carfax-lite</a>
+        <a href="https://github.com/pjrpjr/nsa-safe-harbor" target="_blank" rel="noopener noreferrer">nsa-safe-harbor</a>
+      </div>
+    </footer>
+  </main>
+
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+  <script>
+  (function () {
+    "use strict";
+
+    /* =========================================================================
+     * 1. Embedded Real Signed Sample Certificates (sovereign.attest.v1)
+     * ========================================================================= */
+    const SAMPLE_CERTS = {
+      part202: "{\n  \"schema\": \"sovereign.attest.v1\",\n  \"cert_id\": \"PART202_RADAR-ADC9BB5DAB8B\",\n  \"adapter\": \"part202_radar\",\n  \"subject\": \"webmd.com\",\n  \"issued_at\": \"2026-12-06T12:16:28Z\",\n  \"nonce\": \"\",\n  \"key_fingerprint\": \"23981885d5b12655\",\n  \"payload_sha256\": \"adc9bb5dab8be489e9702eafb54a5e0063c8c5b2cd0c18dc7813e8462be4b17f\",\n  \"pub_key_pem\": \"-----BEGIN PUBLIC KEY-----\\nMCowBQYDK2VwAyEAKwp3t9m64Mq/n4f+Qq1lHozcCpy6QjGwjFY5o16zNkE=\\n-----END PUBLIC KEY-----\\n\",\n  \"payload\": {\n    \"schema\": \"part202.forensic_report.v1\",\n    \"domain\": \"webmd.com\",\n    \"captured_at\": \"2026-12-06T12:16:22Z\",\n    \"transport\": \"racknerd_us_direct\",\n    \"homepage_status\": 200,\n    \"homepage_final_url\": \"https://www.webmd.com/\",\n    \"external_reference_count\": 67,\n    \"third_party_reference_count\": 62,\n    \"direct_reference_hits\": [],\n    \"redirect_chains\": [\n      {\n        \"kind\": \"homepage\",\n        \"seed_url\": \"https://webmd.com/\",\n        \"hop_count\": 2,\n        \"redirect_statuses\": [\n          301\n        ],\n        \"distinct_hosts\": [\n          \"webmd.com\",\n          \"www.webmd.com\"\n        ],\n        \"cookie_names_set\": [\n          \"BIGipServerredirects.ma1.webmd.com-443\",\n          \"VisitorId\",\n          \"__cf_bm\",\n          \"ab\",\n          \"gtinfo\",\n          \"lrt_wrk\"\n        ],\n        \"sensitive_categories\": [],\n        \"is_cookie_sync\": true,\n        \"touches_reference_registry\": false,\n        \"registry_matches\": [],\n        \"hops\": [\n          {\n            \"hop_index\": 0,\n            \"status\": 301,\n            \"host\": \"webmd.com\",\n            \"location\": \"https://www.webmd.com/\",\n            \"set_cookie_names\": [\n              \"BIGipServerredirects.ma1.webmd.com-443\"\n            ],\n            \"sensitive_categories\": []\n          },\n          {\n            \"hop_index\": 1,\n            \"status\": 200,\n            \"host\": \"www.webmd.com\",\n            \"location\": \"\",\n            \"set_cookie_names\": [\n              \"lrt_wrk\",\n              \"gtinfo\",\n              \"VisitorId\",\n              \"ab\",\n              \"__cf_bm\"\n            ],\n            \"sensitive_categories\": []\n          }\n        ]\n      },\n      {\n        \"kind\": \"third_party_probe\",\n        \"seed_url\": \"https://securepubads.g.doubleclick.net\",\n        \"hop_count\": 1,\n        \"redirect_statuses\": [],\n        \"distinct_hosts\": [\n          \"securepubads.g.doubleclick.net\"\n        ],\n        \"cookie_names_set\": [],\n        \"sensitive_categories\": [],\n        \"is_cookie_sync\": false,\n        \"touches_reference_registry\": false,\n        \"registry_matches\": [],\n        \"hops\": [\n          {\n            \"hop_index\": 0,\n            \"status\": 404,\n            \"host\": \"securepubads.g.doubleclick.net\",\n            \"location\": \"\",\n            \"set_cookie_names\": [],\n            \"sensitive_categories\": []\n          }\n        ]\n      },\n      {\n        \"kind\": \"third_party_probe\",\n        \"seed_url\": \"https://securepubads.g.doubleclick.net/tag/js/gpt.js\",\n        \"hop_count\": 1,\n        \"redirect_statuses\": [],\n        \"distinct_hosts\": [\n          \"securepubads.g.doubleclick.net\"\n        ],\n        \"cookie_names_set\": [],\n        \"sensitive_categories\": [],\n        \"is_cookie_sync\": false,\n        \"touches_reference_registry\": false,\n        \"registry_matches\": [],\n        \"hops\": [\n          {\n            \"hop_index\": 0,\n            \"status\": 200,\n            \"host\": \"securepubads.g.doubleclick.net\",\n            \"location\": \"\",\n            \"set_cookie_names\": [],\n            \"sensitive_categories\": []\n          }\n        ]\n      },\n      {\n        \"kind\": \"third_party_probe\",\n        \"seed_url\": \"https://assets.adobedtm.com/2c8c1e17b98c/27339f98909a/launch-3931f206f4f7.min.js\",\n        \"hop_count\": 1,\n        \"redirect_statuses\": [],\n        \"distinct_hosts\": [\n          \"assets.adobedtm.com\"\n        ],\n        \"cookie_names_set\": [],\n        \"sensitive_categories\": [],\n        \"is_cookie_sync\": false,\n        \"touches_reference_registry\": false,\n        \"registry_matches\": [],\n        \"hops\": [\n          {\n            \"hop_index\": 0,\n            \"status\": 200,\n            \"host\": \"assets.adobedtm.com\",\n            \"location\": \"\",\n            \"set_cookie_names\": [],\n            \"sensitive_categories\": []\n          }\n        ]\n      },\n      {\n        \"kind\": \"third_party_probe\",\n        \"seed_url\": \"https://img-embody.lb.wbmdstatic.com/embody/live/embody/embody_assets/editorial-images/951x634-Feature-Acne-and-GLPs-Face.jpg?resize=400px:*&output-quality=70\",\n        \"hop_count\": 1,\n        \"redirect_statuses\": [],\n        \"distinct_hosts\": [\n          \"img-embody.lb.wbmdstatic.com\"\n        ],\n        \"cookie_names_set\": [],\n        \"sensitive_categories\": [],\n        \"is_cookie_sync\": false,\n        \"touches_reference_registry\": false,\n        \"registry_matches\": [],\n        \"hops\": [\n          {\n            \"hop_index\": 0,\n            \"status\": 200,\n            \"host\": \"img-embody.lb.wbmdstatic.com\",\n            \"location\": \"\",\n            \"set_cookie_names\": [],\n            \"sensitive_categories\": []\n          }\n        ]\n      },\n      {\n        \"kind\": \"third_party_probe\",\n        \"seed_url\": \"https://img.lb.wbmdstatic.com/vim/live/consumer_assets/site_images/articles/health_tools/causes_of_skin_discoloration_slideshow/1800ss_getty_rf_age_spots_on_hand.jpg?resize=484px:*&output-quality=70\",\n        \"hop_count\": 1,\n        \"redirect_statuses\": [],\n        \"distinct_hosts\": [\n          \"img.lb.wbmdstatic.com\"\n        ],\n        \"cookie_names_set\": [],\n        \"sensitive_categories\": [],\n        \"is_cookie_sync\": false,\n        \"touches_reference_registry\": false,\n        \"registry_matches\": [],\n        \"hops\": [\n          {\n            \"hop_index\": 0,\n            \"status\": 200,\n            \"host\": \"img.lb.wbmdstatic.com\",\n            \"location\": \"\",\n            \"set_cookie_names\": [],\n            \"sensitive_categories\": []\n          }\n        ]\n      },\n      {\n        \"kind\": \"third_party_probe\",\n        \"seed_url\": \"https://img.lb.wbmdstatic.com/vim/live/webmd/consumer_assets/site_images/article_thumbnails/blog_posts/ms/1800x1200_getty_rf_football_players.jpg?resize=400px:*&output-quality=70\",\n        \"hop_count\": 1,\n        \"redirect_statuses\": [],\n        \"distinct_hosts\": [\n          \"img.lb.wbmdstatic.com\"\n        ],\n        \"cookie_names_set\": [],\n        \"sensitive_categories\": [],\n        \"is_cookie_sync\": false,\n        \"touches_reference_registry\": false,\n        \"registry_matches\": [],\n        \"hops\": [\n          {\n            \"hop_index\": 0,\n            \"status\": 200,\n            \"host\": \"img.lb.wbmdstatic.com\",\n            \"location\": \"\",\n            \"set_cookie_names\": [],\n            \"sensitive_categories\": []\n          }\n        ]\n      },\n      {\n        \"kind\": \"third_party_probe\",\n        \"seed_url\": \"https://img.wbmdstatic.com/vim/live/webmd/consumer_assets/site_images/logos/webmd/web/webmd_logo_white.svg\",\n        \"hop_count\": 1,\n        \"redirect_statuses\": [],\n        \"distinct_hosts\": [\n          \"img.wbmdstatic.com\"\n        ],\n        \"cookie_names_set\": [],\n        \"sensitive_categories\": [],\n        \"is_cookie_sync\": false,\n        \"touches_reference_registry\": false,\n        \"registry_matches\": [],\n        \"hops\": [\n          {\n            \"hop_index\": 0,\n            \"status\": 200,\n            \"host\": \"img.wbmdstatic.com\",\n            \"location\": \"\",\n            \"set_cookie_names\": [],\n            \"sensitive_categories\": []\n          }\n        ]\n      },\n      {\n        \"kind\": \"third_party_probe\",\n        \"seed_url\": \"https://img.wbmdstatic.com/vim/live/webmd/consumer_assets/site_images/oncology/1/images/webmd-logo-white.svg\",\n        \"hop_count\": 1,\n        \"redirect_statuses\": [],\n        \"distinct_hosts\": [\n          \"img.wbmdstatic.com\"\n        ],\n        \"cookie_names_set\": [],\n        \"sensitive_categories\": [],\n        \"is_cookie_sync\": false,\n        \"touches_reference_registry\": false,\n        \"registry_matches\": [],\n        \"hops\": [\n          {\n            \"hop_index\": 0,\n            \"status\": 200,\n            \"host\": \"img.wbmdstatic.com\",\n            \"location\": \"\",\n            \"set_cookie_names\": [],\n            \"sensitive_categories\": []\n          }\n        ]\n      },\n      {\n        \"kind\": \"third_party_probe\",\n        \"seed_url\": \"https://privacy-policy.truste.com/privacy-seal/seal?rid=07326333-3522-463d-81bf-f00fd7171fff\",\n        \"hop_count\": 1,\n        \"redirect_statuses\": [],\n        \"distinct_hosts\": [\n          \"privacy-policy.truste.com\"\n        ],\n        \"cookie_names_set\": [],\n        \"sensitive_categories\": [],\n        \"is_cookie_sync\": false,\n        \"touches_reference_registry\": false,\n        \"registry_matches\": [],\n        \"hops\": [\n          {\n            \"hop_index\": 0,\n            \"status\": 200,\n            \"host\": \"privacy-policy.truste.com\",\n            \"location\": \"\",\n            \"set_cookie_names\": [],\n            \"sensitive_categories\": []\n          }\n        ]\n      },\n      {\n        \"kind\": \"third_party_probe\",\n        \"seed_url\": \"https://www.google.com/recaptcha/enterprise.js?render=6LfHvYspAAAAAA1NxrDD0jWC8JyjXvvfRnwrPI_5\",\n        \"hop_count\": 1,\n        \"redirect_statuses\": [],\n        \"distinct_hosts\": [\n          \"www.google.com\"\n        ],\n        \"cookie_names_set\": [],\n        \"sensitive_categories\": [],\n        \"is_cookie_sync\": false,\n        \"touches_reference_registry\": false,\n        \"registry_matches\": [],\n        \"hops\": [\n          {\n            \"hop_index\": 0,\n            \"status\": 200,\n            \"host\": \"www.google.com\",\n            \"location\": \"\",\n            \"set_cookie_names\": [],\n            \"sensitive_categories\": []\n          }\n        ]\n      }\n    ],\n    \"cookie_sync_chain_count\": 1,\n    \"redirect_sync_reference_hits\": 0,\n    \"ads_txt_summary\": {\n      \"url\": \"https://www.webmd.com/ads.txt\",\n      \"status\": 200,\n      \"total_records\": 623,\n      \"direct_count\": 134,\n      \"reseller_count\": 489,\n      \"unique_exchange_count\": 139,\n      \"registry_hits\": [\n        {\n          \"line\": 289,\n          \"exchange_domain\": \"mintegral.com\",\n          \"publisher_account_id\": \"10026\",\n          \"relationship\": \"RESELLER\",\n          \"entity_id\": \"mintegral_mobvista\",\n          \"entity_name\": \"Mintegral / Mobvista\",\n          \"jurisdiction\": \"CN\",\n          \"country_of_concern\": true,\n          \"public_source\": \"HKEX 1860.HK annual filings (Mobvista Inc.) and public SSP sellers.json registries (including AppLovin/PubMatic/OpenX/Magnite partner tables)\",\n          \"matched_domain\": \"mintegral.com\"\n        }\n      ]\n    },\n    \"sellers_json_summary\": [\n      {\n        \"ssp_domain\": \"mintegral.com\",\n        \"status\": 200,\n        \"total_sellers\": 2711,\n        \"confidential_count\": 0,\n        \"intermediary_count\": 13,\n        \"publisher_seat_matches\": [],\n        \"covered_ecosystem_count\": 12,\n        \"covered_ecosystem_sample\": [\n          {\n            \"ssp_domain\": \"mintegral.com\",\n            \"seller_id\": \"9293\",\n            \"name\": \"Cheetah Technology Corporation Limited\",\n            \"domain\": \"cmcm.com\",\n            \"seller_type\": \"PUBLISHER\",\n            \"is_confidential\": false,\n            \"matched_on\": \"domain\",\n            \"entity_id\": \"cheetah_mobile\",\n            \"entity_name\": \"Cheetah Mobile\",\n            \"jurisdiction\": \"CN\",\n            \"public_source\": \"SEC Form 20-F (Cheetah Mobile Inc., NYSE: CMCM) and public SSP sellers.json registries (including AppLovin-partnered seller tables)\"\n          },\n          {\n            \"ssp_domain\": \"mintegral.com\",\n            \"seller_id\": \"23357\",\n            \"name\": \"BIGO TECHNOLOGY PTE LTD\",\n            \"domain\": \"bigo.sg\",\n            \"seller_type\": \"PUBLISHER\",\n            \"is_confidential\": false,\n            \"matched_on\": \"domain\",\n            \"entity_id\": \"bigo_joyy\",\n            \"entity_name\": \"Bigo Ads / JOYY\",\n            \"jurisdiction\": \"CN\",\n            \"public_source\": \"SEC Form 20-F (JOYY Inc., NASDAQ: YY) and public SSP sellers.json partner registries (AppLovin/ad-exchange listings)\"\n          },\n          {\n            \"ssp_domain\": \"mintegral.com\",\n            \"seller_id\": \"30540\",\n            \"name\": \"Direct Cursus Computer Systems Trading LLC\",\n            \"domain\": \"yandex.com\",\n            \"seller_type\": \"PUBLISHER\",\n            \"is_confidential\": false,\n            \"matched_on\": \"domain\",\n            \"entity_id\": \"yandex_ru\",\n            \"entity_name\": \"Yandex / Yandex Metrica\",\n            \"jurisdiction\": \"RU\",\n            \"public_source\": \"Public corporate filings and IAB ads.txt / sellers.json registries (RU under 28 CFR §202.209)\"\n          },\n          {\n            \"ssp_domain\": \"mintegral.com\",\n            \"seller_id\": \"31335\",\n            \"name\": \"Tencent Music Entertainment Hong Kong Limited\",\n            \"domain\": \"wesingapp.com\",\n            \"seller_type\": \"PUBLISHER\",\n            \"is_confidential\": false,\n            \"matched_on\": \"entity_name\",\n            \"entity_id\": \"tencent_wechat\",\n            \"entity_name\": \"Tencent / WeChat\",\n            \"jurisdiction\": \"CN\",\n            \"public_source\": \"HKEX 0700.HK annual filings (Tencent Holdings Limited) and public DNS records\"\n          },\n          {\n            \"ssp_domain\": \"mintegral.com\",\n            \"seller_id\": \"32065\",\n            \"name\": \"深圳市乔安科技有限公司\",\n            \"domain\": \"qiaoan.tmall.com\",\n            \"seller_type\": \"PUBLISHER\",\n            \"is_confidential\": false,\n            \"matched_on\": \"domain\",\n            \"entity_id\": \"alibaba_aliexpress\",\n            \"entity_name\": \"Alibaba / AliExpress / Alimama / Umeng\",\n            \"jurisdiction\": \"CN\",\n            \"public_source\": \"SEC Form 20-F (Alibaba Group Holding Limited, NYSE: BABA) and IAB sellers.json listings\"\n          },\n          {\n            \"ssp_domain\": \"mintegral.com\",\n            \"seller_id\": \"33825\",\n            \"name\": \"Bytedance Pte. Ltd.\",\n            \"domain\": \"www.capcut.com\",\n            \"seller_type\": \"PUBLISHER\",\n            \"is_confidential\": false,\n            \"matched_on\": \"entity_name\",\n            \"entity_id\": \"bytedance_tiktok\",\n            \"entity_name\": \"TikTok / ByteDance / Pangle\",\n            \"jurisdiction\": \"CN\",\n            \"public_source\": \"Public corporate disclosures, TikTok Legal/Privacy documentation, and IAB Tech Lab sellers.json public registries\"\n          },\n          {\n            \"ssp_domain\": \"mintegral.com\",\n            \"seller_id\": \"37563\",\n            \"name\": \"广西南宁深飞悦网络科技有限公司\",\n            \"domain\": \"overseagames-1305390316.cos.eu-frankfurt.myqcloud.com\",\n            \"seller_type\": \"PUBLISHER\",\n            \"is_confidential\": false,\n            \"matched_on\": \"domain\",\n            \"entity_id\": \"tencent_wechat\",\n            \"entity_name\": \"Tencent / WeChat\",\n            \"jurisdiction\": \"CN\",\n            \"public_source\": \"HKEX 0700.HK annual filings (Tencent Holdings Limited) and public DNS records\"\n          },\n          {\n            \"ssp_domain\": \"mintegral.com\",\n            \"seller_id\": \"42376\",\n            \"name\": \"Saqib Ali\",\n            \"domain\": \"docs.qq.com\",\n            \"seller_type\": \"PUBLISHER\",\n            \"is_confidential\": false,\n            \"matched_on\": \"domain\",\n            \"entity_id\": \"tencent_wechat\",\n            \"entity_name\": \"Tencent / WeChat\",\n            \"jurisdiction\": \"CN\",\n            \"public_source\": \"HKEX 0700.HK annual filings (Tencent Holdings Limited) and public DNS records\"\n          },\n          {\n            \"ssp_domain\": \"mintegral.com\",\n            \"seller_id\": \"57559\",\n            \"name\": \"UCWEB SINGAPORE PTE. LTD.\",\n            \"domain\": \"ucweb.com\",\n            \"seller_type\": \"PUBLISHER\",\n            \"is_confidential\": false,\n            \"matched_on\": \"domain\",\n            \"entity_id\": \"alibaba_aliexpress\",\n            \"entity_name\": \"Alibaba / AliExpress / Alimama / Umeng\",\n            \"jurisdiction\": \"CN\",\n            \"public_source\": \"SEC Form 20-F (Alibaba Group Holding Limited, NYSE: BABA) and IAB sellers.json listings\"\n          },\n          {\n            \"ssp_domain\": \"mintegral.com\",\n            \"seller_id\": \"58003\",\n            \"name\": \"Kwai Technology Limited\",\n            \"domain\": \"m.kittyfunny.com\",\n            \"seller_type\": \"PUBLISHER\",\n            \"is_confidential\": false,\n            \"matched_on\": \"entity_name\",\n            \"entity_id\": \"kuaishou_kwai\",\n            \"entity_name\": \"Kuaishou / Kwai\",\n            \"jurisdiction\": \"CN\",\n            \"public_source\": \"HKEX 1024.HK annual filings (Kuaishou Technology) and public sellers.json listings\"\n          },\n          {\n            \"ssp_domain\": \"mintegral.com\",\n            \"seller_id\": \"31064\",\n            \"name\": \"bigo\",\n            \"domain\": \"bigo.sg\",\n            \"seller_type\": \"INTERMEDIARY\",\n            \"is_confidential\": false,\n            \"matched_on\": \"domain\",\n            \"entity_id\": \"bigo_joyy\",\n            \"entity_name\": \"Bigo Ads / JOYY\",\n            \"jurisdiction\": \"CN\",\n            \"public_source\": \"SEC Form 20-F (JOYY Inc., NASDAQ: YY) and public SSP sellers.json partner registries (AppLovin/ad-exchange listings)\"\n          },\n          {\n            \"ssp_domain\": \"mintegral.com\",\n            \"seller_id\": \"29431\",\n            \"name\": \"yandex\",\n            \"domain\": \"yandex.com\",\n            \"seller_type\": \"INTERMEDIARY\",\n            \"is_confidential\": false,\n            \"matched_on\": \"domain\",\n            \"entity_id\": \"yandex_ru\",\n            \"entity_name\": \"Yandex / Yandex Metrica\",\n            \"jurisdiction\": \"RU\",\n            \"public_source\": \"Public corporate filings and IAB ads.txt / sellers.json registries (RU under 28 CFR §202.209)\"\n          }\n        ],\n        \"error\": \"\"\n      },\n      {\n        \"ssp_domain\": \"teads.tv\",\n        \"status\": 403,\n        \"total_sellers\": 0,\n        \"confidential_count\": 0,\n        \"intermediary_count\": 0,\n        \"publisher_seat_matches\": [],\n        \"covered_ecosystem_count\": 0,\n        \"covered_ecosystem_sample\": [],\n        \"error\": \"HTTP 403\"\n      },\n      {\n        \"ssp_domain\": \"indexexchange.com\",\n        \"status\": 200,\n        \"total_sellers\": 4053,\n        \"confidential_count\": 0,\n        \"intermediary_count\": 2276,\n        \"publisher_seat_matches\": [\n          {\n            \"ssp_domain\": \"indexexchange.com\",\n            \"seller_id\": \"193431\",\n            \"name\": \"WebMD\",\n            \"domain\": \"webmd.com\",\n            \"seller_type\": \"PUBLISHER\",\n            \"is_confidential\": false,\n            \"is_passthrough\": false,\n            \"registry_match\": null\n          },\n          {\n            \"ssp_domain\": \"indexexchange.com\",\n            \"seller_id\": \"202057\",\n            \"name\": \"WebMD\",\n            \"domain\": \"webmd.com\",\n            \"seller_type\": \"PUBLISHER\",\n            \"is_confidential\": false,\n            \"is_passthrough\": false,\n            \"registry_match\": null\n          },\n          {\n            \"ssp_domain\": \"indexexchange.com\",\n            \"seller_id\": \"184775\",\n            \"name\": \"Snigel Web Services Ltd\",\n            \"domain\": \"snigelweb.com\",\n            \"seller_type\": \"INTERMEDIARY\",\n            \"is_confidential\": false,\n            \"is_passthrough\": false,\n            \"registry_match\": null\n          },\n          {\n            \"ssp_domain\": \"indexexchange.com\",\n            \"seller_id\": \"191306\",\n            \"name\": \"Infolinks\",\n            \"domain\": \"infolinks.com\",\n            \"seller_type\": \"INTERMEDIARY\",\n            \"is_confidential\": false,\n            \"is_passthrough\": false,\n            \"registry_match\": null\n          },\n          {\n            \"ssp_domain\": \"indexexchange.com\",\n            \"seller_id\": \"184940\",\n            \"name\": \"WebMD (via Google OB)\",\n            \"domain\": \"google.com\",\n            \"seller_type\": \"INTERMEDIARY\",\n            \"is_confidential\": false,\n            \"is_passthrough\": false,\n            \"registry_match\": null\n          },\n          {\n            \"ssp_domain\": \"indexexchange.com\",\n            \"seller_id\": \"192410\",\n            \"name\": \"Amazon Publisher Services\",\n            \"domain\": \"aps.amazon.com\",\n            \"seller_type\": \"BOTH\",\n            \"is_confidential\": false,\n            \"is_passthrough\": false,\n            \"registry_match\": null\n          }\n        ],\n        \"covered_ecosystem_count\": 9,\n        \"covered_ecosystem_sample\": [\n          {\n            \"ssp_domain\": \"indexexchange.com\",\n            \"seller_id\": \"216115\",\n            \"name\": \"TenCent China\",\n            \"domain\": \"wetv.vip\",\n            \"seller_type\": \"PUBLISHER\",\n            \"is_confidential\": false,\n            \"matched_on\": \"entity_name\",\n            \"entity_id\": \"tencent_wechat\",\n            \"entity_name\": \"Tencent / WeChat\",\n            \"jurisdiction\": \"CN\",\n            \"public_source\": \"HKEX 0700.HK annual filings (Tencent Holdings Limited) and public DNS records\"\n          },\n          {\n            \"ssp_domain\": \"indexexchange.com\",\n            \"seller_id\": \"196987\",\n            \"name\": \"TenCent China\",\n            \"domain\": \"wetv.vip\",\n            \"seller_type\": \"PUBLISHER\",\n            \"is_confidential\": false,\n            \"matched_on\": \"entity_name\",\n            \"entity_id\": \"tencent_wechat\",\n            \"entity_name\": \"Tencent / WeChat\",\n            \"jurisdiction\": \"CN\",\n            \"public_source\": \"HKEX 0700.HK annual filings (Tencent Holdings Limited) and public DNS records\"\n          },\n          {\n            \"ssp_domain\": \"indexexchange.com\",\n            \"seller_id\": \"216400\",\n            \"name\": \"Pangle\",\n            \"domain\": \"pangleglobal.com\",\n            \"seller_type\": \"PUBLISHER\",\n            \"is_confidential\": false,\n            \"matched_on\": \"domain\",\n            \"entity_id\": \"bytedance_tiktok\",\n            \"entity_name\": \"TikTok / ByteDance / Pangle\",\n            \"jurisdiction\": \"CN\",\n            \"public_source\": \"Public corporate disclosures, TikTok Legal/Privacy documentation, and IAB Tech Lab sellers.json public registries\"\n          },\n          {\n            \"ssp_domain\": \"indexexchange.com\",\n            \"seller_id\": \"193004\",\n            \"name\": \"Tencent (THAILAND) Company Limited\",\n            \"domain\": \"sanook.com\",\n            \"seller_type\": \"PUBLISHER\",\n            \"is_confidential\": false,\n            \"matched_on\": \"entity_name\",\n            \"entity_id\": \"tencent_wechat\",\n            \"entity_name\": \"Tencent / WeChat\",\n            \"jurisdiction\": \"CN\",\n            \"public_source\": \"HKEX 0700.HK annual filings (Tencent Holdings Limited) and public DNS records\"\n          },\n          {\n            \"ssp_domain\": \"indexexchange.com\",\n            \"seller_id\": \"216408\",\n            \"name\": \"Pangle\",\n            \"domain\": \"pangleglobal.com\",\n            \"seller_type\": \"INTERMEDIARY\",\n            \"is_confidential\": false,\n            \"matched_on\": \"domain\",\n            \"entity_id\": \"bytedance_tiktok\",\n            \"entity_name\": \"TikTok / ByteDance / Pangle\",\n            \"jurisdiction\": \"CN\",\n            \"public_source\": \"Public corporate disclosures, TikTok Legal/Privacy documentation, and IAB Tech Lab sellers.json public registries\"\n          },\n          {\n            \"ssp_domain\": \"indexexchange.com\",\n            \"seller_id\": \"193983\",\n            \"name\": \"TenCent HK - JOOX (via Google OB)\",\n            \"domain\": \"google.com\",\n            \"seller_type\": \"INTERMEDIARY\",\n            \"is_confidential\": false,\n            \"matched_on\": \"entity_name\",\n            \"entity_id\": \"tencent_wechat\",\n            \"entity_name\": \"Tencent / WeChat\",\n            \"jurisdiction\": \"CN\",\n            \"public_source\": \"HKEX 0700.HK annual filings (Tencent Holdings Limited) and public DNS records\"\n          },\n          {\n            \"ssp_domain\": \"indexexchange.com\",\n            \"seller_id\": \"189994\",\n            \"name\": \"Tencent (THAILAND) Company Limited (via Google OB)\",\n            \"domain\": \"google.com\",\n            \"seller_type\": \"INTERMEDIARY\",\n            \"is_confidential\": false,\n            \"matched_on\": \"entity_name\",\n            \"entity_id\": \"tencent_wechat\",\n            \"entity_name\": \"Tencent / WeChat\",\n            \"jurisdiction\": \"CN\",\n            \"public_source\": \"HKEX 0700.HK annual filings (Tencent Holdings Limited) and public DNS records\"\n          },\n          {\n            \"ssp_domain\": \"indexexchange.com\",\n            \"seller_id\": \"216592\",\n            \"name\": \"Bigo Ads Supply\",\n            \"domain\": \"bigoads.com\",\n            \"seller_type\": \"INTERMEDIARY\",\n            \"is_confidential\": false,\n            \"matched_on\": \"entity_name\",\n            \"entity_id\": \"bigo_joyy\",\n            \"entity_name\": \"Bigo Ads / JOYY\",\n            \"jurisdiction\": \"CN\",\n            \"public_source\": \"SEC Form 20-F (JOYY Inc., NASDAQ: YY) and public SSP sellers.json partner registries (AppLovin/ad-exchange listings)\"\n          },\n          {\n            \"ssp_domain\": \"indexexchange.com\",\n            \"seller_id\": \"195777\",\n            \"name\": \"TenCent China (via Google OB)\",\n            \"domain\": \"google.com\",\n            \"seller_type\": \"INTERMEDIARY\",\n            \"is_confidential\": false,\n            \"matched_on\": \"entity_name\",\n            \"entity_id\": \"tencent_wechat\",\n            \"entity_name\": \"Tencent / WeChat\",\n            \"jurisdiction\": \"CN\",\n            \"public_source\": \"HKEX 0700.HK annual filings (Tencent Holdings Limited) and public DNS records\"\n          }\n        ],\n        \"error\": \"\"\n      },\n      {\n        \"ssp_domain\": \"triplelift.com\",\n        \"status\": 200,\n        \"total_sellers\": 8039,\n        \"confidential_count\": 0,\n        \"intermediary_count\": 4204,\n        \"publisher_seat_matches\": [\n          {\n            \"ssp_domain\": \"triplelift.com\",\n            \"seller_id\": \"2860\",\n            \"name\": \"WebMD Health\",\n            \"domain\": \"webmd.com\",\n            \"seller_type\": \"PUBLISHER\",\n            \"is_confidential\": false,\n            \"is_passthrough\": false,\n            \"registry_match\": null\n          },\n          {\n            \"ssp_domain\": \"triplelift.com\",\n            \"seller_id\": \"3348\",\n            \"name\": \"Snigel Web Services\",\n            \"domain\": \"snigelweb.com\",\n            \"seller_type\": \"INTERMEDIARY\",\n            \"is_confidential\": false,\n            \"is_passthrough\": false,\n            \"registry_match\": null\n          },\n          {\n            \"ssp_domain\": \"triplelift.com\",\n            \"seller_id\": \"6030\",\n            \"name\": \"Minute Media\",\n            \"domain\": \"minutemedia.com\",\n            \"seller_type\": \"INTERMEDIARY\",\n            \"is_confidential\": false,\n            \"is_passthrough\": false,\n            \"registry_match\": null\n          },\n          {\n            \"ssp_domain\": \"triplelift.com\",\n            \"seller_id\": \"7056\",\n            \"name\": \"Trade House Media\",\n            \"domain\": \"tradehouse.media\",\n            \"seller_type\": \"INTERMEDIARY\",\n            \"is_confidential\": false,\n            \"is_passthrough\": false,\n            \"registry_match\": null\n          },\n          {\n            \"ssp_domain\": \"triplelift.com\",\n            \"seller_id\": \"8862\",\n            \"name\": \"WebMD Health\",\n            \"domain\": \"webmd.com\",\n            \"seller_type\": \"PUBLISHER\",\n            \"is_confidential\": false,\n            \"is_passthrough\": false,\n            \"registry_match\": null\n          },\n          {\n            \"ssp_domain\": \"triplelift.com\",\n            \"seller_id\": \"8863\",\n            \"name\": \"WebMD Health\",\n            \"domain\": \"webmd.com\",\n            \"seller_type\": \"PUBLISHER\",\n            \"is_confidential\": false,\n            \"is_passthrough\": false,\n            \"registry_match\": null\n          },\n          {\n            \"ssp_domain\": \"triplelift.com\",\n            \"seller_id\": \"8864\",\n            \"name\": \"WebMD Health\",\n            \"domain\": \"webmd.com\",\n            \"seller_type\": \"PUBLISHER\",\n            \"is_confidential\": false,\n            \"is_passthrough\": false,\n            \"registry_match\": null\n          },\n          {\n            \"ssp_domain\": \"triplelift.com\",\n            \"seller_id\": \"8865\",\n            \"name\": \"WebMD Health\",\n            \"domain\": \"webmd.com\",\n            \"seller_type\": \"PUBLISHER\",\n            \"is_confidential\": false,\n            \"is_passthrough\": false,\n            \"registry_match\": null\n          },\n          {\n            \"ssp_domain\": \"triplelift.com\",\n            \"seller_id\": \"8866\",\n            \"name\": \"WebMD Health\",\n            \"domain\": \"webmd.com\",\n            \"seller_type\": \"PUBLISHER\",\n            \"is_confidential\": false,\n            \"is_passthrough\": false,\n            \"registry_match\": null\n          },\n          {\n            \"ssp_domain\": \"triplelift.com\",\n            \"seller_id\": \"10504\",\n            \"name\": \"Spot.IM Inc\",\n            \"domain\": \"spotim.market\",\n            \"seller_type\": \"INTERMEDIARY\",\n            \"is_confidential\": false,\n            \"is_passthrough\": false,\n            \"registry_match\": null\n          },\n          {\n            \"ssp_domain\": \"triplelift.com\",\n            \"seller_id\": \"10522\",\n            \"name\": \"Digital Trends Media\",\n            \"domain\": \"digitaltrends.com\",\n            \"seller_type\": \"PUBLISHER\",\n            \"is_confidential\": false,\n            \"is_passthrough\": false,\n            \"registry_match\": null\n          },\n          {\n            \"ssp_domain\": \"triplelift.com\",\n            \"seller_id\": \"12572\",\n            \"name\": \"Synacor\",\n            \"domain\": \"synacor.com\",\n            \"seller_type\": \"INTERMEDIARY\",\n            \"is_confidential\": false,\n            \"is_passthrough\": false,\n            \"registry_match\": null\n          },\n          {\n            \"ssp_domain\": \"triplelift.com\",\n            \"seller_id\": \"12908\",\n            \"name\": \"Brave\",\n            \"domain\": \"thebrave.io\",\n            \"seller_type\": \"INTERMEDIARY\",\n            \"is_confidential\": false,\n            \"is_passthrough\": false,\n            \"registry_match\": null\n          },\n          {\n            \"ssp_domain\": \"triplelift.com\",\n            \"seller_id\": \"13482\",\n            \"name\": \"Adagio\",\n            \"domain\": \"adagio.io\",\n            \"seller_type\": \"INTERMEDIARY\",\n            \"is_confidential\": false,\n            \"is_passthrough\": false,\n            \"registry_match\": null\n          },\n          {\n            \"ssp_domain\": \"triplelift.com\",\n            \"seller_id\": \"12465\",\n            \"name\": \"Rise\",\n            \"domain\": \"risecodes.com\",\n            \"seller_type\": \"INTERMEDIARY\",\n            \"is_confidential\": false,\n            \"is_passthrough\": false,\n            \"registry_match\": null\n          },\n          {\n            \"ssp_domain\": \"triplelift.com\",\n            \"seller_id\": \"12507\",\n            \"name\": \"AdaptMX\",\n            \"domain\": \"adaptmx.com\",\n            \"seller_type\": \"INTERMEDIARY\",\n            \"is_confidential\": false,\n            \"is_passthrough\": false,\n            \"registry_match\": null\n          },\n          {\n            \"ssp_domain\": \"triplelift.com\",\n            \"seller_id\": \"14737\",\n            \"name\": \"BidAgency\",\n            \"domain\": \"bidgx.com\",\n            \"seller_type\": \"INTERMEDIARY\",\n            \"is_confidential\": false,\n            \"is_passthrough\": false,\n            \"registry_match\": null\n          },\n          {\n            \"ssp_domain\": \"triplelift.com\",\n            \"seller_id\": \"14829\",\n            \"name\": \"Get Media LLC\",\n            \"domain\": \"getmediamx.com\",\n            \"seller_type\": \"INTERMEDIARY\",\n            \"is_confidential\": false,\n            \"is_passthrough\": false,\n            \"registry_match\": null\n          }\n        ],\n        \"covered_ecosystem_count\": 4,\n        \"covered_ecosystem_sample\": [\n          {\n            \"ssp_domain\": \"triplelift.com\",\n            \"seller_id\": \"14820-EB\",\n            \"name\": \"Bigo Ads (via EB Network)\",\n            \"domain\": \"google.com\",\n            \"seller_type\": \"INTERMEDIARY\",\n            \"is_confidential\": false,\n            \"matched_on\": \"entity_name\",\n            \"entity_id\": \"bigo_joyy\",\n            \"entity_name\": \"Bigo Ads / JOYY\",\n            \"jurisdiction\": \"CN\",\n            \"public_source\": \"SEC Form 20-F (JOYY Inc., NASDAQ: YY) and public SSP sellers.json partner registries (AppLovin/ad-exchange listings)\"\n          },\n          {\n            \"ssp_domain\": \"triplelift.com\",\n            \"seller_id\": \"14820\",\n            \"name\": \"Bigo Ads\",\n            \"domain\": \"bigo.sg\",\n            \"seller_type\": \"PUBLISHER\",\n            \"is_confidential\": false,\n            \"matched_on\": \"domain\",\n            \"entity_id\": \"bigo_joyy\",\n            \"entity_name\": \"Bigo Ads / JOYY\",\n            \"jurisdiction\": \"CN\",\n            \"public_source\": \"SEC Form 20-F (JOYY Inc., NASDAQ: YY) and public SSP sellers.json partner registries (AppLovin/ad-exchange listings)\"\n          },\n          {\n            \"ssp_domain\": \"triplelift.com\",\n            \"seller_id\": \"14819-EB\",\n            \"name\": \"Bigo Ads (via EB Network)\",\n            \"domain\": \"google.com\",\n            \"seller_type\": \"INTERMEDIARY\",\n            \"is_confidential\": false,\n            \"matched_on\": \"entity_name\",\n            \"entity_id\": \"bigo_joyy\",\n            \"entity_name\": \"Bigo Ads / JOYY\",\n            \"jurisdiction\": \"CN\",\n            \"public_source\": \"SEC Form 20-F (JOYY Inc., NASDAQ: YY) and public SSP sellers.json partner registries (AppLovin/ad-exchange listings)\"\n          },\n          {\n            \"ssp_domain\": \"triplelift.com\",\n            \"seller_id\": \"14819\",\n            \"name\": \"Bigo Ads\",\n            \"domain\": \"bigo.sg\",\n            \"seller_type\": \"INTERMEDIARY\",\n            \"is_confidential\": false,\n            \"matched_on\": \"domain\",\n            \"entity_id\": \"bigo_joyy\",\n            \"entity_name\": \"Bigo Ads / JOYY\",\n            \"jurisdiction\": \"CN\",\n            \"public_source\": \"SEC Form 20-F (JOYY Inc., NASDAQ: YY) and public SSP sellers.json partner registries (AppLovin/ad-exchange listings)\"\n          }\n        ],\n        \"error\": \"\"\n      },\n      {\n        \"ssp_domain\": \"sharethrough.com\",\n        \"status\": 200,\n        \"total_sellers\": 5246,\n        \"confidential_count\": 0,\n        \"intermediary_count\": 2462,\n        \"publisher_seat_matches\": [\n          {\n            \"ssp_domain\": \"sharethrough.com\",\n            \"seller_id\": \"zLsEa05k\",\n            \"name\": \"Aniview\",\n            \"domain\": \"aniview.com\",\n            \"seller_type\": \"INTERMEDIARY\",\n            \"is_confidential\": false,\n            \"is_passthrough\": false,\n            \"registry_match\": null\n          },\n          {\n            \"ssp_domain\": \"sharethrough.com\",\n            \"seller_id\": \"UXUWG46h\",\n            \"name\": \"Aniview - CTV - oRTB\",\n            \"domain\": \"aniview.com\",\n            \"seller_type\": \"INTERMEDIARY\",\n            \"is_confidential\": false,\n            \"is_passthrough\": false,\n            \"registry_match\": null\n          },\n          {\n            \"ssp_domain\": \"sharethrough.com\",\n            \"seller_id\": \"a6a34444\",\n            \"name\": \"AppMonet (dba. Monet Engine)\",\n            \"domain\": \"amxrtb.com\",\n            \"seller_type\": \"INTERMEDIARY\",\n            \"is_confidential\": false,\n            \"is_passthrough\": false,\n            \"registry_match\": null\n          },\n          {\n            \"ssp_domain\": \"sharethrough.com\",\n            \"seller_id\": \"23830661\",\n            \"name\": \"E-Planning (fka Teroa S.A.) - oRTB\",\n            \"domain\": \"e-planning.net\",\n            \"seller_type\": \"INTERMEDIARY\",\n            \"is_confidential\": false,\n            \"is_passthrough\": false,\n            \"registry_match\": null\n          },\n          {\n            \"ssp_domain\": \"sharethrough.com\",\n            \"seller_id\": \"OAW69Fon\",\n            \"name\": \"Equativ - oRTB- non O&O\",\n            \"domain\": \"smartadserver.com\",\n            \"seller_type\": \"INTERMEDIARY\",\n            \"is_confidential\": false,\n            \"is_passthrough\": false,\n            \"registry_match\": null\n          },\n          {\n            \"ssp_domain\": \"sharethrough.com\",\n            \"seller_id\": \"xz7QjFBY\",\n            \"name\": \"Minute Media - oRTB - Reseller\",\n            \"domain\": \"minutemedia.com\",\n            \"seller_type\": \"BOTH\",\n            \"is_confidential\": false,\n            \"is_passthrough\": false,\n            \"registry_match\": null\n          },\n          {\n            \"ssp_domain\": \"sharethrough.com\",\n            \"seller_id\": \"Z7D3ygNP\",\n            \"name\": \"Oncore Digital\",\n            \"domain\": \"mediafuse.com\",\n            \"seller_type\": \"INTERMEDIARY\",\n            \"is_confidential\": false,\n            \"is_passthrough\": false,\n            \"registry_match\": null\n          },\n          {\n            \"ssp_domain\": \"sharethrough.com\",\n            \"seller_id\": \"7b68faa5\",\n            \"name\": \"ROI Media Consultants\",\n            \"domain\": \"roimediaconsultants.com\",\n            \"seller_type\": \"INTERMEDIARY\",\n            \"is_confidential\": false,\n            \"is_passthrough\": false,\n            \"registry_match\": null\n          },\n          {\n            \"ssp_domain\": \"sharethrough.com\",\n            \"seller_id\": \"5926d422\",\n            \"name\": \"Rise (ironSource)  - oRTB\",\n            \"domain\": \"risecodes.com\",\n            \"seller_type\": \"INTERMEDIARY\",\n            \"is_confidential\": false,\n            \"is_passthrough\": false,\n            \"registry_match\": null\n          },\n          {\n            \"ssp_domain\": \"sharethrough.com\",\n            \"seller_id\": \"ZqrIAHsE\",\n            \"name\": \"THE BRAVE\",\n            \"domain\": \"thebrave.io\",\n            \"seller_type\": \"INTERMEDIARY\",\n            \"is_confidential\": false,\n            \"is_passthrough\": false,\n            \"registry_match\": null\n          },\n          {\n            \"ssp_domain\": \"sharethrough.com\",\n            \"seller_id\": \"KGPeiFc6\",\n            \"name\": \"TStack - oRTB\",\n            \"domain\": \"trustedstack.com\",\n            \"seller_type\": \"INTERMEDIARY\",\n            \"is_confidential\": false,\n            \"is_passthrough\": false,\n            \"registry_match\": null\n          },\n          {\n            \"ssp_domain\": \"sharethrough.com\",\n            \"seller_id\": \"3GjFY66k\",\n            \"name\": \"Web MD\",\n            \"domain\": \"webmd.com\",\n            \"seller_type\": \"PUBLISHER\",\n            \"is_confidential\": false,\n            \"is_passthrough\": false,\n            \"registry_match\": null\n          },\n          {\n            \"ssp_domain\": \"sharethrough.com\",\n            \"seller_id\": \"UvcAx8IL\",\n            \"name\": \"Zeta SSP - (Disqus) - oRTB\",\n            \"domain\": \"disqus.com\",\n            \"seller_type\": \"INTERMEDIARY\",\n            \"is_confidential\": false,\n            \"is_passthrough\": false,\n            \"registry_match\": null\n          },\n          {\n            \"ssp_domain\": \"sharethrough.com\",\n            \"seller_id\": \"lQkr9L9o\",\n            \"name\": \"iMDS - oRTB- non O&O\",\n            \"domain\": \"imds.tv\",\n            \"seller_type\": \"INTERMEDIARY\",\n            \"is_confidential\": false,\n            \"is_passthrough\": false,\n            \"registry_match\": null\n          },\n          {\n            \"ssp_domain\": \"sharethrough.com\",\n            \"seller_id\": \"4284\",\n            \"name\": \"Rise\",\n            \"domain\": \"risecodes.com\",\n            \"seller_type\": \"INTERMEDIARY\",\n            \"is_confidential\": false,\n            \"is_passthrough\": false,\n            \"registry_match\": null\n          },\n          {\n            \"ssp_domain\": \"sharethrough.com\",\n            \"seller_id\": \"4537\",\n            \"name\": \"Ogury\",\n            \"domain\": \"ogury.com\",\n            \"seller_type\": \"INTERMEDIARY\",\n            \"is_confidential\": false,\n            \"is_passthrough\": false,\n            \"registry_match\": null\n          },\n          {\n            \"ssp_domain\": \"sharethrough.com\",\n            \"seller_id\": \"4878\",\n            \"name\": \"Nativo\",\n            \"domain\": \"nativo.com\",\n            \"seller_type\": \"INTERMEDIARY\",\n            \"is_confidential\": false,\n            \"is_passthrough\": false,\n            \"registry_match\": null\n          },\n          {\n            \"ssp_domain\": \"sharethrough.com\",\n            \"seller_id\": \"4891\",\n            \"name\": \"WebMD\",\n            \"domain\": \"webmd.com\",\n            \"seller_type\": \"PUBLISHER\",\n            \"is_confidential\": false,\n            \"is_passthrough\": false,\n            \"registry_match\": null\n          },\n          {\n            \"ssp_domain\": \"sharethrough.com\",\n            \"seller_id\": \"4899\",\n            \"name\": \"Disqus\",\n            \"domain\": \"zetaglobal.net\",\n            \"seller_type\": \"BOTH\",\n            \"is_confidential\": false,\n            \"is_passthrough\": false,\n            \"registry_match\": null\n          },\n          {\n            \"ssp_domain\": \"sharethrough.com\",\n            \"seller_id\": \"5647\",\n            \"name\": \"iMDS\",\n            \"domain\": \"imds.tv\",\n            \"seller_type\": \"INTERMEDIARY\",\n            \"is_confidential\": false,\n            \"is_passthrough\": false,\n            \"registry_match\": null\n          },\n          {\n            \"ssp_domain\": \"sharethrough.com\",\n            \"seller_id\": \"5670\",\n            \"name\": \"Next Millennium Media\",\n            \"domain\": \"nextmillennium.io\",\n            \"seller_type\": \"INTERMEDIARY\",\n            \"is_confidential\": false,\n            \"is_passthrough\": false,\n            \"registry_match\": null\n          }\n        ],\n        \"covered_ecosystem_count\": 2,\n        \"covered_ecosystem_sample\": [\n          {\n            \"ssp_domain\": \"sharethrough.com\",\n            \"seller_id\": \"3971\",\n            \"name\": \"Bigo\",\n            \"domain\": \"bigo.sg\",\n            \"seller_type\": \"PUBLISHER\",\n            \"is_confidential\": false,\n            \"matched_on\": \"domain\",\n            \"entity_id\": \"bigo_joyy\",\n            \"entity_name\": \"Bigo Ads / JOYY\",\n            \"jurisdiction\": \"CN\",\n            \"public_source\": \"SEC Form 20-F (JOYY Inc., NASDAQ: YY) and public SSP sellers.json partner registries (AppLovin/ad-exchange listings)\"\n          },\n          {\n            \"ssp_domain\": \"sharethrough.com\",\n            \"seller_id\": \"4568\",\n            \"name\": \"Bigo Indirect\",\n            \"domain\": \"bigo.sg\",\n            \"seller_type\": \"INTERMEDIARY\",\n            \"is_confidential\": false,\n            \"matched_on\": \"domain\",\n            \"entity_id\": \"bigo_joyy\",\n            \"entity_name\": \"Bigo Ads / JOYY\",\n            \"jurisdiction\": \"CN\",\n            \"public_source\": \"SEC Form 20-F (JOYY Inc., NASDAQ: YY) and public SSP sellers.json partner registries (AppLovin/ad-exchange listings)\"\n          }\n        ],\n        \"error\": \"\"\n      }\n    ],\n    \"threshold_evaluation\": {\n      \"regulation\": \"28 CFR Part 202 (EO 14117 Final Rule) & §202.1001 Due Diligence\",\n      \"rolling_window_months\": 12,\n      \"thresholds\": {\n        \"personal_identifiers_12m\": 100000,\n        \"precise_geolocation_devices_12m\": 1000\n      },\n      \"observed_estimates\": {\n        \"estimated_us_identifiers_12m\": null,\n        \"estimated_geo_devices_12m\": null,\n        \"personal_identifiers_threshold_ratio\": null,\n        \"precise_geolocation_threshold_ratio\": null,\n        \"personal_identifiers_threshold_exceeded\": false,\n        \"precise_geolocation_threshold_exceeded\": false\n      },\n      \"exemptions\": {\n        \"hashing_exempt\": false,\n        \"anonymization_exempt\": false,\n        \"encryption_exempt\": false,\n        \"consent_exempt\": false,\n        \"hashing_statement\": \"Under 28 CFR §202.205 and §202.249, hashing, pseudonymization, anonymization, or encryption does not exempt covered personal identifiers or geolocation data from Part 202 bulk thresholds.\",\n        \"consent_statement\": \"Under 28 CFR Part 202, end-user privacy notices, cookie banners, or CMP opt-in consent do not exempt a covered data transaction from Subpart C/D/J obligations.\"\n      },\n      \"review_tier\": \"STANDARD_202_1001_ATTESTATION\",\n      \"requires_section_202_1001_affidavit\": true,\n      \"objective_basis\": [\n        \"Observed 1 /ads.txt line(s) authorizing exchanges associated with reference-registry entities.\",\n        \"Observed 27 partner/intermediary entry/entries in referenced SSP sellers.json tables linked to reference-registry entities.\"\n      ],\n      \"disclaimer\": \"Objective technical assessment only. This output documents observed DNS/HTTP routing and public corporate registry disclosures for counsel-directed review under 28 CFR §202.1001 and does not constitute a legal determination.\"\n    },\n    \"vendor_diligence_schedule\": [\n      {\n        \"vendor_domain\": \"mintegral.com\",\n        \"entity_name\": \"Mintegral / Mobvista\",\n        \"jurisdiction\": \"CN\",\n        \"observation_channel\": \"/ads.txt RESELLER seat (10026)\",\n        \"public_source\": \"HKEX 1860.HK annual filings (Mobvista Inc.) and public SSP sellers.json registries (including AppLovin/PubMatic/OpenX/Magnite partner tables)\"\n      },\n      {\n        \"vendor_domain\": \"mintegral.com\",\n        \"entity_name\": \"SSP mintegral.com (sellers.json lists: Alibaba / AliExpress / Alimama / Umeng, Bigo Ads / JOYY, Cheetah Mobile, Kuaishou / Kwai)\",\n        \"jurisdiction\": \"CN/RU\",\n        \"observation_channel\": \"/ads.txt + sellers.json (12 reference-entity seller seats)\",\n        \"public_source\": \"Public mintegral.com/sellers.json & corporate filings\"\n      },\n      {\n        \"vendor_domain\": \"indexexchange.com\",\n        \"entity_name\": \"SSP indexexchange.com (sellers.json lists: Bigo Ads / JOYY, Tencent / WeChat, TikTok / ByteDance / Pangle)\",\n        \"jurisdiction\": \"CN\",\n        \"observation_channel\": \"/ads.txt + sellers.json (9 reference-entity seller seats)\",\n        \"public_source\": \"Public indexexchange.com/sellers.json & corporate filings\"\n      },\n      {\n        \"vendor_domain\": \"triplelift.com\",\n        \"entity_name\": \"SSP triplelift.com (sellers.json lists: Bigo Ads / JOYY)\",\n        \"jurisdiction\": \"CN\",\n        \"observation_channel\": \"/ads.txt + sellers.json (4 reference-entity seller seats)\",\n        \"public_source\": \"Public triplelift.com/sellers.json & corporate filings\"\n      },\n      {\n        \"vendor_domain\": \"sharethrough.com\",\n        \"entity_name\": \"SSP sharethrough.com (sellers.json lists: Bigo Ads / JOYY)\",\n        \"jurisdiction\": \"CN\",\n        \"observation_channel\": \"/ads.txt + sellers.json (2 reference-entity seller seats)\",\n        \"public_source\": \"Public sharethrough.com/sellers.json & corporate filings\"\n      }\n    ]\n  },\n  \"envelope_sha256\": \"85c9a1863e45d06ce951df43dbe126600f7f18a0edc8509b7c06f396ec39dc53\",\n  \"signature_b64\": \"9v06723iFiTKY3OwNi/4SwAxsjjqyYBPz8UTwQAwO3YQceEGdCJ5oZKLIvCifO/ctYkg0gKRewVTkvY9ci3YAQ==\"\n}",
+      gpu:     "{\n  \"schema\": \"sovereign.attest.v1\",\n  \"cert_id\": \"GPU_CARFAX-758771719569\",\n  \"adapter\": \"gpu_carfax\",\n  \"subject\": \"hgx-h100-us-west-042\",\n  \"issued_at\": \"2026-12-06T12:14:13Z\",\n  \"nonce\": \"gcfx-20261206-hgx042-mint\",\n  \"key_fingerprint\": \"23981885d5b12655\",\n  \"payload_sha256\": \"758771719569dbd11227085b280a7ff6cdf166afdd2ee7c9194c7253fd90985e\",\n  \"pub_key_pem\": \"-----BEGIN PUBLIC KEY-----\\nMCowBQYDK2VwAyEAKwp3t9m64Mq/n4f+Qq1lHozcCpy6QjGwjFY5o16zNkE=\\n-----END PUBLIC KEY-----\\n\",\n  \"payload\": {\n    \"protocol\": \"gpu_carfax.v1\",\n    \"node_id\": \"hgx-h100-us-west-042\",\n    \"probe_mode\": \"offline_snapshot\",\n    \"grade\": \"A+\",\n    \"certifiable\": true,\n    \"spdm_all_verified\": true,\n    \"summary\": {\n      \"gpu_count\": 8,\n      \"grade_counts\": {\n        \"A+\": 8,\n        \"A\": 0,\n        \"B\": 0,\n        \"FAIL\": 0\n      },\n      \"r_th_median_k_per_w\": 0.065406,\n      \"max_r_th_deviation_pct\": 0.89,\n      \"spdm_all_verified\": true,\n      \"total_corr_rows\": 3,\n      \"total_unc_rows\": 0,\n      \"any_remapping_failure\": false,\n      \"any_remapping_pending\": false,\n      \"thermal_outlier_count\": 0,\n      \"nvlink_degraded_count\": 0,\n      \"fail_reasons\": [],\n      \"warnings\": [],\n      \"valuation_multiplier\": 1.0,\n      \"buyer_verdict\": \"CERTIFIABLE_MINT: Full market value; zero HBM/SPDM/thermal/NVLink anomalies.\"\n    },\n    \"gpus\": [\n      {\n        \"index\": 0,\n        \"uuid\": \"GPU-8f41c0a1-1100-4a8e-9b21-000000000000\",\n        \"serial\": \"1652324001000\",\n        \"pci_bus_id\": \"00000000:1B:00.0\",\n        \"model\": \"NVIDIA H100 80GB HBM3\",\n        \"model_class\": \"H100-SXM5\",\n        \"grade\": \"A+\",\n        \"spdm_verified\": true,\n        \"remapped_rows\": {\n          \"corr_rows\": 0,\n          \"unc_rows\": 0,\n          \"is_pending\": false,\n          \"failure_occurred\": false\n        },\n        \"t_steady_c\": 67.2,\n        \"t_inlet_c\": 22.5,\n        \"p_avg_w\": 685.0,\n        \"r_th_k_per_w\": 0.065255,\n        \"r_th_delta_pct\": -0.23,\n        \"thermal_outlier\": false,\n        \"nvlink_bw_gbps\": 896.4,\n        \"nvlink_baseline_gbps\": 900.0,\n        \"nvlink_ratio\": 0.996,\n        \"nvlink_degraded\": false,\n        \"findings\": []\n      },\n      {\n        \"index\": 1,\n        \"uuid\": \"GPU-8f41c0a1-1100-4a8e-9b21-000000000001\",\n        \"serial\": \"1652324001001\",\n        \"pci_bus_id\": \"00000000:3B:00.0\",\n        \"model\": \"NVIDIA H100 80GB HBM3\",\n        \"model_class\": \"H100-SXM5\",\n        \"grade\": \"A+\",\n        \"spdm_verified\": true,\n        \"remapped_rows\": {\n          \"corr_rows\": 0,\n          \"unc_rows\": 0,\n          \"is_pending\": false,\n          \"failure_occurred\": false\n        },\n        \"t_steady_c\": 67.8,\n        \"t_inlet_c\": 22.5,\n        \"p_avg_w\": 690.5,\n        \"r_th_k_per_w\": 0.065605,\n        \"r_th_delta_pct\": 0.3,\n        \"thermal_outlier\": false,\n        \"nvlink_bw_gbps\": 895.0,\n        \"nvlink_baseline_gbps\": 900.0,\n        \"nvlink_ratio\": 0.9944,\n        \"nvlink_degraded\": false,\n        \"findings\": []\n      },\n      {\n        \"index\": 2,\n        \"uuid\": \"GPU-8f41c0a1-1100-4a8e-9b21-000000000002\",\n        \"serial\": \"1652324001002\",\n        \"pci_bus_id\": \"00000000:4E:00.0\",\n        \"model\": \"NVIDIA H100 80GB HBM3\",\n        \"model_class\": \"H100-SXM5\",\n        \"grade\": \"A+\",\n        \"spdm_verified\": true,\n        \"remapped_rows\": {\n          \"corr_rows\": 1,\n          \"unc_rows\": 0,\n          \"is_pending\": false,\n          \"failure_occurred\": false\n        },\n        \"t_steady_c\": 66.9,\n        \"t_inlet_c\": 22.5,\n        \"p_avg_w\": 682.0,\n        \"r_th_k_per_w\": 0.065103,\n        \"r_th_delta_pct\": -0.46,\n        \"thermal_outlier\": false,\n        \"nvlink_bw_gbps\": 898.2,\n        \"nvlink_baseline_gbps\": 900.0,\n        \"nvlink_ratio\": 0.998,\n        \"nvlink_degraded\": false,\n        \"findings\": []\n      },\n      {\n        \"index\": 3,\n        \"uuid\": \"GPU-8f41c0a1-1100-4a8e-9b21-000000000003\",\n        \"serial\": \"1652324001003\",\n        \"pci_bus_id\": \"00000000:61:00.0\",\n        \"model\": \"NVIDIA H100 80GB HBM3\",\n        \"model_class\": \"H100-SXM5\",\n        \"grade\": \"A+\",\n        \"spdm_verified\": true,\n        \"remapped_rows\": {\n          \"corr_rows\": 0,\n          \"unc_rows\": 0,\n          \"is_pending\": false,\n          \"failure_occurred\": false\n        },\n        \"t_steady_c\": 67.5,\n        \"t_inlet_c\": 22.5,\n        \"p_avg_w\": 688.0,\n        \"r_th_k_per_w\": 0.065407,\n        \"r_th_delta_pct\": 0.0,\n        \"thermal_outlier\": false,\n        \"nvlink_bw_gbps\": 897.1,\n        \"nvlink_baseline_gbps\": 900.0,\n        \"nvlink_ratio\": 0.9968,\n        \"nvlink_degraded\": false,\n        \"findings\": []\n      },\n      {\n        \"index\": 4,\n        \"uuid\": \"GPU-8f41c0a1-1100-4a8e-9b21-000000000004\",\n        \"serial\": \"1652324001004\",\n        \"pci_bus_id\": \"00000000:9C:00.0\",\n        \"model\": \"NVIDIA H100 80GB HBM3\",\n        \"model_class\": \"H100-SXM5\",\n        \"grade\": \"A+\",\n        \"spdm_verified\": true,\n        \"remapped_rows\": {\n          \"corr_rows\": 0,\n          \"unc_rows\": 0,\n          \"is_pending\": false,\n          \"failure_occurred\": false\n        },\n        \"t_steady_c\": 67.4,\n        \"t_inlet_c\": 22.5,\n        \"p_avg_w\": 686.5,\n        \"r_th_k_per_w\": 0.065404,\n        \"r_th_delta_pct\": -0.0,\n        \"thermal_outlier\": false,\n        \"nvlink_bw_gbps\": 895.8,\n        \"nvlink_baseline_gbps\": 900.0,\n        \"nvlink_ratio\": 0.9953,\n        \"nvlink_degraded\": false,\n        \"findings\": []\n      },\n      {\n        \"index\": 5,\n        \"uuid\": \"GPU-8f41c0a1-1100-4a8e-9b21-000000000005\",\n        \"serial\": \"1652324001005\",\n        \"pci_bus_id\": \"00000000:B1:00.0\",\n        \"model\": \"NVIDIA H100 80GB HBM3\",\n        \"model_class\": \"H100-SXM5\",\n        \"grade\": \"A+\",\n        \"spdm_verified\": true,\n        \"remapped_rows\": {\n          \"corr_rows\": 2,\n          \"unc_rows\": 0,\n          \"is_pending\": false,\n          \"failure_occurred\": false\n        },\n        \"t_steady_c\": 68.1,\n        \"t_inlet_c\": 22.5,\n        \"p_avg_w\": 691.0,\n        \"r_th_k_per_w\": 0.065991,\n        \"r_th_delta_pct\": 0.89,\n        \"thermal_outlier\": false,\n        \"nvlink_bw_gbps\": 894.5,\n        \"nvlink_baseline_gbps\": 900.0,\n        \"nvlink_ratio\": 0.9939,\n        \"nvlink_degraded\": false,\n        \"findings\": []\n      },\n      {\n        \"index\": 6,\n        \"uuid\": \"GPU-8f41c0a1-1100-4a8e-9b21-000000000006\",\n        \"serial\": \"1652324001006\",\n        \"pci_bus_id\": \"00000000:C4:00.0\",\n        \"model\": \"NVIDIA H100 80GB HBM3\",\n        \"model_class\": \"H100-SXM5\",\n        \"grade\": \"A+\",\n        \"spdm_verified\": true,\n        \"remapped_rows\": {\n          \"corr_rows\": 0,\n          \"unc_rows\": 0,\n          \"is_pending\": false,\n          \"failure_occurred\": false\n        },\n        \"t_steady_c\": 67.1,\n        \"t_inlet_c\": 22.5,\n        \"p_avg_w\": 684.0,\n        \"r_th_k_per_w\": 0.065205,\n        \"r_th_delta_pct\": -0.31,\n        \"thermal_outlier\": false,\n        \"nvlink_bw_gbps\": 897.6,\n        \"nvlink_baseline_gbps\": 900.0,\n        \"nvlink_ratio\": 0.9973,\n        \"nvlink_degraded\": false,\n        \"findings\": []\n      },\n      {\n        \"index\": 7,\n        \"uuid\": \"GPU-8f41c0a1-1100-4a8e-9b21-000000000007\",\n        \"serial\": \"1652324001007\",\n        \"pci_bus_id\": \"00000000:D8:00.0\",\n        \"model\": \"NVIDIA H100 80GB HBM3\",\n        \"model_class\": \"H100-SXM5\",\n        \"grade\": \"A+\",\n        \"spdm_verified\": true,\n        \"remapped_rows\": {\n          \"corr_rows\": 0,\n          \"unc_rows\": 0,\n          \"is_pending\": false,\n          \"failure_occurred\": false\n        },\n        \"t_steady_c\": 67.6,\n        \"t_inlet_c\": 22.5,\n        \"p_avg_w\": 689.0,\n        \"r_th_k_per_w\": 0.065457,\n        \"r_th_delta_pct\": 0.08,\n        \"thermal_outlier\": false,\n        \"nvlink_bw_gbps\": 896.0,\n        \"nvlink_baseline_gbps\": 900.0,\n        \"nvlink_ratio\": 0.9956,\n        \"nvlink_degraded\": false,\n        \"findings\": []\n      }\n    ]\n  },\n  \"envelope_sha256\": \"a4c9a591c67ed21c8f66b16902491d0572c72707e6c85c6702e9953213932a31\",\n  \"signature_b64\": \"ewl5c95ed+zute/kkv+hh8aQmduNfIHPnEv8aP9OMacm25NboxHqUI1UrnrM2XuQQ/FIB00GUdkgZ5T3ob4WBw==\"\n}",
+      dd2vm:   "{\n  \"schema\": \"sovereign.attest.v1\",\n  \"cert_id\": \"DATADOG_DETERRENT-D44A23C0CD30\",\n  \"adapter\": \"datadog_deterrent\",\n  \"subject\": \"Meridian FinTech Corp\",\n  \"issued_at\": \"2026-12-06T12:14:14Z\",\n  \"nonce\": \"dd-20261206-meridian\",\n  \"key_fingerprint\": \"23981885d5b12655\",\n  \"payload_sha256\": \"d44a23c0cd30cfc19a70fff82c32935bc671af0f3dc3d7335fa37d0eab9858b2\",\n  \"pub_key_pem\": \"-----BEGIN PUBLIC KEY-----\\nMCowBQYDK2VwAyEAKwp3t9m64Mq/n4f+Qq1lHozcCpy6QjGwjFY5o16zNkE=\\n-----END PUBLIC KEY-----\\n\",\n  \"payload\": {\n    \"company\": \"Meridian FinTech Corp\",\n    \"parity_pct\": 99.4,\n    \"coverage\": {\n      \"total_queries\": 13,\n      \"mapped_queries\": 10,\n      \"unmapped_queries\": 3,\n      \"coverage_pct\": 76.92,\n      \"total_monitors\": 8,\n      \"mapped_monitors\": 6,\n      \"unmapped_monitors\": 2,\n      \"monitor_coverage_pct\": 75.0,\n      \"total_dashboards\": 1,\n      \"total_dashboard_queries\": 5,\n      \"mapped_dashboard_queries\": 4,\n      \"unmapped_dashboard_queries\": 1,\n      \"dashboard_coverage_pct\": 80.0\n    },\n    \"unmapped_count\": 3,\n    \"unmapped_functions\": [\n      \"anomalies\",\n      \"forecast\"\n    ],\n    \"economics\": {\n      \"company\": \"Meridian FinTech Corp\",\n      \"annual_dd_usd\": 840000.0,\n      \"logs_metrics_share\": 0.82,\n      \"addressable_logs_metrics_usd\": 688800.0,\n      \"residual_dd_usd\": 151200.0,\n      \"option_a_discount_pct_range\": [\n        45,\n        50\n      ],\n      \"option_a_annual_savings_low_usd\": 378000.0,\n      \"option_a_annual_savings_high_usd\": 420000.0,\n      \"option_a_renewed_cost_range_usd\": [\n        420000.0,\n        462000.0\n      ],\n      \"option_b_byoc_cut_pct_on_logs_metrics\": 85,\n      \"option_b_byoc_infra_usd\": 103320.0,\n      \"option_b_annual_savings_usd\": 585480.0,\n      \"option_b_post_cutover_total_usd\": 254520.0,\n      \"option_b_blended_bill_cut_pct\": 69.7,\n      \"option_b_full_stack_85pct_savings_usd\": 714000.0,\n      \"fixed_fee_band_usd\": [\n        5000,\n        15000\n      ],\n      \"recommended_fixed_fee_usd\": 15000,\n      \"payback_days_at_45pct_discount\": 14,\n      \"roi_multiple_negotiate_45pct\": 25.2,\n      \"roi_multiple_byoc_85pct\": 39.0\n    },\n    \"deploy_safety_gate\": {\n      \"passed\": true,\n      \"checks\": {\n        \"vector_has_is_reliable_false\": true,\n        \"shadow_env_has_is_reliable_false\": true,\n        \"vector_routes_victorialogs_dd_v2\": true,\n        \"vector_routes_victoriametrics_dd_v1\": true,\n        \"vector_drop_newest_backpressure_guard\": true,\n        \"compose_has_full_byoc_stack\": true\n      }\n    },\n    \"non_blocking_contract\": \"\\\"is_reliable\\\":false\"\n  },\n  \"envelope_sha256\": \"74c20f2ba13c6e4bfe69bdc574ea7082c25a28e4b7e747e7ca4cebd2050e761b\",\n  \"signature_b64\": \"ibF1PqGwVxprIt2cQlavOvGy2BW4mQ5VmJ8JYaxX36Szy8J0WgSgcZSIxgW2v5A6W8+u7mrrD6OUhnFctCBkDg==\"\n}",
+      nsa:     "{\n  \"schema\": \"sovereign.attest.v1\",\n  \"cert_id\": \"NSA_IDR_PACKER-1C0093EC6BD0\",\n  \"adapter\": \"nsa_idr_packer\",\n  \"subject\": \"EMPIRE EMERGENCY PHYSICIANS PC (NPI:1234567893 | NY)\",\n  \"issued_at\": \"2026-12-06T12:14:15Z\",\n  \"nonce\": \"idr-20261206-empire-ny\",\n  \"key_fingerprint\": \"23981885d5b12655\",\n  \"payload_sha256\": \"1c0093ec6bd094860b692c9fae342ec8c3c3fdccfb6d78e0f0fd4b1c533754ef\",\n  \"pub_key_pem\": \"-----BEGIN PUBLIC KEY-----\\nMCowBQYDK2VwAyEAKwp3t9m64Mq/n4f+Qq1lHozcCpy6QjGwjFY5o16zNkE=\\n-----END PUBLIC KEY-----\\n\",\n  \"payload\": {\n    \"as_of_date\": \"2026-12-06\",\n    \"regulatory_regime\": {\n      \"federal_admin_fee_usd\": \"15.00\",\n      \"admin_fee_effective_date\": \"2026-06-11\",\n      \"batch_cap_items\": 50,\n      \"batch_cap_effective_date\": \"2026-11-01\",\n      \"cooling_off_days\": 90\n    },\n    \"provider\": {\n      \"name\": \"EMPIRE EMERGENCY PHYSICIANS PC\",\n      \"billing_npi\": \"1234567893\",\n      \"billing_tin\": \"134567890\",\n      \"state\": \"NY\"\n    },\n    \"hipaa_safe_harbor\": {\n      \"cfr\": \"45 CFR §164.514(b)(2)\",\n      \"baa_required\": false,\n      \"verified_zero_phi\": true,\n      \"identifiers_stripped\": 1802\n    },\n    \"volume\": {\n      \"total_lines_parsed\": 75,\n      \"eligible_federal_lines\": 71,\n      \"excluded_lines\": 4,\n      \"exclusion_breakdown\": {\n        \"STATE_IDR_RARC_N860\": 4\n      }\n    },\n    \"economics_usd\": {\n      \"ready_batch_count\": 1,\n      \"ready_item_count\": 50,\n      \"ready_gross_delta_usd\": \"13225.00\",\n      \"ready_expected_net_ev_usd\": \"11037.25\",\n      \"post_2026_regulatory_unlock_gain_usd\": \"9763.25\",\n      \"cooling_hold_batch_count\": 3,\n      \"cooling_hold_item_count\": 21,\n      \"cooling_hold_gross_delta_usd\": \"4921.00\",\n      \"overdue_winning_awards_usd\": \"14850.00\"\n    },\n    \"pricing_compliance\": {\n      \"provider_state\": \"NY\",\n      \"fee_splitting_prohibited\": true,\n      \"pricing_mode\": \"FIXED_TIERED_BATCH_FEE\",\n      \"statutory_basis\": \"N.Y. Educ. Law § 6530(19) & 8 NYCRR § 29.1(b)(4)\",\n      \"contingency_pct\": 0.0,\n      \"audit_kickoff_fee_usd\": \"1500.00\",\n      \"total_batch_service_fee_usd\": \"750.00\"\n    },\n    \"batches\": [\n      {\n        \"batch_id\": \"IDR26-87726-99284_26-003\",\n        \"payer_id\": \"87726\",\n        \"payer_name\": \"UNITEDHEALTHCARE ASO ERISA PLAN\",\n        \"cpt_cluster\": \"99284:26\",\n        \"plan_jurisdiction\": \"FEDERAL_ERISA\",\n        \"item_count\": 50,\n        \"status\": \"READY_TO_FILE\",\n        \"cooling_reason\": \"CLEAR\",\n        \"unlock_date\": null,\n        \"open_negotiation_deadline\": \"2027-01-11\",\n        \"gross_delta_usd\": \"13225.00\",\n        \"federal_admin_fee_usd\": \"15.00\",\n        \"idre_batch_fee_usd\": \"1260.00\",\n        \"expected_net_ev_usd\": \"11037.25\",\n        \"conservative_net_after_fees_usd\": \"11950.00\",\n        \"legacy_single_net_ev_usd\": \"1274.00\",\n        \"post_2026_unlock_gain_usd\": \"9763.25\"\n      },\n      {\n        \"batch_id\": \"IDR26-87726-00790_AA-001\",\n        \"payer_id\": \"87726\",\n        \"payer_name\": \"UNITEDHEALTHCARE ASO ERISA PLAN\",\n        \"cpt_cluster\": \"00790:AA\",\n        \"plan_jurisdiction\": \"FEDERAL_ERISA\",\n        \"item_count\": 12,\n        \"status\": \"HOLD_COOLING\",\n        \"cooling_reason\": \"ACTIVE_90D_COOLING_OFF_LOCKOUT:PRIOR=2026-10-15\",\n        \"unlock_date\": \"2027-01-13\",\n        \"open_negotiation_deadline\": \"2027-01-11\",\n        \"gross_delta_usd\": \"3444.00\",\n        \"federal_admin_fee_usd\": \"15.00\",\n        \"idre_batch_fee_usd\": \"840.00\",\n        \"expected_net_ev_usd\": \"2786.40\",\n        \"conservative_net_after_fees_usd\": \"2589.00\",\n        \"legacy_single_net_ev_usd\": \"467.40\",\n        \"post_2026_unlock_gain_usd\": \"2319.00\"\n      },\n      {\n        \"batch_id\": \"IDR26-87726-99284_26-004\",\n        \"payer_id\": \"87726\",\n        \"payer_name\": \"UNITEDHEALTHCARE ASO ERISA PLAN\",\n        \"cpt_cluster\": \"99284:26\",\n        \"plan_jurisdiction\": \"FEDERAL_ERISA\",\n        \"item_count\": 6,\n        \"status\": \"HOLD_COOLING\",\n        \"cooling_reason\": \"OVERFLOW_PENDING_90D_COOLING_AFTER_SALVO_1\",\n        \"unlock_date\": \"2027-03-06\",\n        \"open_negotiation_deadline\": \"2027-01-11\",\n        \"gross_delta_usd\": \"1171.00\",\n        \"federal_admin_fee_usd\": \"15.00\",\n        \"idre_batch_fee_usd\": \"840.00\",\n        \"expected_net_ev_usd\": \"854.35\",\n        \"conservative_net_after_fees_usd\": \"316.00\",\n        \"legacy_single_net_ev_usd\": \"0.00\",\n        \"post_2026_unlock_gain_usd\": \"854.35\"\n      },\n      {\n        \"batch_id\": \"IDR26-87726-70450_26-002\",\n        \"payer_id\": \"87726\",\n        \"payer_name\": \"UNITEDHEALTHCARE ASO ERISA PLAN\",\n        \"cpt_cluster\": \"70450:26\",\n        \"plan_jurisdiction\": \"FEDERAL_ERISA\",\n        \"item_count\": 3,\n        \"status\": \"HOLD_COOLING\",\n        \"cooling_reason\": \"ACCUMULATE_BEFORE_90D_COOLING_LOCKOUT:ITEMS=3\u003c10_EV=$119.10\u003c$1500.00\",\n        \"unlock_date\": null,\n        \"open_negotiation_deadline\": \"2027-01-11\",\n        \"gross_delta_usd\": \"306.00\",\n        \"federal_admin_fee_usd\": \"15.00\",\n        \"idre_batch_fee_usd\": \"840.00\",\n        \"expected_net_ev_usd\": \"119.10\",\n        \"conservative_net_after_fees_usd\": \"-549.00\",\n        \"legacy_single_net_ev_usd\": \"0.00\",\n        \"post_2026_unlock_gain_usd\": \"119.10\"\n      }\n    ]\n  },\n  \"envelope_sha256\": \"3d23e58d13d94e7d69848035751571cf244049158100f19327219ffafeb011f4\",\n  \"signature_b64\": \"ykskQ+K0fVk6dEWPcMufR6TGQFIHLAFke//oVik++ikTvtLC3kuYGVJr0wnkzIERiEozrAFtKxA6SutPUelpCA==\"\n}\n"
+    };
+
+    /* =========================================================================
+     * 2. Number-Preserving Python Canonical JSON + Pure-JS SHA-256/512 + Ed25519
+     * ========================================================================= */
+    function cmpCodePoints(a, b) {
+      let i = 0, j = 0;
+      while (i < a.length && j < b.length) {
+        const ca = a.codePointAt(i);
+        const cb = b.codePointAt(j);
+        if (ca !== cb) return ca < cb ? -1 : 1;
+        i += ca > 0xffff ? 2 : 1;
+        j += cb > 0xffff ? 2 : 1;
+      }
+      return i < a.length ? 1 : (j < b.length ? -1 : 0);
+    }
+
+    function parseJsonPreserveNumbers(src) {
+      let pos = 0;
+      const n = src.length;
+      function skipWs() {
+        while (pos < n) {
+          const c = src.charCodeAt(pos);
+          if (c === 32 || c === 9 || c === 10 || c === 13) pos++;
+          else break;
+        }
+      }
+      function parseString() {
+        const start = pos;
+        if (src.charCodeAt(pos) !== 34) throw new Error("Expected string at offset " + pos);
+        pos++;
+        while (pos < n) {
+          const ch = src.charCodeAt(pos++);
+          if (ch === 34) return JSON.parse(src.slice(start, pos));
+          if (ch === 92) {
+            if (pos >= n) throw new Error("Unterminated string escape");
+            pos++;
+          }
+        }
+        throw new Error("Unterminated JSON string");
+      }
+      function parseNumber() {
+        const start = pos;
+        if (src[pos] === "-") pos++;
+        while (pos < n && src[pos] >= "0" && src[pos] <= "9") pos++;
+        if (src[pos] === ".") {
+          pos++;
+          while (pos < n && src[pos] >= "0" && src[pos] <= "9") pos++;
+        }
+        if (src[pos] === "e" || src[pos] === "E") {
+          pos++;
+          if (src[pos] === "+" || src[pos] === "-") pos++;
+          while (pos < n && src[pos] >= "0" && src[pos] <= "9") pos++;
+        }
+        const raw = src.slice(start, pos);
+        if (!/^-?(?:0|[1-9]\d*)(?:\.\d+)?(?:[eE][+-]?\d+)?$/.test(raw)) {
+          throw new Error("Invalid JSON number token: " + raw);
+        }
+        return { t: "num", raw };
+      }
+      function parseValue() {
+        skipWs();
+        if (pos >= n) throw new Error("Unexpected end of JSON input");
+        const ch = src[pos];
+        if (ch === "{") {
+          pos++;
+          skipWs();
+          const entries = [];
+          if (src[pos] === "}") { pos++; return { t: "obj", entries }; }
+          while (true) {
+            skipWs();
+            const k = parseString();
+            skipWs();
+            if (src[pos] !== ":") throw new Error("Expected ':' at offset " + pos);
+            pos++;
+            const v = parseValue();
+            entries.push([k, v]);
+            skipWs();
+            if (src[pos] === "}") { pos++; break; }
+            if (src[pos] !== ",") throw new Error("Expected ',' or '}' at offset " + pos);
+            pos++;
+          }
+          return { t: "obj", entries };
+        }
+        if (ch === "[") {
+          pos++;
+          skipWs();
+          const items = [];
+          if (src[pos] === "]") { pos++; return { t: "arr", items }; }
+          while (true) {
+            items.push(parseValue());
+            skipWs();
+            if (src[pos] === "]") { pos++; break; }
+            if (src[pos] !== ",") throw new Error("Expected ',' or ']' at offset " + pos);
+            pos++;
+          }
+          return { t: "arr", items };
+        }
+        if (ch === '"') return { t: "str", val: parseString() };
+        if (ch === "t" && src.startsWith("true", pos)) { pos += 4; return { t: "lit", raw: "true" }; }
+        if (ch === "f" && src.startsWith("false", pos)) { pos += 5; return { t: "lit", raw: "false" }; }
+        if (ch === "n" && src.startsWith("null", pos)) { pos += 4; return { t: "lit", raw: "null" }; }
+        return parseNumber();
+      }
+      const ast = parseValue();
+      skipWs();
+      if (pos !== n) throw new Error("Trailing characters after JSON at offset " + pos);
+      return ast;
+    }
+
+    function canonicalStringifyAst(ast) {
+      if (ast.t === "num" || ast.t === "lit") return ast.raw;
+      if (ast.t === "str") return JSON.stringify(ast.val);
+      if (ast.t === "arr") return "[" + ast.items.map(canonicalStringifyAst).join(",") + "]";
+      if (ast.t === "obj") {
+        const sorted = ast.entries.slice().sort((a, b) => cmpCodePoints(a[0], b[0]));
+        return "{" + sorted.map(([k, v]) => JSON.stringify(k) + ":" + canonicalStringifyAst(v)).join(",") + "}";
+      }
+      throw new Error("Unsupported AST node");
+    }
+
+    function utf8Bytes(s) {
+      return new TextEncoder().encode(s);
+    }
+
+    function base64ToBytes(b64) {
+      const clean = String(b64).replace(/\s+/g, "");
+      const binStr = atob(clean);
+      const out = new Uint8Array(binStr.length);
+      for (let i = 0; i < binStr.length; i++) out[i] = binStr.charCodeAt(i);
+      return out;
+    }
+
+    function sha256Bytes(msg) {
+      const K = new Uint32Array([
+        0x428a2f98,0x71374491,0xb5c0fbcf,0xe9b5dba5,0x3956c25b,0x59f111f1,0x923f82a4,0xab1c5ed5,
+        0xd807aa98,0x12835b01,0x243185be,0x550c7dc3,0x72be5d74,0x80deb1fe,0x9bdc06a7,0xc19bf174,
+        0xe49b69c1,0xefbe4786,0x0fc19dc6,0x240ca1cc,0x2de92c6f,0x4a7484aa,0x5cb0a9dc,0x76f988da,
+        0x983e5152,0xa831c66d,0xb00327c8,0xbf597fc7,0xc6e00bf3,0xd5a79147,0x06ca6351,0x14292967,
+        0x27b70a85,0x2e1b2138,0x4d2c6dfc,0x53380d13,0x650a7354,0x766a0abb,0x81c2c92e,0x92722c85,
+        0xa2bfe8a1,0xa81a664b,0xc24b8b70,0xc76c51a3,0xd192e819,0xd6990624,0xf40e3585,0x106aa070,
+        0x19a4c116,0x1e376c08,0x2748774c,0x34b0bcb5,0x391c0cb3,0x4ed8aa4a,0x5b9cca4f,0x682e6ff3,
+        0x748f82ee,0x78a5636f,0x84c87814,0x8cc70208,0x90befffa,0xa4506ceb,0xbef9a3f7,0xc67178f2
+      ]);
+      const H = new Uint32Array([0x6a09e667,0xbb67ae85,0x3c6ef372,0xa54ff53a,0x510e527f,0x9b05688c,0x1f83d9ab,0x5be0cd19]);
+      const len = msg.length;
+      const padLen = ((len + 9 + 63) >> 6) << 6;
+      const buf = new Uint8Array(padLen);
+      buf.set(msg);
+      buf[len] = 0x80;
+      const dv = new DataView(buf.buffer);
+      dv.setBigUint64(padLen - 8, BigInt(len) * 8n, false);
+      const W = new Uint32Array(64);
+      const rotr = (x, s) => (x >>> s) | (x << (32 - s));
+      for (let off = 0; off < padLen; off += 64) {
+        for (let i = 0; i < 16; i++) W[i] = dv.getUint32(off + i * 4, false);
+        for (let i = 16; i < 64; i++) {
+          const s0 = rotr(W[i - 15], 7) ^ rotr(W[i - 15], 18) ^ (W[i - 15] >>> 3);
+          const s1 = rotr(W[i - 2], 17) ^ rotr(W[i - 2], 19) ^ (W[i - 2] >>> 10);
+          W[i] = (W[i - 16] + s0 + W[i - 7] + s1) >>> 0;
+        }
+        let [a, b, c, d, e, f, g, h] = H;
+        for (let i = 0; i < 64; i++) {
+          const S1 = rotr(e, 6) ^ rotr(e, 11) ^ rotr(e, 25);
+          const ch = (e & f) ^ (~e & g);
+          const t1 = (h + S1 + ch + K[i] + W[i]) >>> 0;
+          const S0 = rotr(a, 2) ^ rotr(a, 13) ^ rotr(a, 22);
+          const maj = (a & b) ^ (a & c) ^ (b & c);
+          const t2 = (S0 + maj) >>> 0;
+          h = g; g = f; f = e; e = (d + t1) >>> 0; d = c; c = b; b = a; a = (t1 + t2) >>> 0;
+        }
+        H[0] = (H[0] + a) >>> 0; H[1] = (H[1] + b) >>> 0; H[2] = (H[2] + c) >>> 0; H[3] = (H[3] + d) >>> 0;
+        H[4] = (H[4] + e) >>> 0; H[5] = (H[5] + f) >>> 0; H[6] = (H[6] + g) >>> 0; H[7] = (H[7] + h) >>> 0;
+      }
+      const out = new Uint8Array(32);
+      const odv = new DataView(out.buffer);
+      for (let i = 0; i < 8; i++) odv.setUint32(i * 4, H[i], false);
+      return out;
+    }
+
+    function sha256Hex(msg) {
+      return Array.from(sha256Bytes(msg), b => b.toString(16).padStart(2, "0")).join("");
+    }
+
+    function sha512Bytes(msg) {
+      const M64 = 0xffffffffffffffffn;
+      const K = [
+        0x428a2f98d728ae22n,0x7137449123ef65cdn,0xb5c0fbcfec4d3b2fn,0xe9b5dba58189dbbcn,
+        0x3956c25bf348b538n,0x59f111f1b605d019n,0x923f82a4af194f9bn,0xab1c5ed5da6d8118n,
+        0xd807aa98a3030242n,0x12835b0145706fben,0x243185be4ee4b28cn,0x550c7dc3d5ffb4e2n,
+        0x72be5d74f27b896fn,0x80deb1fe3b1696b1n,0x9bdc06a725c71235n,0xc19bf174cf692694n,
+        0xe49b69c19ef14ad2n,0xefbe4786384f25e3n,0x0fc19dc68b8cd5b5n,0x240ca1cc77ac9c65n,
+        0x2de92c6f592b0275n,0x4a7484aa6ea6e483n,0x5cb0a9dcbd41fbd4n,0x76f988da831153b5n,
+        0x983e5152ee66dfabn,0xa831c66d2db43210n,0xb00327c898fb213fn,0xbf597fc7beef0ee4n,
+        0xc6e00bf33da88fc2n,0xd5a79147930aa725n,0x06ca6351e003826fn,0x142929670a0e6e70n,
+        0x27b70a8546d22ffcn,0x2e1b21385c26c926n,0x4d2c6dfc5ac42aedn,0x53380d139d95b3dfn,
+        0x650a73548baf63den,0x766a0abb3c77b2a8n,0x81c2c92e47edaee6n,0x92722c851482353bn,
+        0xa2bfe8a14cf10364n,0xa81a664bbc423001n,0xc24b8b70d0f89791n,0xc76c51a30654be30n,
+        0xd192e819d6ef5218n,0xd69906245565a910n,0xf40e35855771202an,0x106aa07032bbd1b8n,
+        0x19a4c116b8d2d0c8n,0x1e376c085141ab53n,0x2748774cdf8eeb99n,0x34b0bcb5e19b48a8n,
+        0x391c0cb3c5c95a63n,0x4ed8aa4ae3418acbn,0x5b9cca4f7763e373n,0x682e6ff3d6b2b8a3n,
+        0x748f82ee5defb2fcn,0x78a5636f43172f60n,0x84c87814a1f0ab72n,0x8cc702081a6439ecn,
+        0x90befffa23631e28n,0xa4506cebde82bde9n,0xbef9a3f7b2c67915n,0xc67178f2e372532bn,
+        0xca273eceea26619cn,0xd186b8c721c0c207n,0xeada7dd6cde0eb1en,0xf57d4f7fee6ed178n,
+        0x06f067aa72176fban,0x0a637dc5a2c898a6n,0x113f9804bef90daen,0x1b710b35131c471bn,
+        0x28db77f523047d84n,0x32caab7b40c72493n,0x3c9ebe0a15c9bebcn,0x431d67c49c100d4cn,
+        0x4cc5d4becb3e42b6n,0x597f299cfc657e2an,0x5fcb6fab3ad6faecn,0x6c44198c4a475817n
+      ];
+      const H = [
+        0x6a09e667f3bcc908n,0xbb67ae8584caa73bn,0x3c6ef372fe94f82bn,0xa54ff53a5f1d36f1n,
+        0x510e527fade682d1n,0x9b05688c2b3e6c1fn,0x1f83d9abfb41bd6bn,0x5be0cd19137e2179n
+      ];
+      const rotr64 = (x, s) => ((x >> BigInt(s)) | (x << BigInt(64 - s))) & M64;
+      const len = msg.length;
+      const padLen = Math.ceil((len + 17) / 128) * 128;
+      const buf = new Uint8Array(padLen);
+      buf.set(msg);
+      buf[len] = 0x80;
+      const dv = new DataView(buf.buffer);
+      dv.setBigUint64(padLen - 8, BigInt(len) * 8n, false);
+      const W = new Array(80);
+      for (let off = 0; off < padLen; off += 128) {
+        for (let i = 0; i < 16; i++) W[i] = dv.getBigUint64(off + i * 8, false);
+        for (let i = 16; i < 80; i++) {
+          const s0 = rotr64(W[i - 15], 1) ^ rotr64(W[i - 15], 8) ^ (W[i - 15] >> 7n);
+          const s1 = rotr64(W[i - 2], 19) ^ rotr64(W[i - 2], 61) ^ (W[i - 2] >> 6n);
+          W[i] = (W[i - 16] + s0 + W[i - 7] + s1) & M64;
+        }
+        let [a, b, c, d, e, f, g, h] = H;
+        for (let i = 0; i < 80; i++) {
+          const S1 = rotr64(e, 14) ^ rotr64(e, 18) ^ rotr64(e, 41);
+          const ch = (e & f) ^ ((~e & M64) & g);
+          const t1 = (h + S1 + ch + K[i] + W[i]) & M64;
+          const S0 = rotr64(a, 28) ^ rotr64(a, 34) ^ rotr64(a, 39);
+          const maj = (a & b) ^ (a & c) ^ (b & c);
+          const t2 = (S0 + maj) & M64;
+          h = g; g = f; f = e; e = (d + t1) & M64; d = c; c = b; b = a; a = (t1 + t2) & M64;
+        }
+        H[0] = (H[0] + a) & M64; H[1] = (H[1] + b) & M64; H[2] = (H[2] + c) & M64; H[3] = (H[3] + d) & M64;
+        H[4] = (H[4] + e) & M64; H[5] = (H[5] + f) & M64; H[6] = (H[6] + g) & M64; H[7] = (H[7] + h) & M64;
+      }
+      const out = new Uint8Array(64);
+      const odv = new DataView(out.buffer);
+      for (let i = 0; i < 8; i++) odv.setBigUint64(i * 8, H[i], false);
+      return out;
+    }
+
+    const ED_P = (1n << 255n) - 19n;
+    const ED_L = (1n << 252n) + 27742317777372353535851937790883648493n;
+    function modP(x) { const r = x % ED_P; return r >= 0n ? r : r + ED_P; }
+    function powMod(base, exp, mod) {
+      let res = 1n, b = ((base % mod) + mod) % mod, e = exp;
+      while (e > 0n) {
+        if (e & 1n) res = (res * b) % mod;
+        b = (b * b) % mod;
+        e >>= 1n;
+      }
+      return res;
+    }
+    const ED_D = modP(-121665n * powMod(121666n, ED_P - 2n, ED_P));
+    const ED_SQRT_M1 = powMod(2n, (ED_P - 1n) >> 2n, ED_P);
+    const ED_B_Y = modP(4n * powMod(5n, ED_P - 2n, ED_P));
+    const ED_B_X = (() => {
+      const y2 = modP(ED_B_Y * ED_B_Y);
+      const u = modP(y2 - 1n);
+      const v = modP(ED_D * y2 + 1n);
+      const v3 = modP(v * v * v);
+      const v7 = modP(v3 * v3 * v);
+      let x = modP(u * v3 * powMod(modP(u * v7), (ED_P - 5n) >> 3n, ED_P));
+      if (modP(v * x * x) !== u) x = modP(x * ED_SQRT_M1);
+      if (x & 1n) x = ED_P - x;
+      return x;
+    })();
+    const ED_B = [ED_B_X, ED_B_Y, 1n, modP(ED_B_X * ED_B_Y)];
+    const ED_ID = [0n, 1n, 1n, 0n];
+
+    function edAdd(P, Q) {
+      const [X1, Y1, Z1, T1] = P;
+      const [X2, Y2, Z2, T2] = Q;
+      const A = modP((Y1 - X1) * (Y2 - X2));
+      const B = modP((Y1 + X1) * (Y2 + X2));
+      const C = modP(2n * ED_D * T1 * T2);
+      const D = modP(2n * Z1 * Z2);
+      const E = modP(B - A), F = modP(D - C), G = modP(D + C), H = modP(B + A);
+      return [modP(E * F), modP(G * H), modP(F * G), modP(E * H)];
+    }
+
+    function edMul(P, k) {
+      let acc = ED_ID, cur = P, s = k;
+      while (s > 0n) {
+        if (s & 1n) acc = edAdd(acc, cur);
+        cur = edAdd(cur, cur);
+        s >>= 1n;
+      }
+      return acc;
+    }
+
+    function leBytesToBigInt(bytes) {
+      let acc = 0n;
+      for (let i = bytes.length - 1; i >= 0; i--) acc = (acc << 8n) | BigInt(bytes[i]);
+      return acc;
+    }
+
+    function edDecodePoint(bytes32) {
+      if (bytes32.length !== 32) return null;
+      const copy = new Uint8Array(bytes32);
+      const sign = (copy[31] >> 7) & 1;
+      copy[31] &= 0x7f;
+      const y = leBytesToBigInt(copy);
+      if (y >= ED_P) return null;
+      const y2 = modP(y * y);
+      const u = modP(y2 - 1n);
+      const v = modP(ED_D * y2 + 1n);
+      const v3 = modP(v * v * v);
+      const v7 = modP(v3 * v3 * v);
+      let x = modP(u * v3 * powMod(modP(u * v7), (ED_P - 5n) >> 3n, ED_P));
+      const vx2 = modP(v * x * x);
+      if (vx2 !== u) {
+        if (vx2 !== modP(-u)) return null;
+        x = modP(x * ED_SQRT_M1);
+      }
+      if (x === 0n && sign === 1) return null;
+      if ((x & 1n) !== BigInt(sign)) x = ED_P - x;
+      return [x, y, 1n, modP(x * y)];
+    }
+
+    function ed25519VerifyPure(sig64, msgBytes, pub32) {
+      if (sig64.length !== 64 || pub32.length !== 32) return false;
+      const Rbytes = sig64.slice(0, 32);
+      const S = leBytesToBigInt(sig64.slice(32, 64));
+      if (S >= ED_L) return false;
+      const A = edDecodePoint(pub32);
+      const R = edDecodePoint(Rbytes);
+      if (!A || !R) return false;
+      const dom = new Uint8Array(64 + msgBytes.length);
+      dom.set(Rbytes, 0);
+      dom.set(pub32, 32);
+      dom.set(msgBytes, 64);
+      const k = leBytesToBigInt(sha512Bytes(dom)) % ED_L;
+      const lhs = edMul(ED_B, S);
+      const rhs = edAdd(R, edMul(A, k));
+      return modP(lhs[0] * rhs[2]) === modP(rhs[0] * lhs[2]) &&
+             modP(lhs[1] * rhs[2]) === modP(rhs[1] * lhs[2]);
+    }
+
+    function parseSpkiEd25519(pem) {
+      const b64 = String(pem)
+        .replace(/-----BEGIN PUBLIC KEY-----/g, "")
+        .replace(/-----END PUBLIC KEY-----/g, "")
+        .replace(/\s+/g, "");
+      const spki = base64ToBytes(b64);
+      const prefix = [0x30,0x2a,0x30,0x05,0x06,0x03,0x2b,0x65,0x70,0x03,0x21,0x00];
+      if (spki.length !== 44) throw new Error("Unexpected SPKI DER length: " + spki.length);
+      for (let i = 0; i < 12; i++) {
+        if (spki[i] !== prefix[i]) throw new Error("Invalid Ed25519 SPKI OID header");
+      }
+      return { spki, rawPub: spki.slice(12, 44) };
+    }
+
+    async function verifyCertFull(rawJson) {
+      const stages = [];
+      const meta = { cert_id: "-", adapter: "-", subject: "-", issued_at: "-", key_fingerprint: "-", nonce: "-" };
+      let ast;
+      try {
+        ast = parseJsonPreserveNumbers(rawJson);
+      } catch (e) {
+        return {
+          ok: false,
+          reason: "invalid_json",
+          engine: "JSON Parser",
+          meta,
+          stages: [{ name: "1. JSON Parse & Schema", ok: false, detail: e.message }]
+        };
+      }
+      if (ast.t !== "obj") {
+        return {
+          ok: false,
+          reason: "root_not_object",
+          engine: "JSON Parser",
+          meta,
+          stages: [{ name: "1. JSON Parse & Schema", ok: false, detail: "Root JSON value must be an object." }]
+        };
+      }
+
+      const map = new Map(ast.entries);
+      const required = [
+        "schema","cert_id","adapter","subject","issued_at","nonce",
+        "key_fingerprint","payload_sha256","envelope_sha256","pub_key_pem","signature_b64","payload"
+      ];
+      const missing = required.filter(k => !map.has(k));
+      const strVal = (k) => {
+        const node = map.get(k);
+        return (node && node.t === "str") ? node.val : "";
+      };
+      meta.cert_id = strVal("cert_id") || "-";
+      meta.adapter = strVal("adapter") || "-";
+      meta.subject = strVal("subject") || "-";
+      meta.issued_at = strVal("issued_at") || "-";
+      meta.key_fingerprint = strVal("key_fingerprint") || "-";
+      meta.nonce = strVal("nonce") || "(empty)";
+
+      if (missing.length) {
+        stages.push({ name: "1. Schema & Required Envelope", ok: false, detail: "Missing field(s): " + missing.join(", ") });
+        return { ok: false, reason: "missing_field:" + missing[0], engine: "Pure-JS RFC 8032", meta, stages };
+      }
+
+      const schemaStr = strVal("schema");
+      stages.push({
+        name: "1. Schema & Required Envelope",
+        ok: schemaStr === "sovereign.attest.v1",
+        detail: "schema=" + schemaStr + " (12/12 required fields present)"
+      });
+
+      const pubPem = strVal("pub_key_pem");
+      const expectedFp = strVal("key_fingerprint");
+      const computedFp = sha256Hex(utf8Bytes(pubPem)).slice(0, 16);
+      const fpOk = computedFp === expectedFp;
+      stages.push({
+        name: "2. Public Key Fingerprint (SHA-256[:16])",
+        ok: fpOk,
+        detail: `computed=${computedFp} · expected=${expectedFp}`
+      });
+
+      const payloadNode = map.get("payload");
+      const payloadCanon = canonicalStringifyAst(payloadNode);
+      const computedPayloadSha = sha256Hex(utf8Bytes(payloadCanon));
+      const expectedPayloadSha = strVal("payload_sha256");
+      const payloadOk = computedPayloadSha === expectedPayloadSha;
+      stages.push({
+        name: "3. Payload Canonical JSON SHA-256",
+        ok: payloadOk,
+        detail: `computed=${computedPayloadSha} · expected=${expectedPayloadSha}`
+      });
+
+      const envAst = {
+        t: "obj",
+        entries: ["schema","cert_id","adapter","subject","issued_at","nonce","key_fingerprint","payload_sha256"].map(k => [k, map.get(k)])
+      };
+      const envBytes = utf8Bytes(canonicalStringifyAst(envAst));
+      const computedEnvSha = sha256Hex(envBytes);
+      const expectedEnvSha = strVal("envelope_sha256");
+      const envOk = computedEnvSha === expectedEnvSha;
+
+      let sigOk = false;
+      let engineLabel = "Pure-JS RFC 8032 (SHA-512)";
+      let sigDetail = "";
+      try {
+        const { spki, rawPub } = parseSpkiEd25519(pubPem);
+        const sigBytes = base64ToBytes(strVal("signature_b64"));
+        const pureOk = ed25519VerifyPure(sigBytes, envBytes, rawPub);
+        sigOk = pureOk;
+        if (typeof window !== "undefined" && window.crypto && window.crypto.subtle) {
+          try {
+            const key = await window.crypto.subtle.importKey("spki", spki, { name: "Ed25519" }, false, ["verify"]);
+            const webOk = await window.crypto.subtle.verify("Ed25519", key, sigBytes, envBytes);
+            engineLabel = "WebCrypto Ed25519 + Pure-JS RFC 8032";
+            sigOk = pureOk && webOk;
+          } catch (_) {
+            // Fallback cleanly to Pure-JS RFC 8032 if WebCrypto Ed25519 is unavailable
+          }
+        }
+        sigDetail = `env_sha256=${computedEnvSha.slice(0, 24)}... · ed25519_sig=${sigOk ? "VALID" : "INVALID"} (${engineLabel})`;
+      } catch (e) {
+        sigDetail = "Signature decode error: " + e.message;
+      }
+      stages.push({
+        name: "4. Envelope SHA-256 & Ed25519 Signature",
+        ok: envOk && sigOk,
+        detail: sigDetail
+      });
+
+      let reason = "VERIFIED_ED25519";
+      if (schemaStr !== "sovereign.attest.v1") reason = "unsupported_schema";
+      else if (!payloadOk) reason = "payload_sha256_mismatch";
+      else if (!fpOk) reason = "key_fingerprint_mismatch";
+      else if (!envOk) reason = "envelope_sha256_mismatch";
+      else if (!sigOk) reason = "ed25519_signature_invalid";
+
+      return {
+        ok: stages.every(s => s.ok),
+        reason,
+        engine: engineLabel,
+        meta,
+        stages
+      };
+    }
+
+    /* =========================================================================
+     * 3. UI Bindings & Tamper Simulator
+     * ========================================================================= */
+    function escHtml(s) {
+      return String(s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
+    }
+
+    const toastEl = document.getElementById("toast");
+    let toastTimer = null;
+    function showToast(msg) {
+      toastEl.textContent = msg;
+      toastEl.classList.add("show");
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => toastEl.classList.remove("show"), 2200);
+    }
+
+    const certInput = document.getElementById("cert-json-input");
+    const bannerEl = document.getElementById("verify-banner");
+    const verdictEl = document.getElementById("verify-verdict");
+    const badgeEl = document.getElementById("verify-badge");
+    const stagesEl = document.getElementById("verify-stages");
+    const engineBadgeEl = document.getElementById("crypto-engine-badge");
+
+    let activePresetRaw = SAMPLE_CERTS.part202;
+
+    async function runVerification() {
+      const res = await verifyCertFull(certInput.value);
+      engineBadgeEl.textContent = res.engine;
+      document.getElementById("meta-cert-id").textContent = res.meta.cert_id;
+      document.getElementById("meta-adapter").textContent = res.meta.adapter;
+      document.getElementById("meta-subject").textContent = res.meta.subject;
+      document.getElementById("meta-issued").textContent = res.meta.issued_at;
+      document.getElementById("meta-fp").textContent = res.meta.key_fingerprint;
+      document.getElementById("meta-nonce").textContent = res.meta.nonce;
+
+      const passCount = res.stages.filter(s => s.ok).length;
+      if (res.ok) {
+        bannerEl.className = "verify-banner verify-pass";
+        verdictEl.style.color = "#34d399";
+        verdictEl.textContent = "VERIFIED_ED25519";
+        badgeEl.className = "badge badge-green";
+        badgeEl.textContent = `${passCount}/${res.stages.length} CHECKS PASS`;
+      } else {
+        bannerEl.className = "verify-banner verify-fail";
+        verdictEl.style.color = "#f87171";
+        verdictEl.textContent = "FAIL — " + res.reason;
+        badgeEl.className = "badge badge-red";
+        badgeEl.textContent = `${passCount}/${res.stages.length} CHECKS PASS`;
+      }
+
+      stagesEl.innerHTML = res.stages.map(st => `
+        <div class="stage-row">
+          <div class="stage-top">
+            <span>${escHtml(st.name)}</span>
+            <span class="badge ${st.ok ? "badge-green" : "badge-red"}">${st.ok ? "PASS" : "FAIL"}</span>
+          </div>
+          <div class="stage-detail">${escHtml(st.detail)}</div>
+        </div>
+      `).join("");
+    }
+
+    function loadPreset(key) {
+      activePresetRaw = SAMPLE_CERTS[key] || SAMPLE_CERTS.part202;
+      certInput.value = activePresetRaw;
+      runVerification();
+    }
+
+    document.getElementById("btn-preset-part202").addEventListener("click", () => loadPreset("part202"));
+    document.getElementById("btn-preset-gpu").addEventListener("click", () => loadPreset("gpu"));
+    document.getElementById("btn-preset-dd2vm").addEventListener("click", () => loadPreset("dd2vm"));
+    document.getElementById("btn-preset-nsa").addEventListener("click", () => loadPreset("nsa"));
+
+    document.querySelectorAll("[data-load-cert]").forEach(btn => {
+      btn.addEventListener("click", () => {
+        loadPreset(btn.dataset.loadCert);
+        document.getElementById("inspector").scrollIntoView({ behavior: "smooth" });
+      });
+    });
+
+    document.getElementById("btn-verify-now").addEventListener("click", runVerification);
+
+    document.getElementById("btn-tamper").addEventListener("click", () => {
+      const txt = certInput.value;
+      const idx = txt.indexOf('"payload"');
+      if (idx === -1) {
+        certInput.value = txt.slice(0, -1) + " }";
+      } else {
+        // Flip 1 character inside payload block to demonstrate cryptographic tamper rejection
+        const sub = txt.slice(idx);
+        const m = sub.match(/:\s*"([A-Za-z0-9])/);
+        if (m && m.index !== undefined) {
+          const pos = idx + m.index + m[0].length - 1;
+          const orig = txt[pos];
+          const repl = orig === "X" ? "Y" : "X";
+          certInput.value = txt.slice(0, pos) + repl + txt.slice(pos + 1);
+        } else {
+          certInput.value = txt.replace('"payload": {', '"payload": { "__tamper": 1, ');
+        }
+      }
+      runVerification();
+      showToast("Simulated 1-byte payload tamper — Ed25519 + SHA-256 rejected");
+    });
+
+    document.getElementById("btn-restore").addEventListener("click", () => {
+      certInput.value = activePresetRaw;
+      runVerification();
+      showToast("Restored original signed certificate");
+    });
+
+    document.getElementById("cert-file-input").addEventListener("change", (ev) => {
+      const f = ev.target.files && ev.target.files[0];
+      if (!f) return;
+      const r = new FileReader();
+      r.onload = () => {
+        activePresetRaw = String(r.result || "");
+        certInput.value = activePresetRaw;
+        runVerification();
+        showToast("Loaded " + f.name);
+      };
+      r.readAsText(f);
+    });
+
+    document.getElementById("btn-copy-openssl").addEventListener("click", () => {
+      const cmd = `python3 -c 'import base64,hashlib,json,subprocess,sys,tempfile,pathlib; c=json.loads(pathlib.Path("cert.json").read_text()); env=json.dumps({k:c[k] for k in ("schema","cert_id","adapter","subject","issued_at","nonce","key_fingerprint","payload_sha256")},ensure_ascii=False,sort_keys=True,separators=(",",":")).encode(); psha=hashlib.sha256(json.dumps(c["payload"],ensure_ascii=False,sort_keys=True,separators=(",",":")).encode()).hexdigest(); assert psha==c["payload_sha256"]; td=tempfile.mkdtemp(); open(td+"/p","w").write(c["pub_key_pem"]); open(td+"/m","wb").write(env); open(td+"/s","wb").write(base64.b64decode(c["signature_b64"])); subprocess.run(["openssl","pkeyutl","-verify","-pubin","-inkey",td+"/p","-rawin","-in",td+"/m","-sigfile",td+"/s"],check=True); print("VERIFIED_ED25519",c["cert_id"])'`;
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(cmd).then(() => showToast("Copied OpenSSL verify one-liner"));
+      } else {
+        showToast("Clipboard unavailable");
+      }
+    });
+
+    let debounceTimer = null;
+    certInput.addEventListener("input", () => {
+      clearTimeout(debounceTimer);
+      debounceTimer = setTimeout(runVerification, 240);
+    });
+
+    loadPreset("part202");
+  })();
+  </script>
+</body>
+</html>
