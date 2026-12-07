@@ -1,21 +1,22 @@
-# Iron Atoms v2.2.1 (`Iron-Router` Compile-Out-Spend Proxy, STDIO MCP & Ed25519 Savings Clearing) + Base Mainnet USDC x402 Discovery Index
+# Iron Atoms v2.2.2 (`Iron-Router` Compile-Out-Spend Proxy, STDIO MCP & Dual-Rail Fiat/x402 Clearing) + AI Agent Discovery Index
 
-> **Iron-Router v2.2.1 (1-Line `OPENAI_BASE_URL` AI Cost Slasher — 60–95% Savings, Zero Dependencies)**:
-> - Product Homepage (TG-008 <16 KB): https://pjrpjr.github.io/iron-atoms/
+> **Iron-Router v2.2.2 (1-Line `OPENAI_BASE_URL` AI Cost Slasher — 60–95% Savings, Zero Dependencies)**:
+> - Product Homepage (TG-008 <17 KB): https://pjrpjr.github.io/iron-atoms/
 > - Interactive 47 KB Rust WASM Playground: https://pjrpjr.github.io/iron-atoms/playground.html
-> - Direct Per-Card x402 Streamable HTTP MCP Endpoint (HTTP 402 Base Mainnet USDC): https://bazaar.fastmesh.dev/x402/cards/iron_router_compile_out_spend_clearing_v1/mcp
-> - Official MCP Registry (`v2.2.1` OCI + Streamable HTTP active): https://registry.modelcontextprotocol.io/v0.1/servers/io.github.pjrpjr%2Firon-atoms/versions/2.2.1
+> - Global Fiat Checkout (Credit Card / Apple Pay via Creem Live — `$9 / $19 / $49 / $79 / $199 / $249`): https://bazaar.fastmesh.dev/wallet
+> - Direct Per-Card Streamable HTTP MCP Endpoint (Card/Apple Pay prepaid or Base Mainnet USDC HTTP 402): https://bazaar.fastmesh.dev/x402/cards/iron_router_compile_out_spend_clearing_v1/mcp
+> - Official MCP Registry (`v2.2.2` OCI + Streamable HTTP active): https://registry.modelcontextprotocol.io/v0.1/servers/io.github.pjrpjr%2Firon-atoms/versions/2.2.2
 > - Glama MCP Connector: https://glama.ai/mcp/connectors/io.github.pjrpjr/iron-atoms
 > - Homebrew Formula: `brew install pjrpjr/sovereign/iron-router`
-> - Multi-arch GHCR OCI Image: `ghcr.io/pjrpjr/iron-atoms:2.2.1` (STDIO MCP default, or `proxy --host 0.0.0.0 --port 8787`)
-> - GitHub Release `v2.2.1`: https://github.com/pjrpjr/iron-atoms/releases/tag/v2.2.1
-> - Instant Zero-Install Run (`uvx`): `uvx --from https://github.com/pjrpjr/iron-atoms/releases/download/v2.2.1/iron_atoms_core-2.2.1-py3-none-any.whl iron-atoms-core proxy --port 8787`
+> - Multi-arch GHCR OCI Image: `ghcr.io/pjrpjr/iron-atoms:2.2.2` (STDIO MCP default, or `proxy --host 0.0.0.0 --port 8787`)
+> - GitHub Release `v2.2.2`: https://github.com/pjrpjr/iron-atoms/releases/tag/v2.2.2
+> - Instant Zero-Install Run (`uvx`): `uvx --from https://github.com/pjrpjr/iron-atoms/releases/download/v2.2.2/iron_atoms_core-2.2.2-py3-none-any.whl iron-atoms-core proxy --port 8787`
 > - 1-Line SDK Integration: `export OPENAI_BASE_URL=http://127.0.0.1:8787/v1`
-> - Exact-Fraction Clearing Quote + Ed25519 Receipt: `uvx --no-cache --from https://github.com/pjrpjr/iron-atoms/releases/download/v2.2.1/iron_atoms_core-2.2.1-py3-none-any.whl iron-atoms-core clearing-quote --model anthropic/claude-sonnet-4.6 --monthly-requests 200000 --sign`
-> - Live HTTP 402 Base Mainnet USDC Clearing Endpoint ($0.10/call): https://bazaar.fastmesh.dev/x402/use/iron_router_compile_out_spend_clearing_v1
+> - Exact-Fraction Clearing Quote + Ed25519 Receipt: `uvx --no-cache --from https://github.com/pjrpjr/iron-atoms/releases/download/v2.2.2/iron_atoms_core-2.2.2-py3-none-any.whl iron-atoms-core clearing-quote --model anthropic/claude-sonnet-4.6 --monthly-requests 200000 --sign`
+> - Live Outcome-Insured Clearing Endpoint ($0.10/call, $0 on failed proof): https://bazaar.fastmesh.dev/x402/use/iron_router_compile_out_spend_clearing_v1
 > - Live Clearing Card Details: https://bazaar.fastmesh.dev/card/iron_router_compile_out_spend_clearing_v1
 > - Live Streamable HTTP MCP Gateway: https://bazaar.fastmesh.dev/mcp/
-> - Release Assets: `iron_atoms_core-2.2.1-py3-none-any.whl`, `iron_atoms_core-2.2.1.tar.gz`, `iron_atoms_core.wasm` (`47,002 B`), `SHA256SUMS.txt`
+> - Release Assets: `iron_atoms_core-2.2.2-py3-none-any.whl`, `iron_atoms_core-2.2.2.tar.gz`, `iron_atoms_core.wasm` (`47,002 B`), `SHA256SUMS.txt`
 > - Bundled Capabilities: `Iron-Router` (455 OpenRouter LLM models + 458 GPU offers, Atom 1 Pareto cost-cliff routing, Atom 4 Ville E-Process circuit breaker, `X-Iron-Router-*` headers, strict zero-secret passthrough) + all **8/8** mathematical micro-kernels (`atom1`–`atom8`) + sanitized **E20 x402 Base Mainnet USDC** Python SDK (`iron_atoms_core.x402`).
 
 > Machine-payable Base Mainnet USDC (`x402`, `eip155:8453`, `enabled: true`, `readiness: ready`) marketplace for deterministic 100x quantitative, DeFi, GovCon, freight, EVT, native C-API, and security oracles.

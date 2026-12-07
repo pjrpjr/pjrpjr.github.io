@@ -87,7 +87,7 @@
 
 <main class="wrap">
   <header class="hero">
-    <span class="eyebrow">Open-Source MIT · v2.2.1 · Zero Third-Party Dependencies</span>
+    <span class="eyebrow">Open-Source MIT · v2.2.2 · Credit Card, Apple Pay &amp; Base USDC x402</span>
     <h1>Cut LLM API spend 60-95% with one environment variable.</h1>
     <p class="lead">
       Iron-Router is a drop-in OpenAI-compatible proxy that routes every request to the exact
@@ -95,27 +95,28 @@
       anytime-valid circuit breaker and strict zero-secret passthrough.
     </p>
     <div class="cta-row">
-      <a class="btn btn-primary" href="https://github.com/pjrpjr/iron-atoms/releases/tag/v2.2.1">Download v2.2.1 Release</a>
+      <a class="btn btn-primary" href="https://bazaar.fastmesh.dev/wallet">Top Up with Card / Apple Pay ($9-$249)</a>
+      <a class="btn" href="https://github.com/pjrpjr/iron-atoms/releases/tag/v2.2.2">Download v2.2.2 Release</a>
       <a class="btn" href="./playground.html">Open 47 KB WASM Playground</a>
       <a class="btn" href="https://github.com/pjrpjr/iron-atoms">View Source on GitHub</a>
-      <a class="btn" href="https://bazaar.fastmesh.dev/card/iron_router_compile_out_spend_clearing_v1">Live x402 Clearing Endpoint</a>
     </div>
     <pre id="quickstart"># Option A: Homebrew (macOS / Linux)
 brew install pjrpjr/sovereign/iron-router
 iron-router proxy --port 8787
 
 # Option B: Multi-arch Docker (GHCR OCI, linux/amd64 + linux/arm64)
-docker run -p 8787:8787 ghcr.io/pjrpjr/iron-atoms:2.2.1 proxy --host 0.0.0.0 --port 8787
+docker run -p 8787:8787 ghcr.io/pjrpjr/iron-atoms:2.2.2 proxy --host 0.0.0.0 --port 8787
 
 # Option C: Zero-install Python 3.12+ (uvx)
-uvx --from https://github.com/pjrpjr/iron-atoms/releases/download/v2.2.1/iron_atoms_core-2.2.1-py3-none-any.whl \
+uvx --from https://github.com/pjrpjr/iron-atoms/releases/download/v2.2.2/iron_atoms_core-2.2.2-py3-none-any.whl \
   iron-atoms-core proxy --port 8787
 
 # Point any OpenAI SDK, coding agent, or framework at Iron-Router
 export OPENAI_BASE_URL=http://127.0.0.1:8787/v1
 
-# Run locally as a zero-dependency STDIO MCP server (Official MCP Registry: io.github.pjrpjr/iron-atoms)
-docker run -i --rm ghcr.io/pjrpjr/iron-atoms:2.2.1</pre>
+# Connect directly to Hosted Clearing MCP (Card/Apple Pay at bazaar.fastmesh.dev/wallet or Base USDC x402)
+# Streamable HTTP MCP: https://bazaar.fastmesh.dev/x402/cards/iron_router_compile_out_spend_clearing_v1/mcp
+docker run -i --rm ghcr.io/pjrpjr/iron-atoms:2.2.2</pre>
   </header>
 
   <div class="metrics" aria-label="Verified benchmarks">
@@ -219,35 +220,36 @@ docker run -i --rm ghcr.io/pjrpjr/iron-atoms:2.2.1</pre>
   </section>
 
   <section id="clearing">
-    <h2>Machine-Payable x402 Compute Clearinghouse</h2>
+    <h2>Dual-Rail Hosted Compute Clearinghouse (Card, Apple Pay &amp; x402 USDC)</h2>
     <p class="sub">
-      Autonomous agents and FinOps pipelines can query live routing plans, build-vs-buy GPU crossovers,
-      and cryptographically signed Ed25519 savings certificates directly over HTTP 402 (Base Mainnet USDC)
-      or Streamable HTTP MCP with zero account creation.
+      Engineering teams and autonomous agents can run verified multi-provider latency probes,
+      build-vs-buy GPU crossovers, and cryptographically signed Ed25519 + DigiCert RFC-3161
+      savings certificates over Streamable HTTP MCP. Pay with Credit Card / Apple Pay (zero crypto required)
+      or machine-to-machine Base Mainnet USDC x402.
     </p>
     <div class="clearing-box">
       <div class="clearing-grid">
         <div class="kv">
-          <strong>Direct Per-Card x402 MCP Endpoint</strong>
+          <strong>Credit Card &amp; Apple Pay Top-Up (Creem Live)</strong>
+          <a href="https://bazaar.fastmesh.dev/wallet"><code>https://bazaar.fastmesh.dev/wallet</code></a> ($9 / $19 / $49 / $79 / $199 / $249)
+        </div>
+        <div class="kv">
+          <strong>1-Click Direct Streamable HTTP MCP</strong>
           <code>https://bazaar.fastmesh.dev/x402/cards/iron_router_compile_out_spend_clearing_v1/mcp</code>
         </div>
         <div class="kv">
-          <strong>Live HTTP 402 Clearing Endpoint</strong>
-          <code>https://bazaar.fastmesh.dev/x402/use/iron_router_compile_out_spend_clearing_v1</code>
-        </div>
-        <div class="kv">
-          <strong>Settlement Rail (Base Mainnet USDC)</strong>
+          <strong>Machine-Payable Rail (Base Mainnet USDC x402)</strong>
           <code>eip155:8453 · 0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913</code>
         </div>
         <div class="kv">
-          <strong>Official MCP Registry (v2.2.1 OCI)</strong>
-          <code>io.github.pjrpjr/iron-atoms · ghcr.io/pjrpjr/iron-atoms:2.2.1</code>
+          <strong>Official MCP Registry (v2.2.2 OCI + HTTP)</strong>
+          <code>io.github.pjrpjr/iron-atoms · ghcr.io/pjrpjr/iron-atoms:2.2.2</code>
         </div>
       </div>
       <p style="margin:16px 0 0;font-size:14px;color:var(--muted);">
-        Per-call x402 clearing audits settle at $0.10 USDC (charged only on verified <code>ok</code> outcomes;
-        invalid inputs fail closed at $0). High-volume teams routing &gt;$5,000/month can use the signed
-        Ed25519 savings certificates for transparent 5% performance-split clearing.
+        Outcome-insured billing: $0.10 per verified clearing audit ($9 top-up covers 90 audits; $0 charged on
+        failed proof, invalid inputs, or unverified savings). Teams routing &gt;$5,000/month receive bilateral
+        Ed25519 + RFC-3161 signed savings certificates for transparent 5% performance-split clearing.
       </p>
     </div>
   </section>
@@ -258,13 +260,13 @@ docker run -i --rm ghcr.io/pjrpjr/iron-atoms:2.2.1</pre>
       <div class="card">
         <h3>Packages &amp; Containers</h3>
         <p>
-          <a href="https://github.com/pjrpjr/iron-atoms/releases/download/v2.2.1/iron_atoms_core-2.2.1-py3-none-any.whl">v2.2.1 .whl</a>
+          <a href="https://github.com/pjrpjr/iron-atoms/releases/download/v2.2.2/iron_atoms_core-2.2.2-py3-none-any.whl">v2.2.2 .whl</a>
           &middot;
           <a href="https://github.com/pjrpjr/homebrew-sovereign/blob/main/Formula/iron-router.rb">Homebrew</a>
           &middot;
           <a href="https://github.com/pjrpjr/iron-atoms/pkgs/container/iron-atoms">GHCR OCI</a>
           &middot;
-          <a href="https://github.com/pjrpjr/iron-atoms/releases/download/v2.2.1/SHA256SUMS.txt">SHA256SUMS</a>
+          <a href="https://github.com/pjrpjr/iron-atoms/releases/download/v2.2.2/SHA256SUMS.txt">SHA256SUMS</a>
         </p>
       </div>
       <div class="card">
