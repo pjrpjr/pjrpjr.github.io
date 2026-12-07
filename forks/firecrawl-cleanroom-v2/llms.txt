@@ -1,6 +1,6 @@
 # Firecrawl | Knowledge Infrastructure for AI Agents — Cleanroom Pay-Per-Call Micro-App
 
-> Build Marker: cleanroom-build-c3db3ae86c86
+> Build Marker: cleanroom-build-ee5d24887e1c
 > Target Replaced: https://www.firecrawl.dev
 > Live App URL: https://pjrpjr.github.io/forks/firecrawl-cleanroom-v2/
 > Manifest JSON: https://pjrpjr.github.io/forks/firecrawl-cleanroom-v2/manifest.json
