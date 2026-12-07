@@ -1,8 +1,8 @@
 {
   "schema_version": "bazaar.fork.cleanroom.v2",
   "card_id": "fork_any_saas_live_deployer_v2",
-  "build_marker": "cleanroom-build-c3db3ae86c86",
-  "deployed_at_utc": "2026-12-07T22:52:17Z",
+  "build_marker": "cleanroom-build-ee5d24887e1c",
+  "deployed_at_utc": "2026-12-07T23:10:40Z",
   "target_origin": "https://www.firecrawl.dev",
   "target_host": "firecrawl.dev",
   "target_http_status": 200,
