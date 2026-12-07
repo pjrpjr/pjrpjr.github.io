@@ -2,7 +2,7 @@
   "schema_version": "2024-11-05",
   "name": "io.github.pjrpjr/sovereign-verify-mcp",
   "display_name": "Sovereign Verify MCP (14 Zero-Dep Compliance & FinOps Tools)",
-  "version": "0.4.0",
+  "version": "0.5.0",
   "homepage": "https://pjrpjr.github.io/sovereign-verify-mcp/",
   "repository": "https://github.com/pjrpjr/sovereign-verify-mcp",
   "license": "MIT",
@@ -52,5 +52,9 @@
       "sovereign_sec_cyber_8k_sealer"
     ]
   },
-  "github_action": "pjrpjr/sovereign-verify-action@v1"
+  "github_action": "pjrpjr/sovereign-verify-action@v1",
+  "official_mcp_registry": "https://registry.modelcontextprotocol.io/v0.1/servers/io.github.pjrpjr%2Fsovereign-verify-mcp/versions/0.5.0",
+  "oci_image": "ghcr.io/pjrpjr/sovereign-verify-mcp:0.5.0",
+  "glama_url": "https://glama.ai/mcp/servers/pjrpjr/sovereign-verify-mcp",
+  "docker_command": "docker run -i --rm ghcr.io/pjrpjr/sovereign-verify-mcp:0.5.0"
 }

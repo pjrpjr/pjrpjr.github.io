@@ -74,3 +74,10 @@ All repositories include GitHub Issue templates for fixed-fee enterprise readine
 - `verify_eu_dora_roi(package?)` — EU DORA `(EU) 2022/2554` & ITS `(EU) 2024/2956` Register of Information (exact ISO 17442 Mod-97-10 LEI validation, B_01-B_07 referential integrity, Art. 30(2)/(3) CIF clauses).
 - Live Paid `x402` Hands (#6 & #7 on Base Mainnet USDC): `sovereign_eu_ai_act_annex4_sealer` ($0.075) · `sovereign_eu_dora_roi_sealer` ($0.075) · `sovereign_supramolecular_chain_sealer` (`FINANCIAL_AI_EU_TRIPLE_CLIFF`: EU AI Act + EU DORA + EU CRA, $0.100).
 - Standalone Gen-8 Repos: https://pjrpjr.github.io/aia-annex4-lite/ · https://pjrpjr.github.io/dora-roi-seal-lite/
+
+## Official MCP Registry & Container Distribution (v0.5.0)
+
+- Official Model Context Protocol Registry: `io.github.pjrpjr/sovereign-verify-mcp` (`v0.5.0`, `status: active`): https://registry.modelcontextprotocol.io/v0.1/servers/io.github.pjrpjr%2Fsovereign-verify-mcp/versions/0.5.0
+- Multi-Arch GHCR OCI Image (`linux/amd64`, `linux/arm64`): `docker run -i --rm ghcr.io/pjrpjr/sovereign-verify-mcp:0.5.0`
+- Glama MCP Listing: https://glama.ai/mcp/servers/pjrpjr/sovereign-verify-mcp
+- Local Streamable HTTP MCP mode: `python3 sovereign_verify_mcp.py --http 8080`

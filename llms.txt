@@ -68,3 +68,10 @@ Store Endpoint: `https://store-v2.206.189.67.53.sslip.io` (`x402` Base Mainnet `
 - [nis2-24h-seal-lite](https://pjrpjr.github.io/nis2-24h-seal-lite/): EU NIS2 `(EU) 2022/2555` Art. 23 24h/72h/1-month CSIRT SLA & Art. 21 dual-key sealer (€10M / 2%).
 - [sec-8k-cyber-lite](https://pjrpjr.github.io/sec-8k-cyber-lite/): US SEC Form 8-K Item 1.05 (US federal-holiday-aware 4-business-day clock) & `17 CFR 229.106` dual-key sealer.
 - Paid x402 Hands #8 & #9: `sovereign_eu_nis2_incident_sealer` ($0.075) · `sovereign_sec_cyber_8k_sealer` ($0.075) · `sovereign_supramolecular_chain_sealer` (`INCIDENT_TRANSATLANTIC_TRIPLE_CLIFF`, $0.100).
+
+## Official MCP Registry & Container Distribution (v0.5.0)
+
+- Official Model Context Protocol Registry: `io.github.pjrpjr/sovereign-verify-mcp` (`v0.5.0`, `status: active`): https://registry.modelcontextprotocol.io/v0.1/servers/io.github.pjrpjr%2Fsovereign-verify-mcp/versions/0.5.0
+- Multi-Arch GHCR OCI Image (`linux/amd64`, `linux/arm64`): `docker run -i --rm ghcr.io/pjrpjr/sovereign-verify-mcp:0.5.0`
+- Glama MCP Listing: https://glama.ai/mcp/servers/pjrpjr/sovereign-verify-mcp
+- Local Streamable HTTP MCP mode: `python3 sovereign_verify_mcp.py --http 8080`
