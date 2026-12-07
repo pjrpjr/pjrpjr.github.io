@@ -1,0 +1,43 @@
+{
+  "schema_version": "bazaar.fork.cleanroom.v2",
+  "card_id": "fork_any_saas_live_deployer_v2",
+  "build_marker": "cleanroom-build-c3db3ae86c86",
+  "deployed_at_utc": "2026-12-07T22:52:17Z",
+  "target_origin": "https://www.firecrawl.dev",
+  "target_host": "firecrawl.dev",
+  "target_http_status": 200,
+  "detected_title": "Firecrawl | Knowledge Infrastructure for AI Agents",
+  "detected_description": "Firecrawl is the knowledge infrastructure to make your agents smarter. It connects your agents to the web, and to Alexandria, our library of everything else.",
+  "observed_price_anchors": [
+    "$1",
+    "$10",
+    "$100",
+    "$101",
+    "$102",
+    "$104",
+    "$105",
+    "$107",
+    "$11",
+    "$110",
+    "$111",
+    "$112"
+  ],
+  "observed_capabilities": [
+    "Knowledge infrastructure to make your agents smarter",
+    "Agents do real jobs now",
+    "Search and read the live web",
+    "Everything else, straight from the source",
+    "Connect once. It works in the tools you already use.",
+    "Fast, reliable and light on tokens"
+  ],
+  "target_llms_txt_live": true,
+  "deployed_url": "https://pjrpjr.github.io/forks/firecrawl-cleanroom-v2/",
+  "llms_txt_url": "https://pjrpjr.github.io/forks/firecrawl-cleanroom-v2/llms.txt",
+  "x402_checkout": {
+    "mcp_url": "https://bazaar.fastmesh.dev/x402/cards/fork_any_saas_live_deployer_v2/mcp",
+    "network": "eip155:8453",
+    "recipient": "0x3A12566500467fa34987BB54791E450680Aa4d7B",
+    "creem_pro_url": "https://www.creem.io/product/prod_6A983quhQWiEb8d2R163H0",
+    "billing_model": "pay_per_verified_call_zero_seat_tax"
+  }
+}
