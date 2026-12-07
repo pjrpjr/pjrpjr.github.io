@@ -16,6 +16,7 @@
 > - Live Outcome-Insured Clearing Endpoint ($0.10/call, $0 on failed proof): https://bazaar.fastmesh.dev/x402/use/iron_router_compile_out_spend_clearing_v1
 > - Live Clearing Card Details: https://bazaar.fastmesh.dev/card/iron_router_compile_out_spend_clearing_v1
 > - Live Streamable HTTP MCP Gateway: https://bazaar.fastmesh.dev/mcp/
+> - Enterprise Managed Upgrade (50%-off SLA Token Routing & 95%+ DFA Compile-Out / Cloud Egress Arbitrage): https://pjrpjr.github.io/compute-token-egress-empire/ (https://github.com/pjrpjr/compute-token-egress-empire)
 > - Release Assets: `iron_atoms_core-2.2.2-py3-none-any.whl`, `iron_atoms_core-2.2.2.tar.gz`, `iron_atoms_core.wasm` (`47,002 B`), `SHA256SUMS.txt`
 > - Bundled Capabilities: `Iron-Router` (455 OpenRouter LLM models + 458 GPU offers, Atom 1 Pareto cost-cliff routing, Atom 4 Ville E-Process circuit breaker, `X-Iron-Router-*` headers, strict zero-secret passthrough) + all **8/8** mathematical micro-kernels (`atom1`–`atom8`) + sanitized **E20 x402 Base Mainnet USDC** Python SDK (`iron_atoms_core.x402`).
 
