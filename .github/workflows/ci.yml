@@ -29,7 +29,7 @@ jobs:
           python-version: ${{ matrix.python-version }}
 
       - name: Run hub cryptographic & static integrity tests
-        run: python3 -W error::ResourceWarning -m unittest test_hub.py -v
+        run: python3 -W error::ResourceWarning -m unittest test_hub.py test_iron_atoms_tg008.py -v
 
       - name: Verify root and docs HTML presence
         run: |
