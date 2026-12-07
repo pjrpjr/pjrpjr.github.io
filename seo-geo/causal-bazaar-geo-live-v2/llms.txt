@@ -1,0 +1,12 @@
+# Causal Bazaar Live x402 MCP Storefront GEO Authority Audit
+
+- Publish Marker: seo-geo-ef5f831476f3
+- Canonical URL: https://pjrpjr.github.io/seo-geo/causal-bazaar-geo-live-v2/
+- Audited Source URL: https://bazaar.fastmesh.dev
+- Source HTTP Status: 200
+- Source Word Count: 3228
+- Source robots.txt HTTP: 200
+- Source llms.txt HTTP: 200
+- Source Schema JSON-LD: False
+- Source SHA-256: 534951c75d0931fbadefd0e0b4092b97bdbdcb51c3de234d611e41eb9ddaff7d
+- x402 MCP: https://bazaar.fastmesh.dev/x402/cards/bazaar_seo_geo_live_publisher_v2/mcp
