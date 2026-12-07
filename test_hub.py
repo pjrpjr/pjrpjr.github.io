@@ -16,6 +16,33 @@ import unittest
 HUB_DIR = Path(__file__).resolve().parent
 DOCS_INDEX = HUB_DIR / "docs" / "index.html"
 ROOT_INDEX = HUB_DIR / "index.html"
+DOCS_CATALOG = HUB_DIR / "docs" / "catalog.html"
+ROOT_CATALOG = HUB_DIR / "catalog.html"
+
+_EMOJI_RE = re.compile(
+    "["
+    "\U0001F300-\U0001F9FF"
+    "\U0001FA00-\U0001FAFF"
+    "\U00002600-\U000027BF"
+    "\U0001F1E6-\U0001F1FF"
+    "]"
+)
+_CJK_RE = re.compile(r"[\u4E00-\u9FFF\u3400-\u4DBF\u3000-\u303F\uFF00-\uFFEF]")
+_FORBIDDEN_JARGON = (
+    "foreman",
+    "wish-machine",
+    "wish machine",
+    "wish90",
+    "stall_singularity",
+    "traffic throat",
+    "s2 detonation",
+    "e21 ",
+    "e20 ",
+    "atom 1",
+    "atom 4",
+    "8/8 atoms",
+    "omega-cp",
+)
 
 ALL_TOOLS = (
     "dd2vm",
@@ -104,16 +131,38 @@ class SovereignHubTests(unittest.TestCase):
     def test_html_presence_sync_and_zero_cdn(self) -> None:
         self.assertTrue(DOCS_INDEX.is_file())
         self.assertTrue(ROOT_INDEX.is_file())
+        self.assertTrue(DOCS_CATALOG.is_file())
+        self.assertTrue(ROOT_CATALOG.is_file())
         docs_text = DOCS_INDEX.read_text(encoding="utf-8")
         root_text = ROOT_INDEX.read_text(encoding="utf-8")
         self.assertEqual(docs_text, root_text, "root index.html and docs/index.html must match")
-        self.assertGreater(len(docs_text), 20000)
-        self.assertNotRegex(docs_text, re.compile(r"<script[^>]+src=", re.I))
-        self.assertNotRegex(docs_text, re.compile(r"<link[^>]+href=['\"]https?://", re.I))
-        self.assertNotRegex(docs_text, re.compile(r"@import\s+url\(['\"]?https?://", re.I))
+
+        # TG-008 & SPEC-003 permanent homepage guards
+        size_bytes = len(docs_text.encode("utf-8"))
+        self.assertLess(size_bytes, 50_000, f"TG-008 violation: homepage {size_bytes} bytes (>= 50,000 B)")
+        self.assertGreater(size_bytes, 4_000)
+        for token in ("#FBFBF8", "#F3F3EF", "#10110F", "#118453"):
+            self.assertIn(token, docs_text, f"Missing SPEC-003 token: {token}")
+        for link in ("./catalog.html", "./iron-atoms/", "./llms.txt", "./.well-known/mcp.json", "https://github.com/pjrpjr/sovereign-verify-mcp"):
+            self.assertIn(link, docs_text, f"Homepage missing expected link: {link}")
+        self.assertIsNone(_EMOJI_RE.search(docs_text), "TG-008 violation: raw Emoji in homepage")
+        self.assertIsNone(_CJK_RE.search(docs_text), "TG-008 violation: non-English CJK character in homepage")
+        low = docs_text.lower()
+        for banned in _FORBIDDEN_JARGON:
+            self.assertNotIn(banned, low, f"TG-008 violation: internal jargon {banned!r} leaked")
+
+        cat_docs = DOCS_CATALOG.read_text(encoding="utf-8")
+        cat_root = ROOT_CATALOG.read_text(encoding="utf-8")
+        self.assertEqual(cat_docs, cat_root, "root catalog.html and docs/catalog.html must match")
+        self.assertGreater(len(cat_docs), 20000)
+
+        for html_doc in (docs_text, cat_docs):
+            self.assertNotRegex(html_doc, re.compile(r"<script[^>]+src=", re.I))
+            self.assertNotRegex(html_doc, re.compile(r"<link[^>]+href=['\"]https?://", re.I))
+            self.assertNotRegex(html_doc, re.compile(r"@import\s+url\(['\"]?https?://", re.I))
 
     def test_all_tool_install_and_crm_links_present(self) -> None:
-        text = DOCS_INDEX.read_text(encoding="utf-8")
+        text = DOCS_CATALOG.read_text(encoding="utf-8")
         for url in EXPECTED_LINKS:
             self.assertIn(url, text, f"Missing expected URL: {url}")
         self.assertIn("brew tap pjrpjr/sovereign", text)
@@ -123,7 +172,7 @@ class SovereignHubTests(unittest.TestCase):
             self.assertIn(f"uvx --from git+https://github.com/pjrpjr/{tool} {tool} --help", text)
 
     def test_embedded_certs_verify_via_openssl(self) -> None:
-        script_text = _extract_script(DOCS_INDEX.read_text(encoding="utf-8"))
+        script_text = _extract_script(DOCS_CATALOG.read_text(encoding="utf-8"))
         certs = _extract_embedded_certs(script_text)
         self.assertEqual(len(certs), 8)
         for name, raw_cert in certs.items():
@@ -202,7 +251,8 @@ class SovereignHubTests(unittest.TestCase):
         if not node_bin:
             self.skipTest("node not installed in CI/host")
 
-        script_text = _extract_script(DOCS_INDEX.read_text(encoding="utf-8"))
+        script_text = _extract_script(DOCS_CATALOG.read_text(encoding="utf-8"))
+        index_script = _extract_script(DOCS_INDEX.read_text(encoding="utf-8"))
         head = script_text.split("/* =========================================================================\n     * 3. UI Bindings")[0]
         probe_js = (
             head
@@ -239,6 +289,10 @@ class SovereignHubTests(unittest.TestCase):
             full_js_path.write_text(script_text, encoding="utf-8")
             full_syn = subprocess.run([node_bin, "--check", str(full_js_path)], capture_output=True, text=True)
             self.assertEqual(full_syn.returncode, 0, f"Full script JS syntax check failed: {full_syn.stderr}")
+            idx_js_path = Path(td) / "index_script.js"
+            idx_js_path.write_text(index_script, encoding="utf-8")
+            idx_syn = subprocess.run([node_bin, "--check", str(idx_js_path)], capture_output=True, text=True)
+            self.assertEqual(idx_syn.returncode, 0, f"Index script JS syntax check failed: {idx_syn.stderr}")
             js_path = Path(td) / "verify_test.mjs"
             js_path.write_text(probe_js, encoding="utf-8")
             syn = subprocess.run([node_bin, "--check", str(js_path)], capture_output=True, text=True)
