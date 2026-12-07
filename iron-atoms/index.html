@@ -87,7 +87,7 @@
 
 <main class="wrap">
   <header class="hero">
-    <span class="eyebrow">Open-Source MIT · v2.1.0 · Zero Third-Party Dependencies</span>
+    <span class="eyebrow">Open-Source MIT · v2.2.0 · Zero Third-Party Dependencies</span>
     <h1>Cut LLM API spend 60-95% with one environment variable.</h1>
     <p class="lead">
       Iron-Router is a drop-in OpenAI-compatible proxy that routes every request to the exact
@@ -95,21 +95,27 @@
       anytime-valid circuit breaker and strict zero-secret passthrough.
     </p>
     <div class="cta-row">
-      <a class="btn btn-primary" href="https://github.com/pjrpjr/iron-atoms/releases/tag/v2.1.0">Download v2.1.0 Release</a>
+      <a class="btn btn-primary" href="https://github.com/pjrpjr/iron-atoms/releases/tag/v2.2.0">Download v2.2.0 Release</a>
       <a class="btn" href="./playground.html">Open 47 KB WASM Playground</a>
       <a class="btn" href="https://github.com/pjrpjr/iron-atoms">View Source on GitHub</a>
-      <a class="btn" href="https://store-v2.206.189.67.53.sslip.io/card/iron_router_compile_out_spend_clearing_v1">Live x402 Clearing Endpoint</a>
+      <a class="btn" href="https://bazaar.fastmesh.dev/card/iron_router_compile_out_spend_clearing_v1">Live x402 Clearing Endpoint</a>
     </div>
-    <pre id="quickstart"># 1. Run Iron-Router locally with zero installation (Python 3.12+ stdlib only)
-uvx --from https://github.com/pjrpjr/iron-atoms/releases/download/v2.1.0/iron_atoms_core-2.1.0-py3-none-any.whl \
+    <pre id="quickstart"># Option A: Homebrew (macOS / Linux)
+brew install pjrpjr/sovereign/iron-router
+iron-router proxy --port 8787
+
+# Option B: Multi-arch Docker (GHCR OCI, linux/amd64 + linux/arm64)
+docker run -p 8787:8787 ghcr.io/pjrpjr/iron-atoms:2.2.0 proxy --host 0.0.0.0 --port 8787
+
+# Option C: Zero-install Python 3.12+ (uvx)
+uvx --from https://github.com/pjrpjr/iron-atoms/releases/download/v2.2.0/iron_atoms_core-2.2.0-py3-none-any.whl \
   iron-atoms-core proxy --port 8787
 
-# 2. Point any OpenAI SDK, coding agent, or framework at Iron-Router
+# Point any OpenAI SDK, coding agent, or framework at Iron-Router
 export OPENAI_BASE_URL=http://127.0.0.1:8787/v1
 
-# 3. Audit monthly savings &amp; sign an Ed25519 receipt offline (zero API key needed)
-uvx --from https://github.com/pjrpjr/iron-atoms/releases/download/v2.1.0/iron_atoms_core-2.1.0-py3-none-any.whl \
-  iron-atoms-core clearing-quote --model anthropic/claude-sonnet-4.6 --monthly-requests 200000 --sign</pre>
+# Run locally as a zero-dependency STDIO MCP server (Official MCP Registry: io.github.pjrpjr/iron-atoms)
+docker run -i --rm ghcr.io/pjrpjr/iron-atoms:2.2.0</pre>
   </header>
 
   <div class="metrics" aria-label="Verified benchmarks">
@@ -222,20 +228,20 @@ uvx --from https://github.com/pjrpjr/iron-atoms/releases/download/v2.1.0/iron_at
     <div class="clearing-box">
       <div class="clearing-grid">
         <div class="kv">
-          <strong>Live Clearing Card</strong>
-          <code>https://store-v2.206.189.67.53.sslip.io/use/iron_router_compile_out_spend_clearing_v1</code>
+          <strong>Live HTTP 402 Clearing Endpoint</strong>
+          <code>https://bazaar.fastmesh.dev/x402/use/iron_router_compile_out_spend_clearing_v1</code>
         </div>
         <div class="kv">
           <strong>Streamable HTTP MCP Gateway</strong>
-          <code>https://store-v2.206.189.67.53.sslip.io/mcp</code>
+          <code>https://bazaar.fastmesh.dev/mcp</code>
         </div>
         <div class="kv">
           <strong>Settlement Rail (Base Mainnet USDC)</strong>
           <code>eip155:8453 · 0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913</code>
         </div>
         <div class="kv">
-          <strong>Official MCP Registry</strong>
-          <code>io.github.pjrpjr/iron-atoms</code>
+          <strong>Official MCP Registry (v2.2.0 OCI)</strong>
+          <code>io.github.pjrpjr/iron-atoms · ghcr.io/pjrpjr/iron-atoms:2.2.0</code>
         </div>
       </div>
       <p style="margin:16px 0 0;font-size:14px;color:var(--muted);">
@@ -250,11 +256,15 @@ uvx --from https://github.com/pjrpjr/iron-atoms/releases/download/v2.1.0/iron_at
     <h2>Artifacts and Machine Discovery</h2>
     <div class="grid3">
       <div class="card">
-        <h3>Python Wheel &amp; Source</h3>
+        <h3>Packages &amp; Containers</h3>
         <p>
-          <a href="https://github.com/pjrpjr/iron-atoms/releases/download/v2.1.0/iron_atoms_core-2.1.0-py3-none-any.whl">iron_atoms_core-2.1.0.whl</a>
+          <a href="https://github.com/pjrpjr/iron-atoms/releases/download/v2.2.0/iron_atoms_core-2.2.0-py3-none-any.whl">v2.2.0 .whl</a>
           &middot;
-          <a href="https://github.com/pjrpjr/iron-atoms/releases/download/v2.1.0/SHA256SUMS.txt">SHA256SUMS.txt</a>
+          <a href="https://github.com/pjrpjr/homebrew-sovereign/blob/main/Formula/iron-router.rb">Homebrew</a>
+          &middot;
+          <a href="https://github.com/pjrpjr/iron-atoms/pkgs/container/iron-atoms">GHCR OCI</a>
+          &middot;
+          <a href="https://github.com/pjrpjr/iron-atoms/releases/download/v2.2.0/SHA256SUMS.txt">SHA256SUMS</a>
         </p>
       </div>
       <div class="card">
