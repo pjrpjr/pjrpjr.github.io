@@ -4,17 +4,18 @@
 
 ## Flagship Entry Points
 
-- [Flagship Verification Hub & Browser Ed25519 Verifier](https://pjrpjr.github.io/): Interactive zero-CDN portfolio hub covering all 13 statutory adapters, Supramolecular Proof Chain, and pure-JS WebCrypto Ed25519 verification.
+- [Flagship Verification Hub & Browser Ed25519 Verifier](https://pjrpjr.github.io/): Interactive zero-CDN portfolio hub covering all 15 statutory adapters, Supramolecular Proof Chain, 14/14 x402 Base Mainnet Paid Oracles, and pure-JS WebCrypto Ed25519 verification.
 - [Full Machine-Readable Reference (`llms-full.txt`)](https://pjrpjr.github.io/llms-full.txt): Complete CLI commands, MCP tool input schemas, and live x402 Base USDC API specifications.
 - [MCP Discovery Manifest (`.well-known/mcp.json`)](https://pjrpjr.github.io/.well-known/mcp.json): Auto-discovery metadata for Claude Desktop, Cursor, Windsurf, Cline, and autonomous coding agents.
 - [Official MCP Registry Schema (`server.json`)](https://pjrpjr.github.io/server.json): Canonical `io.github.pjrpjr/sovereign-verify-mcp` `v0.3.0` manifest.
 - [12-Tool Zero-Dep Stdio MCP Server](https://github.com/pjrpjr/sovereign-verify-mcp): Run instantly via `uvx --from git+https://github.com/pjrpjr/sovereign-verify-mcp sovereign-verify-mcp`.
+- [Causal Bazaar x402 Store & Zero-Dep SDKs (`v2.2.0`)](https://github.com/pjrpjr/causal-bazaar): Constant-context (<4.5 KB, 5 meta-tools) remote Streamable HTTP MCP marketplace + zero-dep Python/TypeScript Base Mainnet USDC (`x402`) Buyer SDKs (`https://store-v2.206.189.67.53.sslip.io/x402/info`).
 - [Homebrew Tap (16 Formulae)](https://github.com/pjrpjr/homebrew-sovereign): Install via `brew tap pjrpjr/sovereign`.
 - [HuggingFace Static Mirror](https://huggingface.co/spaces/1111dw/sovereign-verification-hub): Mirror of the interactive browser verifier.
 
-## Live Paid Autonomous Agent APIs (Causal Bazaar · Base Mainnet x402 USDC Ready)
+## Live Paid Autonomous Agent APIs (Causal Bazaar · Base Mainnet x402 USDC Ready · 14/14 Online)
 
-Store Endpoint: `https://store-v2.206.189.67.53.sslip.io` (`x402` Base Mainnet `eip155:8453` USDC)
+Store Endpoint: `https://store-v2.206.189.67.53.sslip.io` (`x402` Base Mainnet `eip155:8453` USDC · [`/x402/info`](https://store-v2.206.189.67.53.sslip.io/x402/info) · [`causal-bazaar v2.2.0`](https://github.com/pjrpjr/causal-bazaar/releases/tag/v2.2.0))
 
 - `sovereign_dd2vm_live_compiler` ($0.025/call): Live Datadog-to-MetricsQL AST compiler, non-blocking Vector safety gate (`"is_reliable":false`), CFO BYOC ROI dossier & Ed25519 receipt.
 - `sovereign_nsa_idr_live_packer` ($0.050/call): Offline HIPAA Safe Harbor (`45 CFR 164.514(b)(2)`) 0-PHI X12 835/837P stripper + post-June-2026 $15 fee / 50-item NSA IDR greedy batch packer & CMS CSV.
@@ -23,6 +24,22 @@ Store Endpoint: `https://store-v2.206.189.67.53.sslip.io` (`x402` Base Mainnet `
 - `sovereign_supramolecular_chain_sealer` ($0.100/call): Gen-7/Gen-8 Supramolecular Cross-Regulation Merkle Proof Graph composing US §48E + EU CBAM 2027, EU CRA + EU PPWR, or Financial-AI EU AI Act + EU DORA + EU CRA triple-cliff with cross-cliff consistency invariants & recursive verification.
 - `sovereign_eu_ai_act_annex4_sealer` ($0.075/call): EU AI Act `(EU) 2024/1689` High-Risk Annex IV (9/9 sections Merkle root), Art. 12 SHA-256 event log chain, Art. 5 prohibited practice blocker (€35M/7%), Annex V EU DoC & dual-key Ed25519 sealer.
 - `sovereign_eu_dora_roi_sealer` ($0.075/call): EU DORA `(EU) 2022/2554` & ITS `(EU) 2024/2956` Register of Information (ISO 17442 Mod-97 LEI validation, B_01-B_07 relational integrity, Art. 30(2)/(3) CIF clauses) dual-key Ed25519 sealer.
+
+## Live US-Direct & EVM Forensic x402 APIs (Causal Bazaar · Base Mainnet USDC)
+
+- `part202_us_forensic_oracle_live` ($0.050/call): US-direct DOJ 28 CFR Part 202 HTTP/302 cookie-sync, `/ads.txt`, SSP `sellers.json` & FreeTSA RFC 3161 forensic oracle (`https://store-v2.206.189.67.53.sslip.io/use/part202_us_forensic_oracle_live`).
+- `smeltgate_232_usitc_oracle_live` ($0.030/call): Section 232 live USITC Reststop HTS & 19 U.S.C. 1484/1592 Reasonable Care oracle (`https://github.com/pjrpjr/smeltgate-232-lite`).
+- `evm_proxy_sourcify_oracle_live` ($0.030/call): Ethereum/Arbitrum/Base/Optimism EIP-1967 & ZeppelinOS proxy slot decoder, bytecode SHA-256, Sourcify verification & FreeTSA RFC 3161 seal.
+- `us_tls_dnssec_dmarc_witness_live` ($0.020/call): US-direct TCP/443 leaf certificate SHA-256, Cloudflare DoH DNSSEC (`AD`), CAA/MX/SPF/DMARC witness & FreeTSA seal.
+- `us_zero_ram_web_markdown_fetch_live` ($0.020/call): SSRF-hardened US-direct zero-RAM web-to-Markdown fetcher & FreeTSA RFC 3161 seal (`https://github.com/pjrpjr/ainaive-cloud-offload-lite`).
+- `us_airgapped_cloud_sandbox_exec_live` ($0.050/call): Air-gapped US Daytona `networkBlockAll=true` ephemeral sandbox execution (`python3`/`bash`/`c`/`rust`/`z3`/`lean4`) & FreeTSA RFC 3161 seal.
+- `evm_patch_drift_oracle_live` ($0.050/call): 8-chain 4-standard EVM proxy/beacon/patch-drift verifier with Sourcify v2 metadata, Keccak-256 `view_probes`, `action: "list_presets"`, and 9 curated L1/L2 DeFi protocol presets (`aave_v3_eth`, `aave_v4_eth`, `compound_v3_eth`, `morpho_blue_eth`, `lido_core_eth`, `eigenlayer_eth`, `pendle_eth`, `veda_flagship_eth`, `harvest_arb_live`) + FreeTSA seal.
+
+## High-Performance OSS Kernels & Mechanism Design (MIT)
+
+- [iron-atoms](https://pjrpjr.github.io/iron-atoms/): 7 OMEGA-100x zero-dependency mathematical micro-kernels + 46 KB `no_std` Rust/WASM edge runtime (`https://github.com/pjrpjr/iron-atoms`).
+- [fast-ipaddress-cext (`v1.3.2`)](https://github.com/pjrpjr/fast-ipaddress-cext): Zero-copy C99 CPython C-API dual-stack IPv4/IPv6 drop-in & DIR-16/Waldvogel LPM tables with 8 prebuilt wheels (`linux_x86_64` & `macosx_universal2`).
+- [vcg-outcome-escrow (`v1.0.0`)](https://github.com/pjrpjr/vcg-outcome-escrow): Zero-dep exact-rational Generalized VCG clearing, DSIC auditor, AST-sandboxed black-box verifier & hash-chained conservation escrow.
 
 ## 2026 Live Cash & Compliance Toolkits
 
