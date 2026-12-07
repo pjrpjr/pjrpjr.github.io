@@ -49,8 +49,33 @@
       "sovereign_eu_ai_act_annex4_sealer",
       "sovereign_eu_dora_roi_sealer",
       "sovereign_eu_nis2_incident_sealer",
-      "sovereign_sec_cyber_8k_sealer"
-    ]
+      "sovereign_sec_cyber_8k_sealer",
+      "sovereign_live_domain_compliance_dossier",
+      "sovereign_defi_dora_nis2_protocol_seal"
+    ],
+    "hypergraph_recursive_composites": {
+      "sovereign_live_domain_compliance_dossier": {
+        "price_usd": 0.15,
+        "input": {
+          "domain": "cloudflare.com"
+        },
+        "used_cards": [
+          "us_tls_dnssec_dmarc_witness_live",
+          "part202_us_forensic_oracle_live",
+          "rfc3161_freetsa_timestamp_oracle"
+        ]
+      },
+      "sovereign_defi_dora_nis2_protocol_seal": {
+        "price_usd": 0.15,
+        "input": {
+          "preset": "aave_v3_eth"
+        },
+        "used_cards": [
+          "evm_patch_drift_oracle_live",
+          "rfc3161_freetsa_timestamp_oracle"
+        ]
+      }
+    }
   },
   "github_action": "pjrpjr/sovereign-verify-action@v1",
   "official_mcp_registry": "https://registry.modelcontextprotocol.io/v0.1/servers/io.github.pjrpjr%2Fsovereign-verify-mcp/versions/0.5.0",

@@ -75,3 +75,9 @@ Store Endpoint: `https://store-v2.206.189.67.53.sslip.io` (`x402` Base Mainnet `
 - Multi-Arch GHCR OCI Image (`linux/amd64`, `linux/arm64`): `docker run -i --rm ghcr.io/pjrpjr/sovereign-verify-mcp:0.5.0`
 - Glama MCP Listing: https://glama.ai/mcp/servers/pjrpjr/sovereign-verify-mcp
 - Local Streamable HTTP MCP mode: `python3 sovereign_verify_mcp.py --http 8080`
+
+## Cross-Foreman Recursive Hypergraph x402 Oracles (1-Field Stranger Input · Live Verified)
+
+- `sovereign_live_domain_compliance_dossier` ($0.150/call, input `{"domain":"cloudflare.com"}`): Recursively composes `us_tls_dnssec_dmarc_witness_live` + `part202_us_forensic_oracle_live` + `rfc3161_freetsa_timestamp_oracle` into a live EU NIS2 Art.21 + DOJ 28 CFR Part 202 + EU DORA Art.28 bilateral Ed25519 Merkle dossier.
+- `sovereign_defi_dora_nis2_protocol_seal` ($0.150/call, input `{"preset":"aave_v3_eth"}`): Recursively composes `evm_patch_drift_oracle_live` + `rfc3161_freetsa_timestamp_oracle` into a live Ethereum/L2 mainnet EIP-1967 proxy & Sourcify v2 EU DORA Art.28/30 + NIS2 institutional bilateral Ed25519 seal.
+- Merged Ecosystem Listing: `TensorBlock/awesome-mcp-servers#8315` (MERGED `2026-12-07T09:35:48Z`).
