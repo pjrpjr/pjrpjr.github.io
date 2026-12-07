@@ -37,8 +37,8 @@
     "verify_sec_cyber_8k"
   ],
   "paid_x402_hands": {
-    "store_url": "https://store-v2.206.189.67.53.sslip.io",
-    "x402_info": "https://store-v2.206.189.67.53.sslip.io/x402/info",
+    "store_url": "https://bazaar.fastmesh.dev",
+    "x402_info": "https://bazaar.fastmesh.dev/x402/info",
     "network": "eip155:8453",
     "cards": [
       "sovereign_dd2vm_live_compiler",
@@ -75,6 +75,33 @@
           "rfc3161_freetsa_timestamp_oracle"
         ]
       }
+    },
+    "fiat_checkout": {
+      "provider": "creem_live",
+      "wallet_url": "https://bazaar.fastmesh.dev/wallet",
+      "payment_config_url": "https://bazaar.fastmesh.dev/api/wallet/payment-config",
+      "tiers_usd": [
+        9,
+        19,
+        49,
+        79,
+        199,
+        249
+      ],
+      "public_ready": true
+    },
+    "per_card_streamable_http_mcp": {
+      "sovereign_live_domain_compliance_dossier": "https://bazaar.fastmesh.dev/x402/cards/sovereign_live_domain_compliance_dossier/mcp",
+      "sovereign_defi_dora_nis2_protocol_seal": "https://bazaar.fastmesh.dev/x402/cards/sovereign_defi_dora_nis2_protocol_seal/mcp",
+      "sovereign_supramolecular_chain_sealer": "https://bazaar.fastmesh.dev/x402/cards/sovereign_supramolecular_chain_sealer/mcp",
+      "sovereign_eu_ai_act_annex4_sealer": "https://bazaar.fastmesh.dev/x402/cards/sovereign_eu_ai_act_annex4_sealer/mcp",
+      "sovereign_eu_dora_roi_sealer": "https://bazaar.fastmesh.dev/x402/cards/sovereign_eu_dora_roi_sealer/mcp",
+      "sovereign_eu_nis2_incident_sealer": "https://bazaar.fastmesh.dev/x402/cards/sovereign_eu_nis2_incident_sealer/mcp",
+      "sovereign_sec_cyber_8k_sealer": "https://bazaar.fastmesh.dev/x402/cards/sovereign_sec_cyber_8k_sealer/mcp",
+      "sovereign_dd2vm_live_compiler": "https://bazaar.fastmesh.dev/x402/cards/sovereign_dd2vm_live_compiler/mcp",
+      "sovereign_nsa_idr_live_packer": "https://bazaar.fastmesh.dev/x402/cards/sovereign_nsa_idr_live_packer/mcp",
+      "sovereign_48e_macr_live_auditor": "https://bazaar.fastmesh.dev/x402/cards/sovereign_48e_macr_live_auditor/mcp",
+      "sovereign_ppwr_pfas_live_sealer": "https://bazaar.fastmesh.dev/x402/cards/sovereign_ppwr_pfas_live_sealer/mcp"
     }
   },
   "github_action": "pjrpjr/sovereign-verify-action@v1",
