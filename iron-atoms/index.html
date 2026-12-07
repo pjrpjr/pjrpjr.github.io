@@ -87,7 +87,7 @@
 
 <main class="wrap">
   <header class="hero">
-    <span class="eyebrow">Open-Source MIT · v2.0.0 · Zero Third-Party Dependencies</span>
+    <span class="eyebrow">Open-Source MIT · v2.1.0 · Zero Third-Party Dependencies</span>
     <h1>Cut LLM API spend 60-95% with one environment variable.</h1>
     <p class="lead">
       Iron-Router is a drop-in OpenAI-compatible proxy that routes every request to the exact
@@ -95,22 +95,21 @@
       anytime-valid circuit breaker and strict zero-secret passthrough.
     </p>
     <div class="cta-row">
-      <a class="btn btn-primary" href="https://github.com/pjrpjr/iron-atoms/releases/tag/v2.0.0">Download v2.0.0 Release</a>
+      <a class="btn btn-primary" href="https://github.com/pjrpjr/iron-atoms/releases/tag/v2.1.0">Download v2.1.0 Release</a>
       <a class="btn" href="./playground.html">Open 47 KB WASM Playground</a>
       <a class="btn" href="https://github.com/pjrpjr/iron-atoms">View Source on GitHub</a>
       <a class="btn" href="https://store-v2.206.189.67.53.sslip.io/card/iron_router_compile_out_spend_clearing_v1">Live x402 Clearing Endpoint</a>
     </div>
     <pre id="quickstart"># 1. Run Iron-Router locally with zero installation (Python 3.12+ stdlib only)
-uvx --from https://github.com/pjrpjr/iron-atoms/releases/download/v2.0.0/iron_atoms_core-2.0.0-py3-none-any.whl \
+uvx --from https://github.com/pjrpjr/iron-atoms/releases/download/v2.1.0/iron_atoms_core-2.1.0-py3-none-any.whl \
   iron-atoms-core proxy --port 8787
 
 # 2. Point any OpenAI SDK, coding agent, or framework at Iron-Router
 export OPENAI_BASE_URL=http://127.0.0.1:8787/v1
 
-# 3. Audit your savings offline before sending a single API key
-uvx --from https://github.com/pjrpjr/iron-atoms/releases/download/v2.0.0/iron_atoms_core-2.0.0-py3-none-any.whl \
-  iron-atoms-core proxy --dry-run-route --model anthropic/claude-sonnet-4.6 \
-  --prompt "Implement merge_intervals in Python with full pytest coverage."</pre>
+# 3. Audit monthly savings &amp; sign an Ed25519 receipt offline (zero API key needed)
+uvx --from https://github.com/pjrpjr/iron-atoms/releases/download/v2.1.0/iron_atoms_core-2.1.0-py3-none-any.whl \
+  iron-atoms-core clearing-quote --model anthropic/claude-sonnet-4.6 --monthly-requests 200000 --sign</pre>
   </header>
 
   <div class="metrics" aria-label="Verified benchmarks">
@@ -253,9 +252,9 @@ uvx --from https://github.com/pjrpjr/iron-atoms/releases/download/v2.0.0/iron_at
       <div class="card">
         <h3>Python Wheel &amp; Source</h3>
         <p>
-          <a href="https://github.com/pjrpjr/iron-atoms/releases/download/v2.0.0/iron_atoms_core-2.0.0-py3-none-any.whl">iron_atoms_core-2.0.0.whl</a>
+          <a href="https://github.com/pjrpjr/iron-atoms/releases/download/v2.1.0/iron_atoms_core-2.1.0-py3-none-any.whl">iron_atoms_core-2.1.0.whl</a>
           &middot;
-          <a href="https://github.com/pjrpjr/iron-atoms/releases/download/v2.0.0/SHA256SUMS.txt">SHA256SUMS.txt</a>
+          <a href="https://github.com/pjrpjr/iron-atoms/releases/download/v2.1.0/SHA256SUMS.txt">SHA256SUMS.txt</a>
         </p>
       </div>
       <div class="card">
