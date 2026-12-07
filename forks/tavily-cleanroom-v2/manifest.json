@@ -1,0 +1,43 @@
+{
+  "schema_version": "bazaar.fork.cleanroom.v2",
+  "card_id": "fork_any_saas_live_deployer_v2",
+  "build_marker": "cleanroom-build-5a4468f06cea",
+  "deployed_at_utc": "2026-12-07T22:52:46Z",
+  "target_origin": "https://www.tavily.com",
+  "target_host": "tavily.com",
+  "target_http_status": 200,
+  "detected_title": "Tavily",
+  "detected_description": "Tavily is the real‑time search engine for AI agents — Fast and secure APIs for web search and content extraction.",
+  "observed_price_anchors": [
+    "$1",
+    "$11",
+    "$14",
+    "$15",
+    "$17",
+    "$19",
+    "$2",
+    "$24",
+    "$25",
+    "$26",
+    "$27",
+    "$28"
+  ],
+  "observed_capabilities": [
+    "Connect your AI agents to the web",
+    "Trusted by 3M+ developers around the world",
+    "Loved by developers, built for enterprises",
+    "Enterprise-grade security, built in.",
+    "Teams ship on Tavily",
+    "Web search driven by research"
+  ],
+  "target_llms_txt_live": true,
+  "deployed_url": "https://pjrpjr.github.io/forks/tavily-cleanroom-v2/",
+  "llms_txt_url": "https://pjrpjr.github.io/forks/tavily-cleanroom-v2/llms.txt",
+  "x402_checkout": {
+    "mcp_url": "https://bazaar.fastmesh.dev/x402/cards/fork_any_saas_live_deployer_v2/mcp",
+    "network": "eip155:8453",
+    "recipient": "0x3A12566500467fa34987BB54791E450680Aa4d7B",
+    "creem_pro_url": "https://www.creem.io/product/prod_6A983quhQWiEb8d2R163H0",
+    "billing_model": "pay_per_verified_call_zero_seat_tax"
+  }
+}
