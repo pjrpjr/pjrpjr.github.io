@@ -4,7 +4,7 @@
 
 ## Flagship Entry Points
 
-- [Flagship Verification Hub & Browser Ed25519 Verifier](https://pjrpjr.github.io/): Interactive zero-CDN portfolio hub covering all 17 statutory adapters, Supramolecular Proof Chain, 16/16 x402 Base Mainnet Paid Oracles, and pure-JS WebCrypto Ed25519 verification.
+- [Flagship Verification Hub & Browser Ed25519 Verifier](https://pjrpjr.github.io/): Interactive zero-CDN portfolio hub covering all 17 statutory adapters, Supramolecular Proof Chain, 27/27 x402 Base Mainnet Paid Oracles, and pure-JS WebCrypto Ed25519 verification.
 - [Full Machine-Readable Reference (`llms-full.txt`)](https://pjrpjr.github.io/llms-full.txt): Complete CLI commands, MCP tool input schemas, and live x402 Base USDC API specifications.
 - [MCP Discovery Manifest (`.well-known/mcp.json`)](https://pjrpjr.github.io/.well-known/mcp.json): Auto-discovery metadata for Claude Desktop, Cursor, Windsurf, Cline, and autonomous coding agents.
 - [Official MCP Registry Schema (`server.json`)](https://pjrpjr.github.io/server.json): Canonical `io.github.pjrpjr/sovereign-verify-mcp` `v0.4.0` manifest.
@@ -13,7 +13,7 @@
 - [Homebrew Tap (18 Formulae)](https://github.com/pjrpjr/homebrew-sovereign): Install via `brew tap pjrpjr/sovereign`.
 - [HuggingFace Static Mirror](https://huggingface.co/spaces/1111dw/sovereign-verification-hub): Mirror of the interactive browser verifier.
 
-## Live Paid Autonomous Agent APIs (Causal Bazaar · Base Mainnet x402 USDC Ready · 16/16 Online)
+## Live Paid Autonomous Agent APIs (Causal Bazaar · Base Mainnet x402 USDC Ready · 27/27 Online)
 
 Store Endpoint: `https://store-v2.206.189.67.53.sslip.io` (`x402` Base Mainnet `eip155:8453` USDC · [`/x402/info`](https://store-v2.206.189.67.53.sslip.io/x402/info) · [`causal-bazaar v2.2.0`](https://github.com/pjrpjr/causal-bazaar/releases/tag/v2.2.0))
 
@@ -80,4 +80,14 @@ Store Endpoint: `https://store-v2.206.189.67.53.sslip.io` (`x402` Base Mainnet `
 
 - `sovereign_live_domain_compliance_dossier` ($0.150/call, input `{"domain":"cloudflare.com"}`): Recursively composes `us_tls_dnssec_dmarc_witness_live` + `part202_us_forensic_oracle_live` + `rfc3161_freetsa_timestamp_oracle` into a live EU NIS2 Art.21 + DOJ 28 CFR Part 202 + EU DORA Art.28 bilateral Ed25519 Merkle dossier.
 - `sovereign_defi_dora_nis2_protocol_seal` ($0.150/call, input `{"preset":"aave_v3_eth"}`): Recursively composes `evm_patch_drift_oracle_live` + `rfc3161_freetsa_timestamp_oracle` into a live Ethereum/L2 mainnet EIP-1967 proxy & Sourcify v2 EU DORA Art.28/30 + NIS2 institutional bilateral Ed25519 seal.
+- `fast_ipaddress_cidr_lpm_oracle_live` ($0.025/call · `https://pjrpjr.github.io/fast-ipaddress-cext/`): Sub-microsecond C-extension IPv4/IPv6 CIDR longest-prefix-match (LPM) routing & ACL oracle (`fast-ipaddress-cext v1.3.3`).
+- `notary_codex_merkle_verifier_live` ($0.050/call · `https://pjrpjr.github.io/notary-codex-protocol/`): Deterministic Notary Codex Merkle-tree receipt & bilateral provenance verifier (`notary-codex-protocol v1.0.0`).
+- `patent_fda_breakout_oracle_live` ($0.150/call · `https://pjrpjr.github.io/patent-fda-breakout-oracle/`): Live USPTO patent / FDA clinical breakout signal & exclusivity cliff oracle (`patent-fda-breakout-oracle v1.0.0`).
+- `vcg_outcome_escrow_clearing_live` ($0.050/call · `https://pjrpjr.github.io/vcg-outcome-escrow/`): Incentive-compatible VCG auction & conditional outcome escrow clearing engine (`vcg-outcome-escrow v1.1.0`).
+- `v4_rule_gate_1mm_kernel_live` ($0.020/call · Gen-1): 1mm pure-stdlib V4 rule-gate kernel & deterministic compliance / archive-cache verifier.
+- `barbarian_grounding_llms_txt_oracle_live` ($0.025/call · Gen-1): Zero-dep `llms.txt` & site grounding scraper returning verified links and structured citation graph.
+- `barbarian_virtual_mcp_policy_auditor_live` ($0.030/call · Gen-1): Virtual MCP tool-policy, rate-limit, and privilege-boundary static/runtime auditor.
+- `iron_hypergraph_autonomous_treasury_and_compute_arb_v1` ($0.060/call · Gen-2): Composite orchestrating 4 sibling Bazaar nodes (`us_zero_ram_web_markdown_fetch_live`, `evm_proxy_sourcify_oracle_live`, `live_gpu_and_llm_compute_arb_oracle`, and DeFi cliff).
+- `hypergraph_full_stack_vendor_and_protocol_dd_v1` ($0.080/call · Gen-2): Composite orchestrating 3 sibling Bazaar nodes (`us_tls_dnssec_dmarc_witness_live`, `part202_us_forensic_oracle_live`, and `evm_patch_drift_oracle_live`).
 - Merged Ecosystem Listing: `TensorBlock/awesome-mcp-servers#8315` (MERGED `2026-12-07T09:35:48Z`).
+- Hypergraph Discovery PR: `pjrpjr/reality-os-network#51` (`GET /hypergraph/nodes`).
