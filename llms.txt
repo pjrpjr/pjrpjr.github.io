@@ -4,7 +4,7 @@
 
 ## Flagship Entry Points
 
-- [Flagship Verification Hub & Browser Ed25519 Verifier](https://pjrpjr.github.io/): Interactive zero-CDN portfolio hub covering all 15 statutory adapters, Supramolecular Proof Chain, 14/14 x402 Base Mainnet Paid Oracles, and pure-JS WebCrypto Ed25519 verification.
+- [Flagship Verification Hub & Browser Ed25519 Verifier](https://pjrpjr.github.io/): Interactive zero-CDN portfolio hub covering all 17 statutory adapters, Supramolecular Proof Chain, 16/16 x402 Base Mainnet Paid Oracles, and pure-JS WebCrypto Ed25519 verification.
 - [Full Machine-Readable Reference (`llms-full.txt`)](https://pjrpjr.github.io/llms-full.txt): Complete CLI commands, MCP tool input schemas, and live x402 Base USDC API specifications.
 - [MCP Discovery Manifest (`.well-known/mcp.json`)](https://pjrpjr.github.io/.well-known/mcp.json): Auto-discovery metadata for Claude Desktop, Cursor, Windsurf, Cline, and autonomous coding agents.
 - [Official MCP Registry Schema (`server.json`)](https://pjrpjr.github.io/server.json): Canonical `io.github.pjrpjr/sovereign-verify-mcp` `v0.4.0` manifest.
@@ -13,7 +13,7 @@
 - [Homebrew Tap (18 Formulae)](https://github.com/pjrpjr/homebrew-sovereign): Install via `brew tap pjrpjr/sovereign`.
 - [HuggingFace Static Mirror](https://huggingface.co/spaces/1111dw/sovereign-verification-hub): Mirror of the interactive browser verifier.
 
-## Live Paid Autonomous Agent APIs (Causal Bazaar · Base Mainnet x402 USDC Ready · 14/14 Online)
+## Live Paid Autonomous Agent APIs (Causal Bazaar · Base Mainnet x402 USDC Ready · 16/16 Online)
 
 Store Endpoint: `https://store-v2.206.189.67.53.sslip.io` (`x402` Base Mainnet `eip155:8453` USDC · [`/x402/info`](https://store-v2.206.189.67.53.sslip.io/x402/info) · [`causal-bazaar v2.2.0`](https://github.com/pjrpjr/causal-bazaar/releases/tag/v2.2.0))
 
@@ -33,7 +33,7 @@ Store Endpoint: `https://store-v2.206.189.67.53.sslip.io` (`x402` Base Mainnet `
 - `us_tls_dnssec_dmarc_witness_live` ($0.020/call): US-direct TCP/443 leaf certificate SHA-256, Cloudflare DoH DNSSEC (`AD`), CAA/MX/SPF/DMARC witness & FreeTSA seal.
 - `us_zero_ram_web_markdown_fetch_live` ($0.020/call): SSRF-hardened US-direct zero-RAM web-to-Markdown fetcher & FreeTSA RFC 3161 seal (`https://github.com/pjrpjr/ainaive-cloud-offload-lite`).
 - `us_airgapped_cloud_sandbox_exec_live` ($0.050/call): Air-gapped US Daytona `networkBlockAll=true` ephemeral sandbox execution (`python3`/`bash`/`c`/`rust`/`z3`/`lean4`) & FreeTSA RFC 3161 seal.
-- `evm_patch_drift_oracle_live` ($0.050/call): 8-chain 4-standard EVM proxy/beacon/patch-drift verifier with Sourcify v2 metadata, Keccak-256 `view_probes`, `action: "list_presets"`, and 9 curated L1/L2 DeFi protocol presets (`aave_v3_eth`, `aave_v4_eth`, `compound_v3_eth`, `morpho_blue_eth`, `lido_core_eth`, `eigenlayer_eth`, `pendle_eth`, `veda_flagship_eth`, `harvest_arb_live`) + FreeTSA seal.
+- `evm_patch_drift_oracle_live` ($0.050/call): 8-chain 4-standard EVM proxy/beacon/patch-drift verifier with Sourcify v2 metadata, Keccak-256 `view_probes`, `action: "list_presets"`, and 14 curated L1/L2 DeFi protocol presets (`aave_v3_eth`, `aave_v4_eth`, `compound_v3_eth`, `morpho_blue_eth`, `lido_core_eth`, `eigenlayer_eth`, `pendle_eth`, `veda_flagship_eth`, `harvest_arb_live`, `yearn_yrobotreasury_eth`, `yearn_base_strategies`, `aero_metadex03_base`, `cap_cusd_eth`, `midas_mtbill_eth`) + FreeTSA seal ([MIT CLI](https://github.com/pjrpjr/evm-patch-drift-oracle)).
 
 ## High-Performance OSS Kernels & Mechanism Design (MIT)
 
