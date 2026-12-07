@@ -7,10 +7,10 @@
 - [Flagship Verification Hub & Browser Ed25519 Verifier](https://pjrpjr.github.io/): Interactive zero-CDN portfolio hub covering all 15 statutory adapters, Supramolecular Proof Chain, 14/14 x402 Base Mainnet Paid Oracles, and pure-JS WebCrypto Ed25519 verification.
 - [Full Machine-Readable Reference (`llms-full.txt`)](https://pjrpjr.github.io/llms-full.txt): Complete CLI commands, MCP tool input schemas, and live x402 Base USDC API specifications.
 - [MCP Discovery Manifest (`.well-known/mcp.json`)](https://pjrpjr.github.io/.well-known/mcp.json): Auto-discovery metadata for Claude Desktop, Cursor, Windsurf, Cline, and autonomous coding agents.
-- [Official MCP Registry Schema (`server.json`)](https://pjrpjr.github.io/server.json): Canonical `io.github.pjrpjr/sovereign-verify-mcp` `v0.3.0` manifest.
-- [12-Tool Zero-Dep Stdio MCP Server](https://github.com/pjrpjr/sovereign-verify-mcp): Run instantly via `uvx --from git+https://github.com/pjrpjr/sovereign-verify-mcp sovereign-verify-mcp`.
+- [Official MCP Registry Schema (`server.json`)](https://pjrpjr.github.io/server.json): Canonical `io.github.pjrpjr/sovereign-verify-mcp` `v0.4.0` manifest.
+- [14-Tool Zero-Dep Stdio MCP Server](https://github.com/pjrpjr/sovereign-verify-mcp): Run instantly via `uvx --from git+https://github.com/pjrpjr/sovereign-verify-mcp sovereign-verify-mcp`.
 - [Causal Bazaar x402 Store & Zero-Dep SDKs (`v2.2.0`)](https://github.com/pjrpjr/causal-bazaar): Constant-context (<4.5 KB, 5 meta-tools) remote Streamable HTTP MCP marketplace + zero-dep Python/TypeScript Base Mainnet USDC (`x402`) Buyer SDKs (`https://store-v2.206.189.67.53.sslip.io/x402/info`).
-- [Homebrew Tap (16 Formulae)](https://github.com/pjrpjr/homebrew-sovereign): Install via `brew tap pjrpjr/sovereign`.
+- [Homebrew Tap (18 Formulae)](https://github.com/pjrpjr/homebrew-sovereign): Install via `brew tap pjrpjr/sovereign`.
 - [HuggingFace Static Mirror](https://huggingface.co/spaces/1111dw/sovereign-verification-hub): Mirror of the interactive browser verifier.
 
 ## Live Paid Autonomous Agent APIs (Causal Bazaar · Base Mainnet x402 USDC Ready · 14/14 Online)
@@ -61,3 +61,10 @@ Store Endpoint: `https://store-v2.206.189.67.53.sslip.io` (`x402` Base Mainnet `
 - [cra-seal-2027-lite](https://pjrpjr.github.io/cra-seal-2027-lite/): EU Cyber Resilience Act `(EU) 2024/2847` CycloneDX/SPDX SBOM Merkle root, Art. 14 24h/72h/14d SLA clock, & Annex V EU DoC sealer (up to EUR 15M / 2.5% turnover).
 - [aia-annex4-lite](https://pjrpjr.github.io/aia-annex4-lite/): EU AI Act `(EU) 2024/1689` High-Risk Annex IV technical docs Merkle root, Art. 12 hash-chained event logs, Art. 5 prohibited practice gate & Annex V EU DoC sealer (up to EUR 15M/3% & 35M/7%).
 - [dora-roi-seal-lite](https://pjrpjr.github.io/dora-roi-seal-lite/): EU DORA `(EU) 2022/2554` & ITS `(EU) 2024/2956` Register of Information validator with exact ISO 17442 Mod-97-10 LEI math & Art. 30(2)/(3) CIF contract gate.
+
+## Gen-9 Incident Disclosure & Zero-Dep CI/CD Gate
+
+- [4-Line GitHub Action & pre-commit Gate (`pjrpjr/sovereign-verify-action@v1`)](https://github.com/pjrpjr/sovereign-verify-action): Fail-closed CI/CD gate for 10 US/EU statutory compliance cliffs (`0` external pip deps).
+- [nis2-24h-seal-lite](https://pjrpjr.github.io/nis2-24h-seal-lite/): EU NIS2 `(EU) 2022/2555` Art. 23 24h/72h/1-month CSIRT SLA & Art. 21 dual-key sealer (€10M / 2%).
+- [sec-8k-cyber-lite](https://pjrpjr.github.io/sec-8k-cyber-lite/): US SEC Form 8-K Item 1.05 (US federal-holiday-aware 4-business-day clock) & `17 CFR 229.106` dual-key sealer.
+- Paid x402 Hands #8 & #9: `sovereign_eu_nis2_incident_sealer` ($0.075) · `sovereign_sec_cyber_8k_sealer` ($0.075) · `sovereign_supramolecular_chain_sealer` (`INCIDENT_TRANSATLANTIC_TRIPLE_CLIFF`, $0.100).
