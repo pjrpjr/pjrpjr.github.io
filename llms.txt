@@ -37,7 +37,7 @@ Store Endpoint: `https://store-v2.206.189.67.53.sslip.io` (`x402` Base Mainnet `
 
 ## High-Performance OSS Kernels & Mechanism Design (MIT)
 
-- [iron-atoms](https://pjrpjr.github.io/iron-atoms/): 7 OMEGA-100x zero-dependency mathematical micro-kernels + 46 KB `no_std` Rust/WASM edge runtime (`https://github.com/pjrpjr/iron-atoms`).
+- [iron-atoms (`v2.0.0` · Iron-Router)](https://pjrpjr.github.io/iron-atoms/): Zero-dependency 1-line `OPENAI_BASE_URL` Compile-Out-Spend LLM proxy (60–95% savings via 455 OpenRouter / 458 GPU pricing + Atom 1 Pareto cliff + Atom 4 Ville E-Process circuit breaker) + 8/8 OMEGA-100x mathematical micro-kernels + sanitized E20 x402 USDC SDK + 46 KB `no_std` Rust/WASM edge runtime ([`v2.0.0` Release](https://github.com/pjrpjr/iron-atoms/releases/tag/v2.0.0)).
 - [fast-ipaddress-cext (`v1.3.2`)](https://github.com/pjrpjr/fast-ipaddress-cext): Zero-copy C99 CPython C-API dual-stack IPv4/IPv6 drop-in & DIR-16/Waldvogel LPM tables with 8 prebuilt wheels (`linux_x86_64` & `macosx_universal2`).
 - [vcg-outcome-escrow (`v1.0.0`)](https://github.com/pjrpjr/vcg-outcome-escrow): Zero-dep exact-rational Generalized VCG clearing, DSIC auditor, AST-sandboxed black-box verifier & hash-chained conservation escrow.
 

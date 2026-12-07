@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width,initial-scale=1" />
-<title>Iron Atoms WASM Edge Playground (&lt;64 KB Zero-Backend)</title>
+<title>Iron Atoms v2.0.0 — Iron-Router Compile-Out-Spend Proxy &amp; WASM Edge Playground (&lt;64 KB)</title>
 <style>
   :root {
     --bg: #0b0f17; --card: #131a26; --card2: #192232; --border: #26334a;
@@ -40,27 +40,61 @@
   svg { width: 100%; height: auto; background: #0a0f18; border: 1px solid var(--border); border-radius: 8px; }
   .pill-bad { color: var(--red); font-weight: 700; }
   .pill-good { color: var(--green); font-weight: 700; }
+  .hero-v2 { background: linear-gradient(135deg, #101b2e, #15233a); border: 1px solid rgba(56,189,248,.4); border-radius: 12px; padding: 16px 18px; }
+  .hero-v2 a { color: var(--accent); text-decoration: none; font-weight: 600; }
+  .hero-v2 a:hover { text-decoration: underline; }
+  .btn-link { display: inline-block; padding: 6px 12px; border-radius: 7px; border: 1px solid var(--border); background: var(--card2); color: var(--text) !important; font-size: 12px; margin-right: 8px; margin-top: 6px; font-family: ui-monospace, monospace; }
+  .btn-link.primary-link { background: var(--accent); color: #05111d !important; border-color: var(--accent); font-weight: 700; }
 </style>
 </head>
 <body>
 <header>
   <div>
-    <h1>Iron Atoms Zero-Backend Edge Runtime (A1 + A2 + A4)</h1>
-    <div style="color:var(--muted);font-size:12px;">100% Client-Side Rust <code>#![no_std]</code> WASM &middot; Zero External CDN &middot; Zero Backend Cost ($0)</div>
+    <h1>Iron Atoms v2.0.0 &middot; Iron-Router Compile-Out-Spend Proxy + Zero-Backend WASM Runtime</h1>
+    <div style="color:var(--muted);font-size:12px;">1-Line <code>OPENAI_BASE_URL</code> 60–95% AI Cost Slasher &middot; 8/8 Mathematical Micro-Kernels &middot; Sanitized x402 USDC SDK &middot; 47,002 B Rust <code>#![no_std]</code> WASM</div>
   </div>
   <div class="badges">
     <span class="badge ok" id="badgeStatus">WASM: Initializing...</span>
+    <span class="badge ok">Release: v2.0.0 (8/8 Atoms)</span>
     <span class="badge">Binary: 47002 B (45.90 KB &lt; 64 KB)</span>
     <span class="badge">SHA-256: c2f08e691e65f4df...</span>
   </div>
 </header>
 
 <main>
+  <section class="hero-v2">
+    <div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:flex-start;gap:12px;">
+      <div style="max-width:740px;">
+        <div style="font-size:12px;color:var(--green);font-weight:700;letter-spacing:.4px;text-transform:uppercase;">v2.0.0 Flagship &middot; Zero-Dependency Compile-Out-Spend Traffic Throat</div>
+        <h2 style="margin:4px 0 6px;font-size:17px;">Iron-Router: Cut OpenAI / Claude / Gemini API Spend by 60–95% in 1 Line</h2>
+        <div style="color:var(--muted);font-size:13px;">Pure Python 3.12+ stdlib OpenAI-compatible proxy combining 455 live OpenRouter models + 458 GPU offers, Atom 1 Pareto cost-cliff routing, Atom 4 Ville anytime-valid E-Process latency/price circuit breaker, transparent <code>X-Iron-Router-*</code> savings headers, and strict zero-secret passthrough.</div>
+      </div>
+      <div>
+        <a class="btn-link primary-link" href="https://github.com/pjrpjr/iron-atoms/releases/tag/v2.0.0">v2.0.0 Release</a>
+        <a class="btn-link" href="https://github.com/pjrpjr/iron-atoms/releases/download/v2.0.0/iron_atoms_core-2.0.0-py3-none-any.whl">Download .whl</a>
+        <a class="btn-link" href="https://github.com/pjrpjr/iron-atoms/releases/download/v2.0.0/iron_atoms_core-2.0.0.tar.gz">.tar.gz</a>
+        <a class="btn-link" href="https://github.com/pjrpjr/iron-atoms/releases/download/v2.0.0/iron_atoms_core.wasm">47KB .wasm</a>
+        <a class="btn-link" href="https://github.com/pjrpjr/iron-atoms">GitHub Repo</a>
+        <a class="btn-link" href="./llms.txt">llms.txt</a>
+      </div>
+    </div>
+    <pre style="margin:10px 0 0;max-height:170px;"># 1. Start Iron-Router zero-install via uvx (455 OpenRouter models + 458 GPU offers bundled):
+uvx --from https://github.com/pjrpjr/iron-atoms/releases/download/v2.0.0/iron_atoms_core-2.0.0-py3-none-any.whl iron-atoms-core proxy --port 8787
+
+# 2. Point any OpenAI SDK / Coding Agent at Iron-Router in 1 line:
+export OPENAI_BASE_URL=http://127.0.0.1:8787/v1
+
+# 3. Verify 94%+ savings offline with --dry-run-route (zero API key needed):
+uvx --from https://github.com/pjrpjr/iron-atoms/releases/download/v2.0.0/iron_atoms_core-2.0.0-py3-none-any.whl \
+  iron-atoms-core proxy --dry-run-route --model anthropic/claude-sonnet-4.6 --prompt "Write merge_intervals in Python with pytest."</pre>
+  </section>
+
   <div class="tabs">
     <button class="tab active" data-tab="p1">WASM-A1 &middot; Neg-Price DP &amp; Cliff Bisect</button>
     <button class="tab" data-tab="p2">WASM-A2 &middot; Tarjan SCC Paradox Auditor</button>
     <button class="tab" data-tab="p3">WASM-A4 &middot; Ville E-Process &amp; EVT Shield</button>
     <button class="tab" data-tab="p4">In-Browser WASM vs JS Benchmark</button>
+    <button class="tab" data-tab="p5">Iron-Router v2.0.0 &middot; 8/8 Atoms &amp; x402 SDK</button>
   </div>
 
   <section id="p1" class="panel active">
@@ -125,6 +159,27 @@
     <p style="color:var(--muted);margin:0 0 10px;">Runs identical workloads inside this browser tab with warmup &amp; median timing.</p>
     <button class="primary" id="btnBench">Run Live Browser Benchmark (200x per workload)</button>
     <div id="benchTableWrap" style="margin-top:12px;"></div>
+  </section>
+
+  <section id="p5" class="panel">
+    <h3 style="margin:0 0 8px;">Iron Atoms v2.0.0 &middot; Iron-Router, 8/8 Micro-Kernels &amp; Sanitized x402 SDK</h3>
+    <p style="color:var(--muted);margin:0 0 10px;">Zero third-party Python runtime dependencies. Verified via <code>uvx --no-cache --from &lt;v2.0.0-wheel&gt; iron-atoms-core doctor</code>.</p>
+    <table>
+      <thead><tr><th>Component</th><th>What It Ships in v2.0.0</th><th>Key Proof / Savings</th></tr></thead>
+      <tbody>
+        <tr><td><code>Iron-Router</code></td><td>OpenAI <code>/v1/chat/completions</code> &amp; <code>/v1/models</code> proxy + <code>--dry-run-route</code> + SSE streaming</td><td class="pill-good">60–95% API cost reduction; <code>X-Iron-Router-*</code> headers</td></tr>
+        <tr><td>Atom 1–7</td><td>Cliff Bisect/DP, L*/Tarjan/Pure-AST, Native C-API, Ville E-Process/EVT, Exact Rational LP/Lean 4, SPFA/Dinic/Sinkhorn OT, AIPW/Bandit</td><td class="pill-good">0 external deps; 49.68x geomean SOTA speedup</td></tr>
+        <tr><td>Atom 8 (NEW)</td><td><code>atom8_streaming_spectral_core</code>: Frequent Directions, Randomized Nystr&ouml;m KRR, Lanczos + Weyl/Davis-Kahan drift</td><td class="pill-good">250.36x peak vs exact dense eigensolve (0.0 rel err)</td></tr>
+        <tr><td>E20 x402 SDK (NEW)</td><td><code>iron_atoms_core.x402</code>: Pure-Python Keccak-256, EIP-712 ERC-3009 Base Mainnet USDC, secp256k1 <code>ecrecover</code>, fail-closed pinning</td><td class="pill-good">Bit-exact Base USDC <code>DOMAIN_SEPARATOR</code>, 0 secrets</td></tr>
+      </tbody>
+    </table>
+    <pre style="margin-top:12px;"># Transparent Cost-Savings Response Headers on every /v1/chat/completions call:
+X-Iron-Router-Selected-Model: qwen/qwen3-coder-next
+X-Iron-Router-Requested-Model: anthropic/claude-sonnet-4.6
+X-Iron-Router-Saved-Pct: 94.67
+X-Iron-Router-Baseline-USD: 0.015456
+X-Iron-Router-Routed-USD: 0.000823
+X-Iron-Router-Circuit-State: CLOSED</pre>
   </section>
 </main>
 

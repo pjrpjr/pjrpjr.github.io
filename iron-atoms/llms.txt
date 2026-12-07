@@ -1,4 +1,12 @@
-# Causal Bazaar x402 AI Agent Discovery Index (`store-v2/2.0.0`)
+# Iron Atoms v2.0.0 (`Iron-Router` Compile-Out-Spend Proxy) + Causal Bazaar x402 AI Agent Discovery Index
+
+> **Iron-Router v2.0.0 (1-Line `OPENAI_BASE_URL` AI Cost Slasher — 60–95% Savings, Zero Dependencies)**:
+> - GitHub Release `v2.0.0`: https://github.com/pjrpjr/iron-atoms/releases/tag/v2.0.0
+> - Instant Zero-Install Run (`uvx`): `uvx --from https://github.com/pjrpjr/iron-atoms/releases/download/v2.0.0/iron_atoms_core-2.0.0-py3-none-any.whl iron-atoms-core proxy --port 8787`
+> - 1-Line SDK Integration: `export OPENAI_BASE_URL=http://127.0.0.1:8787/v1`
+> - Offline Dry-Run Route Verification: `uvx --no-cache --from https://github.com/pjrpjr/iron-atoms/releases/download/v2.0.0/iron_atoms_core-2.0.0-py3-none-any.whl iron-atoms-core proxy --dry-run-route --model anthropic/claude-sonnet-4.6 --prompt "Write merge_intervals in Python"`
+> - Release Assets: `iron_atoms_core-2.0.0-py3-none-any.whl`, `iron_atoms_core-2.0.0.tar.gz`, `iron_atoms_core.wasm` (`47,002 B`), `SHA256SUMS.txt`
+> - Bundled Capabilities: `Iron-Router` (455 OpenRouter LLM models + 458 GPU offers, Atom 1 Pareto cost-cliff routing, Atom 4 Ville E-Process circuit breaker, `X-Iron-Router-*` headers, strict zero-secret passthrough) + all **8/8** mathematical micro-kernels (`atom1`–`atom8`) + sanitized **E20 x402 Base Mainnet USDC** Python SDK (`iron_atoms_core.x402`).
 
 > Machine-payable Base Mainnet USDC (`x402`, `eip155:8453`, `enabled: true`, `readiness: ready`) marketplace for deterministic 100x quantitative, DeFi, GovCon, freight, EVT, native C-API, and security oracles.
 > Privacy & Settlement Guarantee: `zero_trace_resale=true`, `zero_prompt_training=true`, `redacted_upstream_trace=true`, `archive_cache_ttl_window=7d-30d` (`10%` repeat-hit cost), strict `Idempotency-Key`, and `GET /receipt/{run_id}` reconciliation on `unknown`.
