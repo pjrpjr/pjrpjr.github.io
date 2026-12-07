@@ -1,0 +1,15 @@
+# Firecrawl | Knowledge Infrastructure for AI Agents — Cleanroom Pay-Per-Call Micro-App
+
+> Build Marker: cleanroom-build-c3db3ae86c86
+> Target Replaced: https://www.firecrawl.dev
+> Live App URL: https://pjrpjr.github.io/forks/firecrawl-cleanroom-v2/
+> Manifest JSON: https://pjrpjr.github.io/forks/firecrawl-cleanroom-v2/manifest.json
+
+## Machine Endpoints (Zero SaaS Seat Tax)
+- Per-Card Base USDC x402 MCP: https://bazaar.fastmesh.dev/x402/cards/fork_any_saas_live_deployer_v2/mcp
+- Canonical Store Card: https://bazaar.fastmesh.dev/card/fork_any_saas_live_deployer_v2
+- Creem Pro Checkout: https://www.creem.io/product/prod_6A983quhQWiEb8d2R163H0
+
+## Audited Target Signals
+- Observed Pricing Anchors: $1, $10, $100, $101, $102, $104, $105, $107, $11, $110, $111, $112
+- Target llms.txt live: True
