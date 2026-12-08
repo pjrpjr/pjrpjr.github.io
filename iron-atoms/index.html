@@ -100,19 +100,22 @@
       <a class="btn" href="./playground.html">Open 47 KB WASM Playground</a>
       <a class="btn" href="https://github.com/pjrpjr/iron-atoms">View Source on GitHub</a>
     </div>
-    <pre id="quickstart"># Option A: Homebrew (macOS / Linux)
+    <pre id="quickstart"># Option A: Instant Hosted Proxy (zero install, free-tier or BYOK, signed receipts)
+export OPENAI_BASE_URL=https://ironrouter.fastmesh.dev/v1
+curl -s https://ironrouter.fastmesh.dev/v1/chat/completions \
+  -H "Content-Type: application/json" \
+  -d '{"model":"gpt-4o","messages":[{"role":"user","content":"Hello"}]}'
+
+# Option B: Self-Host via Homebrew (macOS / Linux)
 brew install pjrpjr/sovereign/iron-router
 iron-router proxy --port 8787
 
-# Option B: Multi-arch Docker (GHCR OCI, linux/amd64 + linux/arm64)
+# Option C: Multi-arch Docker (GHCR OCI, linux/amd64 + linux/arm64)
 docker run -p 8787:8787 ghcr.io/pjrpjr/iron-atoms:2.2.2 proxy --host 0.0.0.0 --port 8787
 
-# Option C: Zero-install Python 3.12+ (uvx)
+# Option D: Zero-install Python 3.12+ (uvx)
 uvx --from https://github.com/pjrpjr/iron-atoms/releases/download/v2.2.2/iron_atoms_core-2.2.2-py3-none-any.whl \
   iron-atoms-core proxy --port 8787
-
-# Point any OpenAI SDK, coding agent, or framework at Iron-Router
-export OPENAI_BASE_URL=http://127.0.0.1:8787/v1
 
 # Connect directly to Hosted Clearing MCP (Card/Apple Pay at bazaar.fastmesh.dev/wallet or Base USDC x402)
 # Streamable HTTP MCP: https://bazaar.fastmesh.dev/x402/cards/iron_router_compile_out_spend_clearing_v1/mcp
@@ -229,6 +232,10 @@ docker run -i --rm ghcr.io/pjrpjr/iron-atoms:2.2.2</pre>
     </p>
     <div class="clearing-box">
       <div class="clearing-grid">
+        <div class="kv">
+          <strong>Live Public OpenAI-Compatible Proxy</strong>
+          <a href="https://ironrouter.fastmesh.dev/health"><code>https://ironrouter.fastmesh.dev/v1</code></a> (free-tier default or BYOK)
+        </div>
         <div class="kv">
           <strong>Credit Card &amp; Apple Pay Top-Up (Creem Live)</strong>
           <a href="https://bazaar.fastmesh.dev/wallet"><code>https://bazaar.fastmesh.dev/wallet</code></a> ($9 / $19 / $49 / $79 / $199 / $249)

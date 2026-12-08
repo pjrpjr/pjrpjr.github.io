@@ -1,6 +1,7 @@
 # Iron Atoms v2.2.2 (`Iron-Router` Compile-Out-Spend Proxy, STDIO MCP & Dual-Rail Fiat/x402 Clearing) + AI Agent Discovery Index
 
 > **Iron-Router v2.2.2 (1-Line `OPENAI_BASE_URL` AI Cost Slasher — 60–95% Savings, Zero Dependencies)**:
+> - **Instant Hosted Public OpenAI-Compatible Proxy (Zero Install, Free-Tier or BYOK + Signed Savings Receipts)**: `export OPENAI_BASE_URL=https://ironrouter.fastmesh.dev/v1` (health: https://ironrouter.fastmesh.dev/health)
 > - Product Homepage (TG-008 <17 KB): https://pjrpjr.github.io/iron-atoms/
 > - Interactive 47 KB Rust WASM Playground: https://pjrpjr.github.io/iron-atoms/playground.html
 > - Global Fiat Checkout (Credit Card / Apple Pay via Creem Live — `$9 / $19 / $49 / $79 / $199 / $249`): https://bazaar.fastmesh.dev/wallet

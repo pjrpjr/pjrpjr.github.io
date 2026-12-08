@@ -1,7 +1,7 @@
 # Causal Bazaar x402 — Full Machine-Readable Agent Integration Corpus (`llms-full.txt`)
 
 - Snapshot Captured At: `2026-12-06T18:46:34Z`
-- Gateway Base URL: `https://store-v2.206.189.67.53.sslip.io`
+- Gateway Base URL: `https://bazaar.fastmesh.dev`
 - Store Version: `store-v2/2.0.0` (`settlement_mode=single_shopkeeper`)
 - Store Kernel SHA-256: `c80396ab05d741b6bb5c49e167d4cd703170c8b533effd088325b10c71aa5f8d`
 - Store Public Catalog Scale: `1881` public cards (`1585` live `presence=in`)
@@ -9,7 +9,7 @@
 
 ## 1. Live Base Mainnet USDC x402 Payment Rail (Cryptographically Attested)
 
-- Endpoint: `GET https://store-v2.206.189.67.53.sslip.io/x402/info`
+- Endpoint: `GET https://bazaar.fastmesh.dev/x402/info`
 - HTTP Status: `200` · `raw_http_sha256`: `f6e541c31f660d47c62e448674bd4c97d0f87190e1f33e92842fe0ea864b5182`
 ```json
 {
@@ -27,7 +27,7 @@
   "deposit_address": "0x3A12566500467fa34987BB54791E450680Aa4d7B",
   "minAmountMicros": 10000,
   "minAmountUsd": "0.01",
-  "verifyEndpoint": "https://store-v2.206.189.67.53.sslip.io/api/wallet/usdc/verify",
+  "verifyEndpoint": "https://bazaar.fastmesh.dev/api/wallet/usdc/verify",
   "enabled": true,
   "readiness": "ready",
   "missing_env": [],
@@ -49,7 +49,7 @@
 - `DOMAIN_SEPARATOR()` = `0x02fa7265e7c5d81118673727957699e4d68f74cd74b7db77da710fe8a2c7834f` (`raw_http_sha256: cb5c032e378c48c3062c38b2d04aa99b42e1a1f9aa270dda762f2fd16d2c5ce5`)
 
 ### Live HTTP 402 Budget Guard Verification (`charged_micros: 0`)
-- Endpoint: `POST https://store-v2.206.189.67.53.sslip.io/use/ndjson_1gbs_native_capi_aggregator` with `max_price_micros: 0`
+- Endpoint: `POST https://bazaar.fastmesh.dev/use/ndjson_1gbs_native_capi_aggregator` with `max_price_micros: 0`
 - HTTP Status: `402` · `raw_http_sha256`: `01359757e0c53fc201f6a35d273efdda78fd7a0b763621b5f40385f73ca6a90d`
 ```json
 {
@@ -80,8 +80,8 @@
 - **Gate**: 03 金融与市场情报
 - **Hand**: `hand_e12_gov_intel_v1` (`async_poll`)
 - **Live Status**: `presence=in` · `status_tag=proven` · `freshness=fresh` · `ok_count=6` · `external_paid_ok_count=6`
-- **Invoke URL**: `POST https://store-v2.206.189.67.53.sslip.io/use/us_govcon_renewal_cliff_and_pricing_intel`
-- **Card Schema URL**: `GET https://store-v2.206.189.67.53.sslip.io/card/us_govcon_renewal_cliff_and_pricing_intel`
+- **Invoke URL**: `POST https://bazaar.fastmesh.dev/use/us_govcon_renewal_cliff_and_pricing_intel`
+- **Card Schema URL**: `GET https://bazaar.fastmesh.dev/card/us_govcon_renewal_cliff_and_pricing_intel`
 - **Live `/find` `raw_http_sha256`**: `d2a7238ddceb556f6c0cd74a3ca0306bf1fb1d3b65d533d6befd9a4c0a9fc744`
 - **Live `/card` `raw_http_sha256`**: `4791988684f97996c4e9c301b667eba9057922cae9cba0908061472aa61c2e0a`
 - **Inputs Spec**: `{"mode": "live | offline_custom (default live)", "codes": "live only: list[1..5] allowlisted NAICS/PSC: 541511, 541512, 518210, 7A21, DA01, DA10, DF01, DJ01 (default ["7A21","DA01","541511"])", "sec_tickers": "live only: list[1..5] allowlisted GovCon/SaaS peers: PLTR, BAH, LDOS, SAIC, CACI (default ["PLTR","BAH","CACI"])", "award_tier": "live only: enterprise_top100 | mid_market ($100K-$5M) | custom_band (default enterprise_top100)", "min_award_usd": "live only: float 10000..50000000 (default 100000)", "max_award_usd": "live only: optional float 20000..500000000 (> min_award_usd, activates custom_band)", "window_days": "int 7..180 renewal cliff horizon anchored to US Eastern date (default 90)", "target_annual_value_usd": "optional float 10000..500000000 custom annual bid anchor", "target_seats": "optional int 1..1000000 for illustrative per-seat division (USASpending has no seat counts)", "renewal_urgency": "float 0..1 (default 0.45)", "vendor_pressure": "float 0..1 (default 0.70)", "alpha": "float 0.001..0.25 Ville E-Process Type-I bound (default 0.01)", "max_cliffs": "int 5..100 max returned cliff rows (default 25)", "force_live": "live only: bool (default false, bypasses cache)", "cache_ttl_sec": "live only: float 0..300 (default 120; 0 disables cache & stale fallback)", "observed_awards": "offline_custom only: list[3..200]{award_amount_usd>=1, duration_years?, award_id?, days_to_expiry?}", "quarterly_series": "offline_custom only: optional list[6..120] stationary finite numbers", "it_inflation_yoy_pct": "offline_custom only: float -25..50 (default 2.5)", "treasury_10y_pct": "offline_custom only: float 0..20 (default 4.8)", "treasury_2y_pct": "offline_custom only: float 0..20 (default 4.5)"}`
@@ -95,8 +95,8 @@
 - **Gate**: 02 智能与数字工具
 - **Hand**: `hand_e2_ndjson_capi_v1` (`async_poll`)
 - **Live Status**: `presence=in` · `status_tag=proven` · `freshness=fresh` · `ok_count=5` · `external_paid_ok_count=5`
-- **Invoke URL**: `POST https://store-v2.206.189.67.53.sslip.io/use/ndjson_1gbs_native_capi_aggregator`
-- **Card Schema URL**: `GET https://store-v2.206.189.67.53.sslip.io/card/ndjson_1gbs_native_capi_aggregator`
+- **Invoke URL**: `POST https://bazaar.fastmesh.dev/use/ndjson_1gbs_native_capi_aggregator`
+- **Card Schema URL**: `GET https://bazaar.fastmesh.dev/card/ndjson_1gbs_native_capi_aggregator`
 - **Live `/find` `raw_http_sha256`**: `15d4cd5f6cac49f8ceedc50d0adeed0cde9682b6e86255974a146d81ad62e428`
 - **Live `/card` `raw_http_sha256`**: `17c2aab0b0df6f03c1ed52371519fc475da8caadce6cfd3beef9b54dd17166f6`
 - **Inputs Spec**: `{"action": "ndjson_groupby | rule_collapse | popcnt_dedup | native_benchmark (auto-routed by payload keys)", "ndjson": "NDJSON string (<=240KB, <=25000 lines)", "filter_field": "status", "filter_min": 300, "group_field": "service", "metric_field": "latency_ms", "events": "list[<=20000 dict or 10-int tuple] for 77-LOC branchless pricing/tax/fraud collapse", "texts": "list[2..1000 str] or docs: list[2..1000 list[int]] for 64-bit POPCNT Jaccard dedup", "threshold": "float 0.05..1.0 (default 0.30)", "num_lines": "int 100..40000 for native_benchmark"}`
@@ -110,8 +110,8 @@
 - **Gate**: 05 公开事实和接口
 - **Hand**: `hand_e2_planetary_evt_v1` (`async_poll`)
 - **Live Status**: `presence=in` · `status_tag=proven` · `freshness=fresh` · `ok_count=3` · `external_paid_ok_count=3`
-- **Invoke URL**: `POST https://store-v2.206.189.67.53.sslip.io/use/planetary_evt_tail_contagion_shield`
-- **Card Schema URL**: `GET https://store-v2.206.189.67.53.sslip.io/card/planetary_evt_tail_contagion_shield`
+- **Invoke URL**: `POST https://bazaar.fastmesh.dev/use/planetary_evt_tail_contagion_shield`
+- **Card Schema URL**: `GET https://bazaar.fastmesh.dev/card/planetary_evt_tail_contagion_shield`
 - **Live `/find` `raw_http_sha256`**: `130e36e14722dbb106f293c2da21000e2f68d0fdb146c699a6134e0eb5b6423b`
 - **Live `/card` `raw_http_sha256`**: `3d9be745a1c406de067afa60eeb74250199762e76f2261f0005af5cfba38775a`
 - **Inputs Spec**: `{"zones": "optional list of 2..4 EU bidding zones e.g. ["DE-LU","NL"] or ["DE-LU","NL","FR"] (default ["DE-LU","NL"])", "threshold_q": "float 0.50..0.95 (default 0.85)", "alpha": "float 0.90..0.999 (default 0.99)", "contagion_boost": "float 0..2.0 (default 0.35)", "hedge_budget": "float 0..0.95 (default 0.25)", "loss_series": "optional custom dict[2..16 assets -> list[16..2000 finite floats]] for <1ms custom EVT", "force_live": "bool (default false, bypasses 45s rate-limit-shield cache)"}`
@@ -125,8 +125,8 @@
 - **Gate**: 05 公开事实和接口
 - **Hand**: `hand_e10_defi_cliff_v1` (`async_poll`)
 - **Live Status**: `presence=in` · `status_tag=proven` · `freshness=fresh` · `ok_count=3` · `external_paid_ok_count=3`
-- **Invoke URL**: `POST https://store-v2.206.189.67.53.sslip.io/use/defi_amm_slippage_and_liquidation_cliff_oracle`
-- **Card Schema URL**: `GET https://store-v2.206.189.67.53.sslip.io/card/defi_amm_slippage_and_liquidation_cliff_oracle`
+- **Invoke URL**: `POST https://bazaar.fastmesh.dev/use/defi_amm_slippage_and_liquidation_cliff_oracle`
+- **Card Schema URL**: `GET https://bazaar.fastmesh.dev/card/defi_amm_slippage_and_liquidation_cliff_oracle`
 - **Live `/find` `raw_http_sha256`**: `a53fbfc122b3cc8a5d623f14fbb1ad5f5904c510171dd0cfaf5471a841686d4e`
 - **Live `/card` `raw_http_sha256`**: `0e068fd750ac134e9be5bdbe7052fc75051f2b0b832bedf71ab512be13a90001`
 - **Inputs Spec**: `{"action": "full_oracle | custom_route | curve_cliff | liquidation_cascade | cross_pool_arb (default full_oracle)", "chains": "optional subset of ["ethereum","base","arbitrum"] (default all 3)", "direction": "sell_eth | buy_eth (default sell_eth)", "route_scope": "ethereum_only | all_chains (default ethereum_only)", "trade_size_usd": "float 10..500000000 (default 500000)", "trade_size_eth": "optional float 0.001..500000 (overrides trade_size_usd)", "shock_pcts": "optional list[1..8] drop percentages in [0.5,80.0] (default [5,10,20])", "evt_alpha": "float 0.90..0.999 (default 0.99)", "evt_threshold_q": "float 0.60..0.95 (default 0.85)", "pools": "optional list[1..16] custom uniswap_v2/uniswap_v3/curve_stableswap (<=8 Curve) pools for deterministic custom_route", "curve_pool": "optional custom curve_stableswap object for deterministic curve_cliff action", "amount_in": "positive exact int/float/str (safe exponent [-30,30]) for custom_route or custom curve_cliff", "vaults": "optional list[1..100] custom collateral/debt vault positions for liquidation_cascade", "scan_cliffs": "bool (default true)", "force_live": "bool (default false, bypasses 30s TTL cache)"}`
@@ -140,8 +140,8 @@
 - **Gate**: 05 公开事实和接口
 - **Hand**: `hand_e2_ocean_freight_v1` (`async_poll`)
 - **Live Status**: `presence=in` · `status_tag=proven` · `freshness=fresh` · `ok_count=3` · `external_paid_ok_count=3`
-- **Invoke URL**: `POST https://store-v2.206.189.67.53.sslip.io/use/ocean_freight_ghost_slot_arb_oracle`
-- **Card Schema URL**: `GET https://store-v2.206.189.67.53.sslip.io/card/ocean_freight_ghost_slot_arb_oracle`
+- **Invoke URL**: `POST https://bazaar.fastmesh.dev/use/ocean_freight_ghost_slot_arb_oracle`
+- **Card Schema URL**: `GET https://bazaar.fastmesh.dev/card/ocean_freight_ghost_slot_arb_oracle`
 - **Live `/find` `raw_http_sha256`**: `e41707642bfd2d598e3125fda8523c08a9915cbb60afc0833a5358cfd287822b`
 - **Live `/card` `raw_http_sha256`**: `fb90c0a5855a00b06118c27275beab7c64ff6b24f236169d6fcf793cf5b719c6`
 - **Inputs Spec**: `{"corridor": "asia_europe | transpacific_uswc | transatlantic (default asia_europe)", "teu_count": "int 1..50000 (default 40)", "deadline_days": "float 1..180 (optional)", "sla_penalty_usd": "float 0..1000000 (optional)", "port_dwell_shock_days": "float 0..30 (default 0)", "edges": "optional custom port graph list[<=24 edges, <=16 nodes]", "origin": "optional port code", "destination": "optional port code", "force_live": "bool (default false)"}`
@@ -155,8 +155,8 @@
 - **Gate**: 02 付款
 - **Hand**: `h_singularity_canary_domain` (`async_poll`)
 - **Live Status**: `presence=in` · `status_tag=bookmark` · `freshness=stale` · `ok_count=0` · `external_paid_ok_count=0`
-- **Invoke URL**: `POST https://store-v2.206.189.67.53.sslip.io/use/singularity_canary_domain_provisioner`
-- **Card Schema URL**: `GET https://store-v2.206.189.67.53.sslip.io/card/singularity_canary_domain_provisioner`
+- **Invoke URL**: `POST https://bazaar.fastmesh.dev/use/singularity_canary_domain_provisioner`
+- **Card Schema URL**: `GET https://bazaar.fastmesh.dev/card/singularity_canary_domain_provisioner`
 - **Live `/find` `raw_http_sha256`**: `8a24b47169ac3296e388c12d5fa1f2746f485ae65f974ded063629d4cdc45b8d`
 - **Live `/card` `raw_http_sha256`**: `8e8c7c27658df024e17d084dc9bb8ec89f878b1f7cc62aa697c87924c30f181f`
 - **Inputs Spec**: `hostname/subdomain, provider ('cloud_pages'|'cloudflare_dns'), slug, inbox, dry_run (bool, live requires allowlisted HMAC)`
@@ -170,8 +170,8 @@
 - **Gate**: 05 一段关系
 - **Hand**: `h_singularity_treg_email_pipeline` (`async_poll`)
 - **Live Status**: `presence=in` · `status_tag=bookmark` · `freshness=stale` · `ok_count=0` · `external_paid_ok_count=0`
-- **Invoke URL**: `POST https://store-v2.206.189.67.53.sslip.io/use/singularity_treg_verified_email_pipeline`
-- **Card Schema URL**: `GET https://store-v2.206.189.67.53.sslip.io/card/singularity_treg_verified_email_pipeline`
+- **Invoke URL**: `POST https://bazaar.fastmesh.dev/use/singularity_treg_verified_email_pipeline`
+- **Card Schema URL**: `GET https://bazaar.fastmesh.dev/card/singularity_treg_verified_email_pipeline`
 - **Live `/find` `raw_http_sha256`**: `984964b674605840a384a3fbd4aeef64777dd36d5c3577cf06f91a6b97e48657`
 - **Live `/card` `raw_http_sha256`**: `b79fad133c51389f8815aaa412dd25cd379906b40cbf913a984d9070780beda9`
 - **Inputs Spec**: `domain/company, first_name, last_name (or email), strict_domain (bool), resolve_catchall (bool), dry_run (bool)`
@@ -185,8 +185,8 @@
 - **Gate**: 05 一段关系
 - **Hand**: `h_singularity_zero_upload_site` (`async_poll`)
 - **Live Status**: `presence=in` · `status_tag=bookmark` · `freshness=stale` · `ok_count=0` · `external_paid_ok_count=0`
-- **Invoke URL**: `POST https://store-v2.206.189.67.53.sslip.io/use/singularity_zero_upload_site_builder`
-- **Card Schema URL**: `GET https://store-v2.206.189.67.53.sslip.io/card/singularity_zero_upload_site_builder`
+- **Invoke URL**: `POST https://bazaar.fastmesh.dev/use/singularity_zero_upload_site_builder`
+- **Card Schema URL**: `GET https://bazaar.fastmesh.dev/card/singularity_zero_upload_site_builder`
 - **Live `/find` `raw_http_sha256`**: `fc373b9ed6b43a62ae13cc3fdeaf6ce728890cc5788b53dcfcf4f9816bcab15f`
 - **Live `/card` `raw_http_sha256`**: `f0238d3f2c49ac2711b39656de649a0900c13a3fc78345c1a813e4a4ac47d01e`
 - **Inputs Spec**: `slug (^[a-z0-9][a-z0-9-]{1,48}$), title, headline, subheadline, items (list), publish_demo (bool, allowlisted HMAC only)`
@@ -200,8 +200,8 @@
 - **Gate**: 05 一段关系
 - **Hand**: `h_singularity_core_kit_mac` (`async_poll`)
 - **Live Status**: `presence=in` · `status_tag=bookmark` · `freshness=stale` · `ok_count=0` · `external_paid_ok_count=0`
-- **Invoke URL**: `POST https://store-v2.206.189.67.53.sslip.io/use/singularity_core_kit_local_ops`
-- **Card Schema URL**: `GET https://store-v2.206.189.67.53.sslip.io/card/singularity_core_kit_local_ops`
+- **Invoke URL**: `POST https://bazaar.fastmesh.dev/use/singularity_core_kit_local_ops`
+- **Card Schema URL**: `GET https://bazaar.fastmesh.dev/card/singularity_core_kit_local_ops`
 - **Live `/find` `raw_http_sha256`**: `37a3fa7e2f1425ea173ae99f3c4599c81107ea45ad1d7007552beda1663a9b0b`
 - **Live `/card` `raw_http_sha256`**: `b0d427df4e7d72c081f94606acceb01f36c95dd8c0289ed0fe1d2dba5a0c00ac`
 - **Inputs Spec**: `action ('budget_status'|'compliance_qa_audit'|'isolated_mailer_classify'|'isolated_mailer_selftest'|'playwright_smoke'), caller_owner, auth_ts, auth_hmac`
@@ -215,8 +215,8 @@
 - **Gate**: 03 金融与市场情报
 - **Hand**: `hand_eu_power_arb_v1` (`async_poll`)
 - **Live Status**: `presence=in` · `status_tag=bookmark` · `freshness=stale` · `ok_count=0` · `external_paid_ok_count=0`
-- **Invoke URL**: `POST https://store-v2.206.189.67.53.sslip.io/use/eu_10zone_neg_power_arb_oracle`
-- **Card Schema URL**: `GET https://store-v2.206.189.67.53.sslip.io/card/eu_10zone_neg_power_arb_oracle`
+- **Invoke URL**: `POST https://bazaar.fastmesh.dev/use/eu_10zone_neg_power_arb_oracle`
+- **Card Schema URL**: `GET https://bazaar.fastmesh.dev/card/eu_10zone_neg_power_arb_oracle`
 - **Live `/find` `raw_http_sha256`**: `480beb5bf702a71628db64d7ac171b30482ebfeee1365d7d01cd8441726faa0b`
 - **Live `/card` `raw_http_sha256`**: `7cccdb7eb13e12e90fe2abc109cfee8a1939f0e9996dc4294607c661e5be0d93`
 - **Inputs Spec**: `{"action": "de_lu_elec_arb | eu_regime_radar (auto-selected if zones passed)", "bzn": "DE-LU | NL | BE | FR | DK1 | SE3", "zones": ["DE-LU","NL","BE","FR"], "start": "YYYY-MM-DD (optional)", "end": "YYYY-MM-DD (optional)", "power_kw": 500, "battery_kwh": 1000}`
@@ -230,8 +230,8 @@
 - **Gate**: 02 智能与数字工具
 - **Hand**: `hand_iron_triangle_100x_v1` (`async_poll`)
 - **Live Status**: `presence=in` · `status_tag=bookmark` · `freshness=stale` · `ok_count=0` · `external_paid_ok_count=0`
-- **Invoke URL**: `POST https://store-v2.206.189.67.53.sslip.io/use/iron_triangle_100x_weapons_suite`
-- **Card Schema URL**: `GET https://store-v2.206.189.67.53.sslip.io/card/iron_triangle_100x_weapons_suite`
+- **Invoke URL**: `POST https://bazaar.fastmesh.dev/use/iron_triangle_100x_weapons_suite`
+- **Card Schema URL**: `GET https://bazaar.fastmesh.dev/card/iron_triangle_100x_weapons_suite`
 - **Live `/find` `raw_http_sha256`**: `390f2ba6e5c87686c772a08a8307b939b1ed97f5798881f3d2d0d18c5fe332e9`
 - **Live `/card` `raw_http_sha256`**: `e9dfa843137f79d3c4d2195792fe780fed206ba4f3131024f271b88aeadcd38a`
 - **Inputs Spec**: `{"action": "self_test | de_lu_elec_arb | ocean_freight_reroute | procurement_bid_cliff | saas_renewal_floor | protocol_cleanroom_probe | ai_gateway_paradox_audit | audit_python_ast | ndjson_superopt | legacy_1mm_collapse | dedup_cards | eu_regime_radar | planetary_evt_shield | parrondo_chaos_harvester | organism_live_brief", "bzn": "DE-LU", "psc": "7A21", "target_seats": 250, "teu_count": 40, "ndjson": "compact NDJSON string", "events": "list[dict]", "texts": "list[str]", "source_code": "Python str"}`
@@ -245,8 +245,8 @@
 - **Gate**: 03 金融与市场情报
 - **Hand**: `hand_gov_saas_floor_v1` (`async_poll`)
 - **Live Status**: `presence=in` · `status_tag=bookmark` · `freshness=stale` · `ok_count=0` · `external_paid_ok_count=0`
-- **Invoke URL**: `POST https://store-v2.206.189.67.53.sslip.io/use/us_gov_saas_pricing_floor_oracle`
-- **Card Schema URL**: `GET https://store-v2.206.189.67.53.sslip.io/card/us_gov_saas_pricing_floor_oracle`
+- **Invoke URL**: `POST https://bazaar.fastmesh.dev/use/us_gov_saas_pricing_floor_oracle`
+- **Card Schema URL**: `GET https://bazaar.fastmesh.dev/card/us_gov_saas_pricing_floor_oracle`
 - **Live `/find` `raw_http_sha256`**: `3c64dd557574a0be38bc2813db45e324d231f2427d5b9a0934848e5119392770`
 - **Live `/card` `raw_http_sha256`**: `7a51bc3afceecbbb80b110d0aa2fc75b668e01b47bba8933af383a5bc29f4e88`
 - **Inputs Spec**: `{"psc": "7A21 | DA10 | DF01 | D399 (default 7A21)", "target_seats": 250, "renewal_urgency": 0.35, "vendor_pressure": 0.75, "observed_awards": "optional custom list[{amount, seats}]"}`
@@ -260,8 +260,8 @@
 - **Gate**: 02 智能与数字工具
 - **Hand**: `hand_ast_ai_guard_v1` (`async_poll`)
 - **Live Status**: `presence=in` · `status_tag=bookmark` · `freshness=stale` · `ok_count=0` · `external_paid_ok_count=0`
-- **Invoke URL**: `POST https://store-v2.206.189.67.53.sslip.io/use/zero_fp_python_ast_and_ai_guard_auditor`
-- **Card Schema URL**: `GET https://store-v2.206.189.67.53.sslip.io/card/zero_fp_python_ast_and_ai_guard_auditor`
+- **Invoke URL**: `POST https://bazaar.fastmesh.dev/use/zero_fp_python_ast_and_ai_guard_auditor`
+- **Card Schema URL**: `GET https://bazaar.fastmesh.dev/card/zero_fp_python_ast_and_ai_guard_auditor`
 - **Live `/find` `raw_http_sha256`**: `c00cd8839dd05ea438b0d575be63fb8988cf1f0272bffeee6c76116aad0bc150`
 - **Live `/card` `raw_http_sha256`**: `b302e32310b5b3967df334e6b36963b2ef128607fd102c7ccd1ea5085293cf36`
 - **Inputs Spec**: `{"action": "audit_python_ast | ai_gateway_paradox_audit | protocol_cleanroom_probe", "source_code": "Python source string (<=512KB)", "rules": "optional rule list", "gateway": "vulnerable_deadlock_gateway | vulnerable_budget_bypass_gateway | hardened_safe_gateway", "protocol": "auth_jwt_refresh | escrow_payment_settlement | ratelimit_binary_rpc | multistage_lock_commit"}`
@@ -276,7 +276,7 @@
 from x402_bazaar_buyer import X402BazaarClient
 
 with X402BazaarClient(
-    base_url="https://store-v2.206.189.67.53.sslip.io",
+    base_url="https://bazaar.fastmesh.dev",
     bearer_token="<YOUR_<YOUR_BAZAAR_API_KEY>>",
     default_max_price_micros=5000,
     session_budget_micros=50000,
@@ -296,7 +296,7 @@ with X402BazaarClient(
 import { X402BazaarClient } from "./x402_bazaar_buyer.ts"; // from foundry/atoms/expansion_e20_x402_agent_buyer/sdk/typescript/
 
 const client = new X402BazaarClient({
-  baseUrl: "https://store-v2.206.189.67.53.sslip.io",
+  baseUrl: "https://bazaar.fastmesh.dev",
   bearerToken: "<YOUR_<YOUR_BAZAAR_API_KEY>>",
   defaultMaxPriceMicros: 5000,
   sessionBudgetMicros: 50000,
